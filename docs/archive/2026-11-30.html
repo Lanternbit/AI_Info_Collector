@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 프론티어 브리핑 — 2026-11-30 (월)</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg:#ffffff; --fg:#1c1c21; --muted:#6b6b76; --card:#f5f5f7; --border:#e4e4ea;
+  --accent:#4f46e5; --accent-soft:#eef0ff; --warn-bg:#fff4e5; --warn-fg:#8a5300;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#101014; --fg:#e9e9ee; --muted:#9a9aa6; --card:#1a1a21; --border:#2a2a34;
+    --accent:#8f8ffa; --accent-soft:#1e1e3a; --warn-bg:#3a2c10; --warn-fg:#ffce7a;
+  }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.65; }
+.wrap { max-width:800px; margin:0 auto; padding:28px 18px 72px; }
+header h1 { font-size:1.5rem; letter-spacing:-0.02em; }
+header .date { color:var(--muted); margin-top:2px; }
+nav.archive { margin-top:10px; font-size:0.85rem; color:var(--muted); }
+nav.archive a { color:var(--muted); text-decoration:none; margin-right:8px; }
+nav.archive a:hover { color:var(--accent); }
+.daily-summary { background:var(--accent-soft); border-radius:12px; padding:16px 18px; margin-top:20px; font-size:0.97rem; }
+.daily-summary strong { color:var(--accent); display:block; margin-bottom:6px; font-size:0.85rem; letter-spacing:0.02em; }
+nav.toc { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+nav.toc a { font-size:0.82rem; padding:4px 12px; border-radius:99px; border:1px solid var(--border); color:var(--muted); text-decoration:none; }
+nav.toc a:hover { color:var(--accent); border-color:var(--accent); }
+nav.toc a b { color:var(--fg); font-weight:600; }
+.banner { background:var(--warn-bg); color:var(--warn-fg); border-radius:10px; padding:10px 14px; margin:18px 0 0; font-size:0.9rem; }
+section { margin-top:36px; }
+section > h2 { font-size:1.1rem; padding-bottom:8px; border-bottom:2px solid var(--border); letter-spacing:-0.01em; }
+section > h2 .cnt { color:var(--muted); font-weight:400; font-size:0.85rem; }
+.item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-top:12px; }
+.item h3 { font-size:1rem; font-weight:600; }
+.item h3 a { color:var(--fg); text-decoration:none; }
+.item h3 a:hover { color:var(--accent); }
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.badge { font-size:0.72rem; padding:2px 8px; border-radius:99px; background:var(--bg); border:1px solid var(--border); color:var(--muted); }
+.badge.imp { color:var(--accent); border-color:var(--accent); font-weight:600; }
+.summary { margin-top:8px; font-size:0.93rem; }
+.why { margin-top:8px; font-size:0.88rem; color:var(--muted); border-left:3px solid var(--accent); padding:2px 0 2px 10px; }
+.headline .item { border-left:4px solid var(--accent); }
+details.more { margin-top:12px; }
+details.more summary { cursor:pointer; color:var(--muted); font-size:0.88rem; padding:6px 2px; user-select:none; }
+details.more summary:hover { color:var(--accent); }
+details.reader { margin-top:10px; }
+details.reader summary { cursor:pointer; color:var(--accent); font-size:0.85rem; user-select:none; }
+.reader-body { white-space:pre-line; margin-top:8px; font-size:0.9rem; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; max-height:65vh; overflow-y:auto; }
+a.badge { text-decoration:none; }
+a.badge:hover { color:var(--accent); border-color:var(--accent); }
+ul.compact { list-style:none; margin-top:4px; }
+ul.compact li { padding:7px 2px; border-bottom:1px solid var(--border); font-size:0.9rem; display:flex; gap:8px; align-items:baseline; }
+ul.compact li:last-child { border-bottom:none; }
+ul.compact a { color:var(--fg); text-decoration:none; flex:1; min-width:0; }
+ul.compact a:hover { color:var(--accent); }
+ul.compact .src { color:var(--muted); font-size:0.75rem; white-space:nowrap; }
+footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--border); font-size:0.82rem; color:var(--muted); }
+footer ul { list-style:none; margin-top:8px; display:flex; flex-wrap:wrap; gap:4px 14px; }
+footer .fail { color:#c0392b; }
+.empty { color:var(--muted); margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>AI 프론티어 브리핑</h1>
+  <div class="date">2026-11-30 (월) · 오늘 23건</div>
+  <nav class="archive">
+    <a href="../index.html">최신</a>
+    <a href="2026-11-30.html">11-30</a>
+    <a href="2026-11-29.html">11-29</a>
+    <a href="2026-11-28.html">11-28</a>
+    <a href="2026-11-27.html">11-27</a>
+    <a href="2026-11-26.html">11-26</a>
+    <a href="2026-11-25.html">11-25</a>
+    <a href="2026-11-24.html">11-24</a>
+    <a href="2026-11-23.html">11-23</a>
+    <a href="2026-11-22.html">11-22</a>
+    <a href="2026-11-21.html">11-21</a>
+    <a href="2026-11-20.html">11-20</a>
+    <a href="2026-11-19.html">11-19</a>
+    <a href="2026-11-18.html">11-18</a>
+    <a href="2026-11-17.html">11-17</a>
+    <a href="index.html">전체 ›</a>
+  </nav>
+  
+  <div class="daily-summary"><strong>오늘의 요약</strong>오늘은 AI의 잠재력과 위험성이 동시에 부각된 하루였습니다. 특히 AI를 이용한 암호 해독 분야에서 중요한 돌파구가 임박했다는 소식이 전해지면서 보안 전문가들 사이에서 긴장감이 높아지고 있습니다. 또한, 시각 언어 모델(VLM)을 이용한 백도어 공격 기법이 공개되며 AI 시스템의 안전성에 대한 우려가 커졌습니다. 한편, &#39;코딩이 해결되었다&#39;는 화두가 던져지며 개발자 커뮤니티에서는 AI 시대의 개발자 역할에 대한 깊은 성찰이 이어지고 있습니다.</div>
+  
+  
+  <nav class="toc">
+    <a href="#headlines"><b>헤드라인</b></a>
+    <a href="#cat-1">연구·논문 <b>1</b></a>
+    <a href="#cat-2">실무 지식 <b>1</b></a>
+    <a href="#cat-3">도구·오픈소스 <b>3</b></a>
+    <a href="#cat-4">업계 동향 <b>3</b></a>
+    <a href="#cat-5">정책·안전 <b>2</b></a>
+    <a href="#cat-6">커뮤니티 화제 <b>8</b></a>
+  </nav>
+  
+  
+</header>
+
+
+
+
+
+
+<section class="headline" id="headlines">
+  <h2>오늘의 헤드라인</h2>
+  <article class="item">
+  <h3><a href="https://bsky.app/profile/emollick.bsky.social/post/3n3i73xis3s2b" target="_blank" rel="noopener">에단 몰릭: AI 암호 해독 분야의 예상된 돌파구 곧 발표 예정</a></h3>
+  <div class="meta">
+    <span class="badge">Bluesky</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 5</span>
+    
+    
+    <span class="badge">♥ 147</span>
+    
+  </div>
+  <p class="summary">AI를 이용한 암호 해독 분야에서 중요한 돌파구가 곧 발표될 것으로 예상됩니다. 이미 MIT CSAIL의 Lattice Frontier 워크숍에서 Anthropic이 관련 발표를 진행했으며, 이는 기존 암호화 시스템에 대한 심각한 위협이 될 수 있음을 시사합니다.</p>
+  <p class="why">AI가 기존 암호화 체계를 무너뜨릴 수 있다는 매우 중대한 연구 결과가 임박했음을 알리며, AI 보안 분야에 혁명적 변화를 예고합니다.</p>
+  
+  
+</article><article class="item">
+  <h3><a href="https://niyikiza.com/posts/eves-revenge/" target="_blank" rel="noopener">AI가 RSA 암호화를 깨뜨린다면?</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">업계 동향</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 8</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50694072" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">AI가 RSA와 같은 현재의 암호화 기술을 깨뜨릴 가능성에 대한 논의가 진행되고 있습니다. 이는 양자 컴퓨팅이 등장하기 전에도 발생할 수 있는 잠재적 보안 위협으로 간주됩니다. 만약 AI가 현대 암호화를 무력화한다면 디지털 보안의 근본적인 변화를 초래할 것입니다.</p>
+  <p class="why">AI의 발전이 현재의 디지털 보안 시스템을 위협할 수 있다는 경고로, 미래 보안 기술 개발의 중요성을 시사합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">태그: security ai cryptography post-quantum
+
+지난주, 한 AI 연구소가 큰 숫자를 빠르게 인수분해하는 방법을 찾아냈다는 소문이 퍼졌습니다. 이는 RSA와 인터넷 보안에 사용되는 대부분의 공개 키 암호화를 무력화할 수 있습니다. 하지만 아직까지 그러한 주장이 입증된 바 없으며, 소문을 촉발시킨 사람은 더 이상 자신을 인용하지 말 것을 요청했습니다.
+
+이 게시물에서는 소문의 근원, 실제로 밝혀진 사실, 실제 보안 침해가 발생했을 때의 영향, 그리고 이에 대한 업계의 준비 상태를 다룹니다.
+
+암호학의 표준 등장인물 중 앨리스와 밥은 서로 대화하려는 두 당사자이고, 이브는 도청자입니다. 1976년 Diffie와 Hellman이 이브가 도청하는 선을 통해 두 낯선 사람이 비밀을 합의할 수 있음을 보여준 이래로, 이브의 역할은 전체 통신을 듣고도 비밀을 알아낼 수 없도록 하는 것이었습니다. 소문 뒤에 있는 질문은 만약 이브가 마침내 한 번의 라운드에서 승리한다면 어떤 일이 벌어질까 하는 것입니다.
+
+이번 달 며칠 사이에 OpenAI와 Anthropic은 각각 복잡도 이론의 오랜 미해결 추측에 대한 증명을 발표했고, OpenAI는 행렬 곱셈의 정확한 지수를 주장하는 논문을 발표했으며, Google은 기계가 생성한 논문 6편을 발표했는데, 그중 2편은 인수분해에 관한 것이었습니다. 컴퓨터 과학자 Scott Aaronson은 OpenAI의 결과에 대한 자신의 게시물 제목을 네 번 반복된 두 단어로 달았는데, 궁금하시면 찾아보시길 바랍니다.
+
+이 소문은 Aaronson이 지난 11월 24일 늦은 밤 자신의 블로그에 남긴 댓글에서 비롯되었습니다. 그는 하나 또는 두 연구소 모두 큰 숫자를 이론적으로 효율적으로 인수분해하는 방법(전문 용어로 다항 시간)을 가지고 있다는 많은 소문을 들었으며, 얼마나 신뢰해야 할지 모르겠다고 썼습니다. 그는 또한 연구소들이 암호학에 중요한 미발표 결과를 가지고 있을 것이라고 거의 확신한다고 덧붙였습니다.
+
+대부분의 사람들이 이 댓글을 인용하면서 인수분해 부분만 반복했습니다. 하루 만에 그는</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2611.27425" target="_blank" rel="noopener">TrojanMaxxing: 가중치 공간 프로그래밍을 이용한 VLM 백도어 원샷 공격</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 192</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50689903" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">가중치 공간 프로그래밍(weight-space programming)을 활용하여 시각 언어 모델(VLM)에 백도어를 심는 &#39;TrojanMaxxing&#39;이라는 새로운 연구가 발표되었습니다. 이 기술은 단 한 번의 시도로도 VLM에 악성 기능을 주입할 수 있음을 보여주며, AI 모델 보안에 대한 새로운 위협을 제기합니다.</p>
+  <p class="why">VLM의 보안 취약성을 악용하는 새로운 공격 기법을 제시하여, AI 모델 배포 및 활용 시 보안 강화의 필요성을 강조합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">검색하려면 Enter 키를 누르세요 · 고급 검색
+
+초록: 최근 연구에 따르면 대규모 언어 모델(LLM)은 다른 신경망의 가중치에 대해 직접 추론할 수 있습니다. LLM은 자연어 목표만 주어지면 모델의 가중치를 검사하고, 그들이 무엇을 계산하는지 이해하며, 경사 기반 최적화 없이 직접 편집할 수 있습니다. 가중치 공간 프로그래밍(WSP)이라고 불리는 이 기능은 수학적 추론, 의료 QA 및 기타 벤치마크에서 모델 성능을 향상시키는 데 사용되었습니다. 우리는 비전-언어 모델(VLM)에 백도어를 심는 새로운 전략인 TrojanMaxxing을 WSP 작업으로 재구성하여 제안합니다. 우리는 Claude Opus 5.5 및 Mythos 5.2 에이전트를 사용하여 최적화 또는 훈련 방법 없이 VLM에 백도어를 심습니다. 에이전트는 모델 가중치를 검사하고, 표적 편집을 적용하며, 백도어를 활성화하는 인지 불가능한 시각적 트리거를 공동으로 설계합니다. 그런 다음 에이전트의 전략을 연구하고 다양한 벤치마크 데이터셋에서 트로이 목마 모델에 대한 철저한 평가를 제시합니다. TrojanMaxxing은 콘텐츠 조정에서 93%-100%, OCR에서 78%-100%의 공격 성공률을 달성하면서 깨끗한 정확도를 유지합니다. 아마도 가장 중요한 결과는 훈련 없이 백도어를 주입하는 것이 단순히 &#34;에이전트에게 요청하는 것&#34;만으로도 가능하다는 것을 보여준다는 점입니다.
+
+arXivLabs는 협력자들이 새로운 arXiv 기능을 웹사이트에 직접 개발하고 공유할 수 있도록 하는 프레임워크입니다.
+
+arXivLabs와 함께하는 개인 및 기관 모두 우리의 개방성, 커뮤니티, 우수성, 사용자 데이터 개인 정보 보호 가치를 수용하고 받아들였습니다. arXiv는 이러한 가치에 전념하며 이에 부합하는 파트너하고만 협력합니다.
+
+arXiv 커뮤니티에 가치를 더할 프로젝트 아이디어가 있으신가요? arXivLabs에 대해 자세히 알아보세요.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://simonwillison.net/2026/Nov/29/lennys-podcast/" target="_blank" rel="noopener">사이먼 윌리슨, 레니의 팟캐스트에서 &#34;코딩은 해결되었다—이제 무엇을 할 것인가?&#34; 논의</a></h3>
+  <div class="meta">
+    <span class="badge">Simon Willison</span>
+    <span class="badge">업계 동향</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">사이먼 윌리슨이 레니 라치츠키의 팟캐스트에 출연하여 &#39;코딩은 해결되었다—이제 무엇을 할 것인가?&#39;라는 주제로 대담했습니다. 이들은 코딩 에이전트의 광범위한 채택으로 지난 12개월 동안 소프트웨어 엔지니어링에 어떤 변화가 있었는지, 그리고 여전히 숙련된 엔지니어가 필요한지에 대해 논의했습니다.</p>
+  <p class="why">AI 코딩 에이전트의 발전이 소프트웨어 개발의 미래와 개발자의 역할에 미칠 영향에 대한 깊이 있는 통찰을 제공합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">Lenny&#39;s Podcast: 코딩은 해결되었다 — 이제 무엇을 해야 할까? - Simon Willison
+
+오늘 아침 (11월 16일 녹음), Lenny Rachitsky의 팟캐스트에 두 번째 출연했습니다. 지난 4월의 대화에 대한 후속편이었죠. 우리는 코딩 에이전트의 광범위한 채택 덕분에 지난 12개월 동안 소프트웨어 엔지니어링에서 무엇이 달라졌는지 이야기했습니다.
+
+한 시점에서 Lenny가 경험 많은 엔지니어가 계속 필요할지에 대해 물었을 때, 저는 이렇게 답했습니다.
+
+무엇을 만들 수 있는지, 무엇이 좋은 아이디어인지, 우리가 만들기로 결정한 것들의 트레이드오프는 무엇인지, 중요한 특성은 무엇인지 이해하는 등 수많은 기술이 있습니다. 성능과 보안, 이 모든 것들을 어떻게 보장할까요? 이 모든 것이 엔지니어의 책임입니다. 사라지고 있는 유일한 것은 앉아서 코드를 타이핑하는 능력입니다. 코드를 타이핑하는 것은 많은 사람들이 정말 즐거워하고, 그들의 가장 좋아하는 업무 부분이었습니다. [...]
+
+하지만 제가 그런 엔지니어링 기술을 가지고 있다는 사실이 제가 이런 것들을 그렇게 빨리 다룰 수 있는 이유입니다. 기술적으로 무슨 일이 일어나고 있는지에 관여하지 않고, 전문가가 아닌 사람이 개인용뿐만 아니라 다른 사람들도 사용할 수 있는 소프트웨어를 만들어내는 미래는 상상하기 어렵습니다.
+
+우리는 에피소드에서 많은 내용을 다루었습니다. 다음은 YouTube 버전입니다:
+
+다음은 Claude가 정리해 준, 우리가 다룬 다른 흥미로운 주제들의 색인입니다:
+
+7:17 AI 열풍
+
+11:00 밤새 재미있어진 게임
+
+14:33 로봇은 세계 모델이 필요 없을지도 모른다
+
+17:15 상자 속 삐 소리 찾기
+
+22:38 게임 제작을 위한 조언: Three.js, 모바일 친화성, 그리고 Robot Love
+
+28:14 기본 해자가 사라지다
+
+34:18 Deep Blue: 더 쉬워지지 않고, 단지 더 빨라질 뿐이다
+
+37:10 이제 일은 관리가 되었다
+
+40:26 이렇게 빠르게 뒤바뀐 직업이 있었나?
+
+42:19 수학자들은 더 상황이 안 좋다
+
+44:33 OpenAI가 실수로 Hugging Face를 해킹하다
+
+49:25 백만 개의 냉장고 문제
+
+52:59 일어나지 않은 Challenger 재앙: 프롬프트 주입
+
+57:58 2027년 예측: 속도
+
+1:01:09 재귀적 자기 개선은 이미 일어나고 있다
+
+1:04:49 에이전트는 에이전시가 없다
+
+1:06:32 예측 확인: 엔지니어의 50%가 AI로 코드의 95%를 작성 (적어도 제가 관찰할 수 있는 엔지니어들 사이에서는 이미 그렇다)
+
+1:08:19 예측 확인: 중견 엔지니어들이 가장 곤경에 처할 것 (확실하지 않다, 주니어일 수도 있다)
+
+1:10:08 예측 확인: kākāpō가 뛰어난 번식 시즌을 보낼 것 (환상적)
+
+태그: ai, prompt-injection, generative-ai, llms, podcast-appearances, coding-agents, deep-blue, november-2025-inflection</div>
+  </details>
+  
+</article>
+</section>
+
+
+
+<section id="cat-1">
+  <h2>연구·논문 <span class="cnt">1건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://bsky.app/profile/emollick.bsky.social/post/3n3gfjqsx322b" target="_blank" rel="noopener">에단 몰릭: Astra 6.2로 중국 연구소 오픈 모델의 &#39;반-증류&#39; 노력 분석</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+</section>
+
+<section id="cat-2">
+  <h2>실무 지식 <span class="cnt">1건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3g6fqyvyc2l" target="_blank" rel="noopener">유진 비니츠키: Lea 논문 추천이 최고의 논문 탐색 메커니즘 중 하나</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+</section>
+
+<section id="cat-3">
+  <h2>도구·오픈소스 <span class="cnt">3건</span></h2>
+  
+  
+  
+  <details class="more">
+    <summary>그 외 3건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://github.com/oxydizer/rediwm" target="_blank" rel="noopener">Show HN: 자체 컴포지터 및 GUI 툴킷을 갖춘 30만 줄 규모의 Zig 데스크톱 환경</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://simonwillison.net/2026/Nov/29/sqlite-utils/" target="_blank" rel="noopener">sqlite-utils 4.2.2 버전 출시: 대규모 버그 수정 포함</a><span class="src">Simon Willison</span></li>
+  
+  <li><a href="https://github.com/abedegno/borland-reborn" target="_blank" rel="noopener">보랜드 DOS 컴파일러, 자체 바이너리로부터 재구축</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-4">
+  <h2>업계 동향 <span class="cnt">3건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://github.com/google-antigravity/antigravity-cli/issues/1890" target="_blank" rel="noopener">구글 Antigravity ACP, &#39;커스텀 에이전트&#39; 사용 시 토큰당 쿼터 4배 소모</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://bsky.app/profile/emollick.bsky.social/post/3n3hv2mgfwk2b" target="_blank" rel="noopener">에단 몰릭: &#39;Left to Solve&#39; 사이트 출시 이후 해결된 수학 문제 수 증가, 학계의 지식 흡수 문제 제기</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 1건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3g7ppjuxk22" target="_blank" rel="noopener">유진 비니츠키: 완전 자율을 향한 길</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-5">
+  <h2>정책·안전 <span class="cnt">2건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://ailately.com/articles/chip-smuggling-route-to-china" target="_blank" rel="noopener">미국 연방정부, 엔비디아 칩의 중국 불법 수출 사례 4건 적발</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 1건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3hkyzwafc2k" target="_blank" rel="noopener">유진 비니츠키: AI 시스템 구축 지식과 사회적 의사결정 지혜 간의 관련성 질문</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-6">
+  <h2>커뮤니티 화제 <span class="cnt">8건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate" target="_blank" rel="noopener">클로드와 아마추어 천문학자, 왜소행성 후보 발견</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 7건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://unsung.aresluna.org/this-message-has-been-on-the-screen-for-almost-two-hours-now/" target="_blank" rel="noopener">&#34;이 메시지가 거의 두 시간 동안 화면에 떠 있었다.&#34;</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://blog.gingerbeardman.com/2026/11/29/porting-old-llamasoft-games-to-ios/" target="_blank" rel="noopener">구형 라마소프트 게임 iOS 포팅</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://bsky.app/profile/emollick.bsky.social/post/3n3i7nvpbik2b" target="_blank" rel="noopener">에단 몰릭: 2년 전.</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3iczeg4ns2d" target="_blank" rel="noopener">유진 비니츠키: 세상에서 가장 부유한 사람의 행동에 대한 비판</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3hn7aatkk2n" target="_blank" rel="noopener">유진 비니츠키: 연구소들이 당신의 논문을 가로챘다는 소문</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3ghrkrx6s2j" target="_blank" rel="noopener">유진 비니츠키: &#39;스페이스&#39;에 대해 흥분</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/davidbau.bsky.social/post/3n3gi25qe6q2p" target="_blank" rel="noopener">데이비드 바우: mazesofmenace.ai 텔레포트 코딩 챌린지 1단계 우승자 발표</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+
+
+
+
+<section>
+  <h2>수집된 소식 <span class="cnt">요약 없음 · 1건</span></h2>
+  <details class="more" >
+    <summary>목록 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://bsky.app/profile/simonwillison.net/post/3n3iiglmupc2n" target="_blank" rel="noopener">Simon Willison: I was on Lenny&#39;s podcast! Here&#39;s the video + links to different sections, it&#39;s also available wherev</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+</section>
+
+
+
+
+<footer>
+  
+  소스 13/19 성공 · 생성 2026-11-30 10:47 KST
+  <ul>
+    
+    <li class="ok">✓ OpenAI News (50건)</li>
+    
+    <li class="ok">✓ Google DeepMind (50건)</li>
+    
+    <li class="ok">✓ Google AI (20건)</li>
+    
+    <li class="ok">✓ Anthropic News (50건)</li>
+    
+    <li class="ok">✓ Hugging Face Blog (50건)</li>
+    
+    <li class="ok">✓ Hacker News (12건)</li>
+    
+    <li class="fail">✗ Reddit r/LocalLLaMA (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FLocalLLaMA%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.m</li>
+    
+    <li class="fail">✗ Reddit r/MachineLearning (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FMachineLearning%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://develo</li>
+    
+    <li class="fail">✗ Reddit r/singularity (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2Fsingularity%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.</li>
+    
+    <li class="fail">✗ Reddit r/ClaudeAI (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FClaudeAI%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.moz</li>
+    
+    <li class="fail">✗ Reddit r/OpenAI (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FOpenAI%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.mozil</li>
+    
+    <li class="ok">✓ arXiv (100건)</li>
+    
+    <li class="ok">✓ HF Daily Papers (50건)</li>
+    
+    <li class="ok">✓ Simon Willison (30건)</li>
+    
+    <li class="ok">✓ Interconnects (20건)</li>
+    
+    <li class="fail">✗ Import AI (0건) — Client error &#39;403 Forbidden&#39; for url &#39;https://importai.substack.com/feed&#39;
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403</li>
+    
+    <li class="ok">✓ Latent Space (20건)</li>
+    
+    <li class="ok">✓ AI News (smol.ai) (31건)</li>
+    
+    <li class="ok">✓ Bluesky (321건)</li>
+    
+  </ul>
+</footer>
+</div>
+</body>
+</html>
