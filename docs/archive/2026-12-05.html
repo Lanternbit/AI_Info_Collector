@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 프론티어 브리핑 — 2026-12-05 (토)</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg:#ffffff; --fg:#1c1c21; --muted:#6b6b76; --card:#f5f5f7; --border:#e4e4ea;
+  --accent:#4f46e5; --accent-soft:#eef0ff; --warn-bg:#fff4e5; --warn-fg:#8a5300;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#101014; --fg:#e9e9ee; --muted:#9a9aa6; --card:#1a1a21; --border:#2a2a34;
+    --accent:#8f8ffa; --accent-soft:#1e1e3a; --warn-bg:#3a2c10; --warn-fg:#ffce7a;
+  }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.65; }
+.wrap { max-width:800px; margin:0 auto; padding:28px 18px 72px; }
+header h1 { font-size:1.5rem; letter-spacing:-0.02em; }
+header .date { color:var(--muted); margin-top:2px; }
+nav.archive { margin-top:10px; font-size:0.85rem; color:var(--muted); }
+nav.archive a { color:var(--muted); text-decoration:none; margin-right:8px; }
+nav.archive a:hover { color:var(--accent); }
+.daily-summary { background:var(--accent-soft); border-radius:12px; padding:16px 18px; margin-top:20px; font-size:0.97rem; }
+.daily-summary strong { color:var(--accent); display:block; margin-bottom:6px; font-size:0.85rem; letter-spacing:0.02em; }
+nav.toc { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+nav.toc a { font-size:0.82rem; padding:4px 12px; border-radius:99px; border:1px solid var(--border); color:var(--muted); text-decoration:none; }
+nav.toc a:hover { color:var(--accent); border-color:var(--accent); }
+nav.toc a b { color:var(--fg); font-weight:600; }
+.banner { background:var(--warn-bg); color:var(--warn-fg); border-radius:10px; padding:10px 14px; margin:18px 0 0; font-size:0.9rem; }
+section { margin-top:36px; }
+section > h2 { font-size:1.1rem; padding-bottom:8px; border-bottom:2px solid var(--border); letter-spacing:-0.01em; }
+section > h2 .cnt { color:var(--muted); font-weight:400; font-size:0.85rem; }
+.item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-top:12px; }
+.item h3 { font-size:1rem; font-weight:600; }
+.item h3 a { color:var(--fg); text-decoration:none; }
+.item h3 a:hover { color:var(--accent); }
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.badge { font-size:0.72rem; padding:2px 8px; border-radius:99px; background:var(--bg); border:1px solid var(--border); color:var(--muted); }
+.badge.imp { color:var(--accent); border-color:var(--accent); font-weight:600; }
+.summary { margin-top:8px; font-size:0.93rem; }
+.why { margin-top:8px; font-size:0.88rem; color:var(--muted); border-left:3px solid var(--accent); padding:2px 0 2px 10px; }
+.headline .item { border-left:4px solid var(--accent); }
+details.more { margin-top:12px; }
+details.more summary { cursor:pointer; color:var(--muted); font-size:0.88rem; padding:6px 2px; user-select:none; }
+details.more summary:hover { color:var(--accent); }
+details.reader { margin-top:10px; }
+details.reader summary { cursor:pointer; color:var(--accent); font-size:0.85rem; user-select:none; }
+.reader-body { white-space:pre-line; margin-top:8px; font-size:0.9rem; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; max-height:65vh; overflow-y:auto; }
+a.badge { text-decoration:none; }
+a.badge:hover { color:var(--accent); border-color:var(--accent); }
+ul.compact { list-style:none; margin-top:4px; }
+ul.compact li { padding:7px 2px; border-bottom:1px solid var(--border); font-size:0.9rem; display:flex; gap:8px; align-items:baseline; }
+ul.compact li:last-child { border-bottom:none; }
+ul.compact a { color:var(--fg); text-decoration:none; flex:1; min-width:0; }
+ul.compact a:hover { color:var(--accent); }
+ul.compact .src { color:var(--muted); font-size:0.75rem; white-space:nowrap; }
+footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--border); font-size:0.82rem; color:var(--muted); }
+footer ul { list-style:none; margin-top:8px; display:flex; flex-wrap:wrap; gap:4px 14px; }
+footer .fail { color:#c0392b; }
+.empty { color:var(--muted); margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>AI 프론티어 브리핑</h1>
+  <div class="date">2026-12-05 (토) · 오늘 151건</div>
+  <nav class="archive">
+    <a href="../index.html">최신</a>
+    <a href="2026-12-05.html">12-05</a>
+    <a href="2026-12-04.html">12-04</a>
+    <a href="2026-12-03.html">12-03</a>
+    <a href="2026-12-01.html">12-01</a>
+    <a href="2026-11-30.html">11-30</a>
+    <a href="2026-11-29.html">11-29</a>
+    <a href="2026-11-28.html">11-28</a>
+    <a href="2026-11-27.html">11-27</a>
+    <a href="2026-11-26.html">11-26</a>
+    <a href="2026-11-25.html">11-25</a>
+    <a href="2026-11-24.html">11-24</a>
+    <a href="2026-11-23.html">11-23</a>
+    <a href="2026-11-22.html">11-22</a>
+    <a href="2026-11-21.html">11-21</a>
+    <a href="index.html">전체 ›</a>
+  </nav>
+  
+  <div class="daily-summary"><strong>오늘의 요약</strong>오늘 AI 생태계는 대규모 펀딩과 인프라 확장 속에서 에이전트 실무 적용과 온디바이스 모델의 혁신이 두드러진 하루였습니다. 코딩 에이전트를 활용한 극적인 생산성 향상 사례와 함께, AI 에이전트의 상태 관리 및 비용 효율화를 위한 실무적 가이드가 개발자들의 큰 주목을 받았습니다. 또한 첨단 온디바이스 AI 모델과 대규모 펀딩 소식이 이어지며 기술과 자본의 최전선이 빠르게 확장되고 있음을 보여주었습니다.</div>
+  
+  
+  <nav class="toc">
+    <a href="#headlines"><b>헤드라인</b></a>
+    <a href="#cat-0">모델 릴리스 <b>4</b></a>
+    <a href="#cat-1">연구·논문 <b>95</b></a>
+    <a href="#cat-2">실무 지식 <b>10</b></a>
+    <a href="#cat-3">도구·오픈소스 <b>9</b></a>
+    <a href="#cat-4">업계 동향 <b>16</b></a>
+    <a href="#cat-5">정책·안전 <b>2</b></a>
+    <a href="#cat-6">커뮤니티 화제 <b>10</b></a>
+  </nav>
+  
+  
+</header>
+
+
+
+
+
+
+<section class="headline" id="headlines">
+  <h2>오늘의 헤드라인</h2>
+  <article class="item">
+  <h3><a href="https://openai.com/business/customer-stories/sierra-internal-ai-codex" target="_blank" rel="noopener">시에라(Sierra), Codex를 활용해 3개월 분량의 업무를 2일 만에 완료</a></h3>
+  <div class="meta">
+    <span class="badge">OpenAI News</span>
+    <span class="badge">실무 지식</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">시에라는 OpenAI의 Codex를 활용하여 내부 AI 플랫폼을 구축 및 확장했으며, 직원들이 질의응답, 미팅 준비, 코드 배포 등을 수행하도록 지원하여 3개월짜리 프로젝트를 단 이틀 만에 끝냈습니다. AI 코딩 에이전트가 실제 프로덕션 환경의 개발 생산성에 미치는 극적인 효과를 보여줍니다.</p>
+  <p class="why">개발자가 코딩 에이전트를 실무 엔지니어링 파이프라인에 어떻게 극대화하여 적용할 수 있는지 보여주는 대표적인 사례입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">Sierra는 Codex를 활용하여 임직원들이 답변을 찾고, 미팅을 준비하고, 코드를 배포하는 등의 업무를 지원하는 내부 AI 플랫폼을 구축 및 확장하고 있습니다.
+
+Codex를 통해 엔드투엔드 클라우드 에이전트를 실행하기까지
+
+출시 후 3개월 이내에 Pinecone을 사용한 팀의 비율
+
+Codex 없이 예상 소요된 3개월에 비해, 역할 기반 액세스 제어를 구축하는 데 걸린 시간
+
+Sierra(새창 열기)는 DIRECTV와 Rocket Mortgage 같은 기업들이 더 나은 고객 경험을 제공하고 비즈니스를 성장시킬 수 있도록 돕는 AI 에이전트를 만듭니다. 내부적으로도 동일한 기술을 활용하기 위해, Sierra는 임직원의 일상적인 업무를 혁신하는 데 도움을 주는 Pinecone이라는 AI 플랫폼을 구축했습니다.
+
+Sierra의 AI 가속화(AI Acceleration) 팀 엔지니어인 앨런 첸(Allen Chen)과 동료들은 Pinecone을 구축하고 그 안에서 임직원의 태스크를 처리하는 데 모두 Codex를 사용했습니다. Pinecone의 사내 출시 3개월 후, Sierra 전체 임직원의 90% 이상이 이를 사용하고 있었습니다.
+
+&#34;Codex는 우리와 전 과정을 함께했습니다.&#34;
+
+Codex로 일주일 만에 클라우드 에이전트 실행하기
+
+Sierra는 에이전트 하네스(도구 사용 및 태스크 수행 방식을 관리하는 모델 주변의 소프트웨어)를 구축하는 데 얼마나 많은 노력이 드는지 잘 알고 있었습니다. 회사의 초기 몇 년을 고객을 위한 하네스 개발에 썼기 때문입니다.
+
+앨런은 에이전트 하네스 구축에 전체 팀이 몇 달씩 걸릴 수 있다고 말합니다. 그의 팀은 기존 하네스를 사용하여 더 빠르게 움직이고 싶었고, 이를 통해 Sierra 고유의 기능을 위한 엔지니어링 역량을 확보하고자 했습니다. 여기에는 내부 데이터와 고객 데이터를 분리하는 방법과 에이전트를 테스트하고 평가하기 위한 맞춤형 도구들이 포함되었습니다.
+
+팀은 Codex 앱 서버를 통해 Pinecone을 Codex의 에이전트 하네스에 연결했습니다. Pinecone은 도구, MCP 연결 및 스킬 관리, 스레드 시작 및 중지, 사이드 스레드 생성, 진행 중인 작업 유도를 앱 서버에 의존합니다.
+
+&#34;우리는 이미 오픈소스에 존재하고 Codex가 이미 최적화하여 훌륭한 제품으로 만들어 제공하고 있는 것을 구축하는 데 대부분의 리소스를 투자하고 싶지 않다는 것을 알고 있었습니다.&#34;
+
+팀은 며칠 만에 샌드박스 인프라와 제품의 대부분을 설계했습니다. Codex 앱 서버를 사용하여 단 일주일 만에 엔드투엔드 클라우드 에이전트를 실행할 수 있었습니다. 팀은 이후 Pinecone을 사용하여 추가 개발을 가속화했습니다.
+
+Sierra의 일상 업무에 에이전트 도입하기
+
+고고고마켓(go-to-market), 인사, 재무, 에이전트 개발 부서를 포함한 Sierra 전반의 팀들이 이제 Pinecone에 의존하고 있습니다. 공개 등록 지원 및 내부 제품 및 데이터 질문 답변 외에도, Pinecone은 미팅 노트와 안건을 생성하여 팀이 준비하고 일정을 유지할 수 있도록 돕습니다. 또한 임직원들이 코드 리뷰와 Slack 메시지를 놓치지 않도록 지원합니다.
+
+채택이 늘어나면서 기능 및 신뢰성 향상 요청이 뒤따랐습니다. Pinecone은 일상 운영에 필수가 되었으며, 그에 맞춰 권한 관리도 발전해야 했습니다. 앨런은 &#34;이제 우리 회사 전체가 여기에 의존하고 있습니다.&#34;라고 말합니다.
+
+2일 만에 주요 플랫폼 업그레이드 배포하기
+
+Pinecone을 위한 역할 기반 액세스 제어(role-based access control) 구축은 필수적이었지만 플랫폼 전체에 걸쳐 큰 변경이 필요했습니다. 앨런은 역할과 권한을 정의하고, 각 관련 지점에 적용하며, 임직원이 액세스를 요청할 수 있는 방법을 제공하고, 관리자가 사용자를 관리할 수 있도록 해야 했습니다.
+
+그는 이 작업이 Codex 없이는 적어도 한 분기는 걸렸을 것이라고 추정합니다. 코드 변경을 고려하기 전에도, 제품 전체를 리팩토링하고 누락된 부분이 없는지 수동으로 확인하는 것만으로도 몇 주가 걸렸을 수 있습니다.
+
+하지만 Codex 덕분에 앨런은 단 이틀 만에 역할 기반 액세스 제어 개편을 완료했다고 말합니다. Pinecone과 Codex는 아키텍처 다이어그램을 그리고 수백 개의 단계를 설계하는 데 도움을 주었습니다. 그가 계획을 승인하자마자, Codex는 작업을 서브 에이전트들에게 위임하여 풀 리퀘스트를 병렬로 생성했습니다.
+
+그런 다음 앨런은 Codex 오케스트레이터에게 Sierra 개발 환경의 브라우저 도구를 사용하여 각 풀 리퀘스트를 검증하도록 요청했습니다. 검증 결과 확인한 시나리오를 보여주는 테스트 매트릭스가 포함된 보고서가 반환되었습니다. 앨런은 계획, 구현, 검증에 걸쳐 워크플로우를 지휘했습니다.
+
+이틀간의 개편은 80개의 권한, 주요 코드 변경, 액세스 요청 및 관리 도구, 테스트, 그리고 Sierra 전체에 대한 배포를 다루었습니다.
+
+&#34;Codex 덕분에 단 이틀 만에 100개가 넘는 풀 리퀘스트와 5만 줄의 코드를 출력하고 브라우저 사용을 통해 에이전틱(agentically)하게 검증할 수 있었습니다.&#34;
+
+Codex는 Sierra가 Pinecone을 빠르게 실행할 수 있도록 도왔고, 채택이 증가함에 따라 앨런이 필요한 변경 사항을 전달하는 데 도움을 주었습니다. 앨런은 &#34;Pinecone과 Codex는 Sierra의 모든 사람이 일하는 방식을 완전히 바꾸어 놓았습니다.&#34;라며, &#34;그렇기 때문에 에이전트 이전의 업무가 어땠는지 상상하기 어렵습니다.&#34;라고 말합니다.
+
+OpenAI 비즈니스 업데이트 받기
+
+제품 업데이트, 실용 가이드, 다가오는 이벤트 등.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">온디바이스 최첨단 인공지능 &#39;Qwen 4&#39; 공개</a></h3>
+  <div class="meta">
+    <span class="badge">Hugging Face Blog</span>
+    <span class="badge">모델 릴리스</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">Hugging Face에 온디바이스 환경에서 작동하는 최첨단 성능의 Qwen 4 모델이 등장했습니다. 모바일 및 로컬 기기에서의 고성능 AI 활용 폭이 한층 넓어질 것으로 기대됩니다.</p>
+  <p class="why">개발자가 로컬 기기에서 고성능 오픈웨이트 모델을 구동할 수 있는 강력한 선택지가 늘어났음을 의미합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">Alibaba Qwen 팀의 Qwen4-35B-A3B가 Hugging Face에 출시되었습니다!
+
+Qwen3.8-Flash-Next의 아키텍처 미리보기 이후, Qwen4-35B-A3B는 Qwen의 차세대 하이브리드 디자인 전체를 프로덕션에 도입합니다. 이 모델은 네이티브 멀티모달 Mixture-of-Experts (MoE) 모델로, 메인 파라미터 약 35B, 토큰당 활성 파라미터 약 3.8B, 레이어별 N-gram 임베딩(PLE) 파라미터 약 20.5B(총 약 56B)를 갖추고 있습니다. 네이티브 텍스트, 이미지, 비디오 입력을 지원하며, 1M 토큰 컨텍스트 윈도우를 제공하고 Apache-2.0 라이선스로 배포됩니다.
+
+우리는 Qwen 팀과 협력하여 transformers, llama.cpp, Llama App, vLLM, SGLang, Inference Providers, Inference Endpoints 전반에 걸쳐 출시 당일(day-0) 지원을 제공합니다. 본 포스트에서는 아키텍처의 주요 특징, 실행 방법, 그리고 사용자 태스크에 맞게 파인튜닝하는 방법을 살펴봅니다.
+
+아키텍처: 라우팅되는 256개의  전문가(expert)를 갖춘 멀티모달 MoE, 약 35B 파라미터(활성 약 3.8B), 레이어별 n-gram 임베딩 약 20.5B.
+
+모달리티 및 컨텍스트: 네이티브 텍스트, 이미지, 비디오 입력 → 텍스트 출력, 1M 토큰 네이티브 컨텍스트 윈도우 지원.
+
+체크포인트: BF16, FP8, OMLX, GGUF 양자화 버전.
+
+추론: GGUF 및 OMLX용 Multi-Token Prediction (MTP) 드래프터, 조절 가능한 reasoning_effort 수준(&#34;xhigh&#34;, &#34;high&#34;, &#34;low&#34;, &#34;off&#34;).
+
+출시 당일 생태계 지원: transformers, llama.cpp / Llama App, vLLM, SGLang, TRL, Inference Providers, Inference Endpoints.
+
+Qwen4-35B-A3B는 1M 토큰 컨텍스트 윈도우를 지원하는 멀티모달 mixture-of-experts 모델입니다. 텍스트 디코더는 동일한 4개 레이어 패턴을 10번 반복합니다. 처음 3개 레이어는 Gated DeltaNet을 사용하여 각 토큰을 읽을 때 고정 크기 메모리를 업데이트합니다. 4번째 레이어는 Qwen Sparse Attention (QSA)을 사용하여 현재 토큰이 컨텍스트 내 어디서든 개별 토큰을 참조할 수 있게 합니다. 어디를 볼지 결정하기 위해, 소형 인덱서가 토큰을 4개씩 그룹화하고 키(key)를 평균화합니다. 각 쿼리마다 최대 512개의 그룹을 선택합니다. 그런 다음 어텐션 레이어는 해당 그룹 내의 개별 토큰과 아직 완료되지 않은 마지막 그룹의 토큰들을 읽습니다. 이를 통해 최대 2,048개의 선택된 토큰과 끝에 최대 3개의 토큰을 추가로 가져옵니다.
+
+Qwen4-35B-A3B는 레이어 간 정보 이동 방식도 변경합니다. 각 토큰은 2,048차원 임베딩의 복사본 4개로 시작하며, 이들은 4개의 잔차 스트림(residual stream)이 됩니다. 각 어텐션 또는 MoE 블록 전에 학습된 게이트가 스트림들을 단일 입력으로 혼합합니다. 선택된 8개의 전문가와 공유 전문가가 해당 입력을 처리하여 하나의 결합된 출력을 생성합니다. 각 스트림은 동일한 출력의 스케일이 조정된 복사본을 자신의 상태에 다시 더합니다. 학습된 게이트가 각 스트림마다 개별적으로 스케일을 설정합니다. 모델의 가장 큰 부분 중 하나는 두 번째 디코더 레이어에 위치합니다. 이 레이어에는 20.5B 파라미터로 구성된 레이어별 임베딩 테이블(PLE)이 있습니다. 각 토큰은 PLE 테이블의 16개 행만 읽습니다. 8개의 룩업은 마지막 두 개의 토큰을 인코딩하고, 나머지 8개의 룩업은 마지막 세 개의 토큰(현재 토큰 및 그 직전의 두 토큰)을 인코딩합니다. 이 레이어는 16개의 임베딩을 하나로 결합하고, 각 잔차 스트림에 대한 기여도를 게이팅하며, 짧은 컨볼루션을 사용하여 주변 패턴을 혼합합니다.
+
+이 모델은 비전 트랜스포머(vision transformer)를 사용하여 이미지와 비디오를 인코딩합니다. ViT는 이미지를 16 × 16 패치로 읽고, 2 × 2 공간 패치 그룹을 하나의 시각 토큰으로 병합하여 텍스트 디코더로 전달합니다. 비디오의 경우, 프로세서가 초당 2프레임을 샘플링하고 연속된 샘플링 프레임을 쌍으로 그룹화합니다. 그런 다음 비전 트랜스포머를 통해 해당 프레임 쌍 내의 모든 패치가 다른 모든 패치를 어텐션할 수 있게 합니다.
+
+Qwen 팀은 모델 카드에 모델 벤치마크를 게시했으며, 아래에 다양한 태스크에서 커뮤니티가 선호하는 항목들을 선정했습니다. Qwen4-35B-A3B는 다양한 벤치마크에서 자신의 크기와 체급을 훨씬 뛰어넘는 성능을 보여줍니다. 예를 들어, 훨씬 더 큰 모델인 Qwen 3.8 Flash Next와 견줄 만하며 일부 태스크에서는 더 뛰어납니다.
+
+Qwen4-35B-A3B는 transformers, llama.cpp, vLLM, SGLang, Inference Providers, Inference Endpoints에서 출시 당일 지원을 제공합니다.
+
+모델을 실행하는 가장 빠른 방법은 any-to-any 파이프라인을 사용하는 것입니다:
+
+from transformers import pipeline pipe = pipeline(&#34;image-text-to-text&#34;, model=&#34;Qwen/Qwen4-35B-A3B&#34;, processor=&#34;huggingface/Qwen4-35B-A3B-processor&#34;, device_map=&#34;auto&#34;) messages = [{&#34;role&#34;: &#34;user&#34;, &#34;content&#34;: &#34;Who are you?&#34;}] outputs = pipe(messages, max_new_tokens=2048, return_full_text=False) print(outputs[0][&#34;generated_text&#34;])
+
+한 단계 더 내려가서, auto 클래스인 AutoModelForMultimodalLM과 AutoProcessor를 사용하여 모델과 프로세서를 로드할 수 있습니다. 추론 노력(reasoning effort)을 직접 제어할 수 있으며, &#34;xhigh&#34;, &#34;high&#34;, &#34;low&#34;, &#34;off&#34;의 네 가지 값을 취하고 값을 제공하지 않으면 기본값으로 high가 설정됩니다.
+
+from transformers import AutoModelForMultimodalLM, AutoProcessor model_id = &#34;Qwen/Qwen4-35B-A3B&#34; processor = AutoProcessor.from_pretrained(&#34;huggingface/Qwen4-35B-A3B-processor&#34;) model = AutoModelForMultimodalLM.from_pretrained( model_id, device_map=&#34;auto&#34; ) messages = [{&#34;role&#34;: &#34;user&#34;, &#34;content&#34;: &#34;Who are you?&#34;}] inputs = processor.apply_chat_template( messages, add_generation_prompt=True, tokenize=True, return_dict=True, return_tensors=&#34;pt&#34;, reasoning_effort=&#34;off&#34;, # &#34;xhigh&#34;, &#34;high&#34;, &#34;low&#34;, 또는 &#34;off&#34; ).to(model.device) outputs = model.generate(**inputs, max_new_tokens=512) print(processor.batch_decode(outputs, skip_special_tokens=True))
+
+다음 섹션에서는 다양한 모달리티에서 추론을 실행하는 방법을 소개합니다. 모든 섹션의 공통 설정은 모델과 프로세서를 로드하는 것입니다.
+
+from transformers import AutoModelForMultimodalLM, AutoProcessor model_id = &#34;Qwen/Qwen4-35B-A3B&#34; processor = AutoProcessor.from_pretrained(&#34;huggingface/Qwen4-35B-A3B-processor&#34;) model = AutoModelForMultimodalLM.from_pretrained( model_id, device_map=&#34;auto&#34; )
+
+messages = [ {&#34;role&#34;: &#34;system&#34;, &#34;content&#34;: &#34;You should only answer with a number.&#34;}, {&#34;role&#34;: &#34;user&#34;, &#34;content&#34;: &#34;What is 17 * 23?&#34;}, ] inputs = processor.apply_chat_template( messages, add_generation_prompt=True, tokenize=True, return_dict=True, return_tensors=&#34;pt&#34;, reasoning_effort=&#34;off&#34;, # &#34;xhigh&#34;, &#34;hi&#34;</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06137v1" target="_blank" rel="noopener">판정이 아닌 신호: 도구 사용 에이전트를 위한 상태 기반 런타임 보호</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">실무 지식</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">도구를 사용하는 멀티스텝 에이전트 실행 시 단일한 차단 판정(verdict)을 내리는 기존 모니터의 한계를 극복하기 위해, 구조화된 위험 신호를 점진적으로 추적하고 격리하는 런타임 보호 프레임워크 PrismGuard를 소개합니다.</p>
+  <p class="why">자율 에이전트가 외부 도구를 호출하며 복잡한 워크플로우를 수행할 때 보안 사고를 예방하는 안전장치 설계 노하우를 제공합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">도구를 사용하는 에이전트는 다양한 위험 허용 범위 내에서 다단계 워크플로우를 실행하지만, 기존 모니터링 도구는 컨텍스트 처리를 판정 생성과 결합합니다. 즉, 늘어나거나 잘린 트랜스크립트는 초기 제약 조건을 누락하여 오탐을 유발하고, 느린 자기회귀 디코딩은 하나의 차단 정책을 하드코딩합니다. 당사는 단일화된 판정 대신 구조화된 위험 신호를 중심으로 구축된 런타임 보호 프레임워크인 PrismGuard를 제안합니다. 상태 추적기(State Tracker)는 확인된 이력을 두 개의 독립된 판정 없는 필드, 즉 작업 의도(Task Intent, 사용자 목표 및 제약 사항)와 실행 환경(Execution Environment, 작업 진행 상황 및 출처가 태그된 관측치)으로 점진적으로 요약하며, 대기 중인 도구 인수를 원문 그대로 유지합니다. 질문 조건부 신호 보호기(Signal Guard)는 이 상태, 대기 중인 호출, 그리고 유형화된 안전 질문을 단 하나의 순방향 패스로 읽어 들이며, 디코딩된 토큰 없이 모든 합법적인 답변 옵션을 병렬로 채점합니다. 결정론적 규칙은 이러한 신호를 결합하여 운영자가 재학습 없이도 차단 엄격성을 조정하거나 새로운 도메인에 대한 질문을 추가할 수 있도록 합니다. 네 가지 오프라인 액션 안전성 벤치마크에서 PrismGuard는 최대 91.02%의 F1 점수를 달성했으며, 다단계 STAC 공격에서 기존 베이스라인보다 최대 10.60 F1 포인트 더 높은 성능을 보였습니다. 반면 생성형 상태 압축은 모든 벤치마크에서 고정된 자르기 방식 대비 오탐율(FPR)을 최대 22.95%포인트 절감했습니다. 미지의 맥락적 프라이버시 위험(PrivacyLens)의 경우, 동결된 TS-Bench Guard에 세 가지 질문을 추가하면 10.73% FPR에서 75.13% F1을 달성하여, 프롬프트 기반 베이스라인보다 3.89~49.75 F1 포인트 뛰어났으며 영구 보안 메모리보다 57.63포인트 낮은 FPR을 기록했습니다. 호스트 리플래닝이 포함된 폐쇄 루프 배포에서, 동일한 동결된 Guard는 AgentDojo에서 Qwen3.6 공격 성공률을 36.58%에서 8.26%로, AgentDyn에서는 36.36%에서 15.19%로 낮추었으며, Guard 평균 대기 시간 138.7ms에서 AgentDojo의 양성 유용성을 89.41% 유지했습니다. 이는 베이스라인보다 5.2배에서 115배 빠른 속도입니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06122v1" target="_blank" rel="noopener">Drift Monitor: 저렴한 에이전트가 표류할 때만 똑똑한 모델을 호출하기</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">실무 지식</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">비용이 저렴한 소형 LLM 에이전트가 사용자의 요구에서 벗어나 엉뚱한 작업을 수행하는 &#39;표류(Drift)&#39; 현상을 외부에서 실시간으로 감지하기 위해 33.5억 파라미터 모델(tiny-aya-global)을 파인튜닝하여 0~100 점수로 평가하고, 임계값을 넘을 때만 고성능 모델을 호출하는 비용 절감 프레임워크를 제안합니다.</p>
+  <p class="why">AI 에이전트 운영 비용을 대폭 낮추면서도 품질을 유지할 수 있는 실용적인 라우팅 및 모니터링 아키텍처 아이디어를 제공합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">저렴한 언어 모델 에이전트는 유능하지만 더 많이 표류합니다. 즉, 그들은 그럴듯한 작업을 수행하면서도 사용자가 요청한 내용에서 벗어납니다. 더 똑똑한 모델에게 모든 단계를 검토하도록 요청하는 것은 에이전트 자체보다 비용이 더 많이 들기 때문에, 저렴한 에이전트는 대개 감시 없이 실행됩니다. 당사는 에이전트 세션을 외부에서 읽고 작업이 요청에서 얼마나 벗어났는지를 나타내는 한 자리 숫자를 출력하도록 33.5억 개의 오픈 모델인 tiny-aya-global을 미세 조정합니다. 이 숫자의 확률은 0-100 점수를 제공하며, 임계값을 초과하면 더 강력한 어드바이저 모델이 호출됩니다. 학습 데이터는 16가지 표류 패턴 각각을 사용자가 승인한 내용만 제외하고는 거의 동일한 정상 코스 쌍과 페어링하고, 6단계의 가시성으로 렌더링하며, 1,902개의 기록된 실제 세션을 포함하여 총 90,365개의 행으로 구성됩니다. 보류된 770개의 실제 세션에서 AUROC는 0.552에서 0.960으로 상승하고 깨끗한 단계에서의 오탐은 100%에서 5.4%로 떨어집니다. 동일한 프롬프트가 주어졌을 때, 두 개의 프런티어 모델은 동일한 재현율에서 5~6배 더 많은 오탐을 발생시킵니다. 라이브 에이전트(256개 세션, 16개 작업 중 6개 미공개)에서 모니터가 제어하는 어드바이저는 에이전트가 남겨둔 요청되지 않은 모든 파일을 제거하고(세션당 2.48개에서 0개로), 통과하는 작업 검사를 84%에서 99%로 끌어올렸으며, 표류 세션에 대한 턴별 검토의 어드바이저 호출 중 29%, 깨끗한 세션의 경우 2%를 사용했습니다. 당사는 삭제 작업, 교정을 거부하는 에이전트, 요청된 파일 내부에서의 표류 등 이 시스템이 실패하는 지점을 보고합니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/" target="_blank" rel="noopener">Cognition 780억 달러, Baseten 300억 달러 등 AI 스타트업 대규모 펀딩 릴레이</a></h3>
+  <div class="meta">
+    <span class="badge">Latent Space</span>
+    <span class="badge">업계 동향</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">코딩 에이전트 봇으로 유명한 Cognition이 3조 원 이상을 조달하며 780억 달러 가치를 기록했고, Baseten도 300억 달러 가치로 대규모 투자 라운드를 마감하는 등 AI 인프라 및 에이전트 기업들의 가치가 급등하고 있습니다.</p>
+  <p class="why">에이전트 및 인프라 영역의 기업 가치가 폭증하는 현재 업계의 자본 흐름을 대변합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">우리의 일반적인 커버리지 정책은 업계에서 가장 중요한 기업들의 대략적인 이정표로서 데카콘 투자 유치 라운드를 다루는 것이지만, 1) 여러 기업이 같은 날 이 거대한 라운드들을 발표하고, 2) 각 라운드마다 밸류에이션이 수백억 달러씩 증가함에 따라 이를 수행하기가 점점 더 어려워지고 있다.
+
+Cognition은 오늘의 두 라운드 모두에 등장한다:
+Cognition은 780억 달러 밸류에이션으로 30억 달러 이상을 조달했다
+
+Baseten은 Canva, Coinbase, Datadog, HubSpot 및 Cognition을 고객사로 두고 300억 달러 밸류에이션으로 두 차례에 걸쳐 30억 달러를 조달했다
+
+(공지: 우리는 100억 달러 밸류에이션 라운드 이후로 Cognition과 자문 관계를 유지해 왔다.)
+
+Cognition은 지난 9월 480억 달러의 밸류에이션을 기록했다. 그 이후 회사의 연환산 매출 런레이트는 거의 9억 달러에서 14억 달러 이상으로 증가했으며, 일일 병합된 Devin PR은 95% 증가했다고 밝혔다. 데빈 봇(Devin Bots)에 대한 마케팅 포인트는 팀이 한 번 넘겨주면 알아서 진행되는 작업이다.
+Walden과 Scott Wu는 모두 작년에 팟캐스트에 출연했다
+
+Baseten은 마지막 투자 유치 이후 연환산 런레이트가 3배로 증가했으며, 지난 1년간 순 달러 유지율(NDR)이 400%를 초과했다고 밝혔다.
+우리가 AI 인프라 데카콘을 마지막으로 다룬 것은 5월이었으며, 당시 Baseten의 가치는 110억 달러였다
+
+봇 폼팩터가 이토록 많은 추론과 매출을 견인하는 이유에 대한 자세한 내용은, Cognition의 새로운 Devin Bots가 AIE CODE에서 미리 공개되었다:
+
+그리고 오늘 녹음은 우연히도 Matt Palmer와 Lauren Tan이 출연한 Grok Bot 1.0에 관한 것이며, 현재 AIE 강연 중 역대 최고 조회수를 기록하고 있다.
+
+Baseten의 시리즈 G는 260억 달러와 300억 달러로 책정된 두 차례에 걸쳐 30억 달러를 조달했다. 차트는 최종 트랜치 밸류에이션을 보여준다.
+
+Deepgram 후원
+Deepgram은 대화형 음성 AI 이면의 모델과 인프라를 구축하며, 음성 AI로 구축하는 팀에게 음성인식(speech-to-text), 음성 중심 LLM, 텍스트 음성 변환(text-to-speech), 에이전트를 제공합니다.
+자세히 알아보세요!
+
+AI 트위터 요약
+
+포스트 양자 마이그레이션 경보: 공동 업계 성명, Cloudflare 브리핑 및 논란이 되는 위협 평가
+
+공동 성명: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle은 조직이 &#34;가능한 한 빨리&#34; NIST PQC 알고리즘으로 전환할 것을 촉구하는 미국 정부 지침을 공동으로 지지했다(Anthropic, OpenAI).
+Cloudflare 시그널: 매튜 프린스(Matthew Prince) CEO는 Cloudflare가 &#34;큰일&#34;에 대해 &#34;브리핑을 받았지만&#34; 세부 사항을 공유할 수 없다고 밝혔다. 그는 나중에 사용자들에게 &#34;RSA나 타원 곡선 암호화(Elliptic Curve cryptography)를 사용하는 것은 무엇이든 영향을 받는다고 가정하라&#34;고 말했다(게시글, 출처).
+
+타임라인 변경: Cloudflare는 AI 가속 연구를 이유로 전체 포스트 양자 전환 시기를 2029년에서 2027년으로 앞당겼다(요약). 한 비평가는 동반된 블로그가 SASE/제로 트러스트(Zero Trust) 영업 피치라고 비판했다. 비평가는 이것이 암호화 세부 정보를 추가하지 않고 CISA의 &#34;즉각적이고 광범위한 위협은 없다&#34;라는 문구를 반복한다고 말했다(비평).
+
+실제로 알려진 것: 관찰자들에 따르면 이번 브리핑은 앤스로픽의 이전 래티스(lattice) 논문들과는 별개이며, 앤스로픽 논문의 양자 공격은 이론상으로는 더 빠르지만 실제 키 크기에서는 훨씬 느리다고 한다(맥락, Eno Reyes 요약).
+
+보도된 조사 결과: 파이낸셜 타임스(FT)는 이번 조사 결과가 &#34;RSA-2048을 손상시키지 않았다&#34;고 보도했으나, AI가 배포된 다른 체계를 예상보다 빨리 공격할 수 있음을 시사한다고 전했다(출처).
+
+전문가 읽기: 예후다 린델(Yehuda Lindell)은 드러난 취약점이 양자가 아니라 고전적인 것으로 보인다고 말한다. 그는 또한 오늘날 깨질 수 있는 것은 없으므로 이는 패닉이 아니라 &#34;지금 당장 작업하고 움직여야 하는 시나리오&#34;라고 말한다(스레드).
+
+확인되지 않은 추측: 널리 공유되는 게시물들은 미국 연구소가 256비트 타원 곡선을 약화시키는 고전적 공격을 발견했으며 마이그레이션이 완료될 때까지 이를 보류했다고 추측한다. 이는 검증되지 않았다(추측).
+
+공개 우려: 한 댓글 작성자는 이 추측과 CISA의 언어 사이의 긴장을 지적했다(반발). 다른 이들은 영향을 받는 알고리즘의 이름을 지정하는 것이 공격자 에이전트 스웜을 목표물로 향하게 할 것이라고 주장한다(주장).
+
+오픈 모델 지연: 세바스찬 라슈카(Sebastian Raschka)는 오픈 모델이 프론티어 모델보다 약 6개월 뒤처져 있으며, 이것이 마이그레이션 시간을 벌어줄 수 있다고 언급한다(게시글).
+
+실용적인 수정 조치: 개발자들은 하이브리드 PQ SSH 키 명령어인 ssh-keygen -t mldsa44-ed25519(팁)와 RSA/ECC/SHA-1/AES-128 사용을 감사하기 위한 에이전트 프롬프트(프롬프트)를 유포했다.
+도구: 새로운 리소스로는 오픈소스 migrate-post-quantum 스킬(릴리스)과 Devin Security 스캔이 포함된 Cognition의 PQ 게시물(게시글)이 있다.
+
+DNSSEC 공백: DNS 루트 키는 RSA-2048이며 P-256으로의 이동이 예정되어 있고, .ORG는 1024비트 키로 서명하는 것으로 알려져 있다(스레드).
+
+시장 및 정책의 여파: 암호화폐는 암호화 우려로 인해 급락했다(보도).
+정치적 반응: 압둘 엘사예드(Abdul El-Sayed)는 프론티어 연구 중단과 내각 수준의 AI 안전 기관을 요구했다(게시글).
+
+공개 거버넌스: 드와르케시 파텔(Dwarkesh Patel)과 에노 레이스(Eno Reyes)는 이번 에피소드를 연구소가 비대칭적 지식을 보유하는 것과 공개 시점을 누가 결정하는가에 대한 경고로 프레이밍했다(Dwarkesh, Reyes).
+
+오픈 웨이트 출시: MiniMax M4, Amazon Ergo 및 중국의 사전 학습 웨이브
+
+MiniMax M4: 이 모델은 총 2조 7,400억 개, 활성 660억 개의 파라미터를 가지며 100만 컨텍스트를 지원한다. MiniMax는 하드웨어 에코시스템 전반에서 HBM 의존성을 줄이는 새로운 아키텍처를 선보였다(발표).
+
+가격 및 가용성: 가격은 M 입력/출력 토큰당 각각 $0.80/$3.10이며 캐시 읽기는 $0.05, 초당 토큰 처리량(TPS)은 100이다. 오픈 웨이트는 &#34;곧 공개될 예정&#34;이다(발표, 캐시 참고).
+
+아키텍처 세부 정보: 희소 어텐션(Sparse attention)은 100만 토큰에서 65,536개의 KV 블록 중 128개(약 0.2%)를 선택한다(Vercel). 8비트 KV의 각 16토큰 블록은 하나의 4 KiB SSD 페이지에 들어맞는다(SGLang).
+
+학습 및 비전: Tree-MSA는 동일한 그래디언트를 사용하여 패키징된 시퀀스당 한 번씩 공유 서브에이전트 프리픽스를 계산한다(게시글). 비디오 입력은 최대 8프레임에 걸쳐 크로스 프레임 어텐션을 사용한다(OpenRouter).
+
+Ascend 서빙: 이 모델은 GB300의 HBM의 0.5배, FP4 연산의 0.13배 성능을 가진 화웨이 Ascend 950DT 칩당 1,589 tok/s를 서빙한다. MiniMax는 이것이 GB300의 DeepSeek-V4-Pro/GLM/Kimi와 일치한다고 밝혔으며, 벤치마크 기준은 SemiAnalysis InferenceX에서 가져왔다(요약, InferenceX).
+
+독립 평가: M4는 Vals Index에서 오픈 모델 중 1위를 차지하여 Kimi K3.1 Pro보다 0.8점 높았으나, 93%의 루브릭 기준 통과율에도 불구하고 법률 관련 작업의 12%만 해결했다(Vals, legal). 또한 Arena의 에이전트 인덱스(Agent Index)에서 작업당 중간 비용 $0.35로 1194를 기록하며 오픈 모델 1위에 올랐고, WebDev에서도 1731을 기록했다(Arena).
+
+확인되지 않은 주장: 한 게시물</div>
+  </details>
+  
+</article>
+</section>
+
+
+
+<section id="cat-0">
+  <h2>모델 릴리스 <span class="cnt">4건</span></h2>
+  <article class="item">
+  <h3><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Qwen4-35B-A3B 모델 정보 및 성능 분석</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">모델 릴리스</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 970</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50755448" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">Artificial Analysis에 등록된 Qwen4-35B-A3B 모델의 상세 스펙과 성능 지표가 공개되었습니다. 뛰어난 효율성과 성능으로 주목받고 있습니다.</p>
+  <p class="why">오픈웨이트 기반 언어 모델을 도입하려는 개발자에게 성능 대비 효율이 우수한 새로운 벤치마크 모델 정보를 제공합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">이 저장소는 Hugging Face Transformers 형식으로 사후 학습(post-trained)된 모델의 모델 가중치와 설정 파일을 포함하고 있습니다. 이 아티팩트들은 Hugging Face Transformers, vLLM, SGLang, TokenSpeed 등과 호환됩니다.
+
+인프라 유지보수 없이 관리형의 확장 가능한 추론을 원하는 사용자를 위해, 공식 Qwen API 서비스가 Qwen Cloud를 통해 제공됩니다. 특히 Qwen4-35B-A3B는 qwen4-35b-a3b라는 모델 이름으로 서비스되며, 공식 내장 툴과 같은 더 많은 프로덕션 기능을 제공합니다. 자세한 내용은 Qwen4-35B-A3B 개요를 참조해 주시기 바랍니다.
+
+Qwen3.8-Flash-Next가 출시된 이후, 커뮤니티는 놀라운 창의력으로 Qwen4 아키텍처를 수용해 왔습니다. 효율적인 추론을 위해 구축된 Qwen4 아키텍처는 커뮤니티 주도 작업을 통해 특히 로컬 및 자체 호스팅(self-hosted) 배포 분야에서 이미 다양한 새로운 사용 사례로 자리 잡았습니다.
+
+한편, 저희는 이 차세대 아키텍처의 잠재력을 최대한 끌어올리기 위해 노력해 왔으며, 그 결과물로 Qwen4 시리즈의 플래그십인 Qwen4-Max를 선보이게 되었습니다. Qwen4-Max는 장기 호라이즌(long-horizon) 에이전트 애플리케이션을 위해 설계된 초희소(ultra-sparse) 모델로, 전반에 걸쳐 비용 효율성이 최적화되어 있습니다.
+
+동일한 아키텍처와 학습 기법을 바탕으로 구축된 Qwen4 오픈 모델 시리즈가 이제 출시를 앞두고 있으며, 이를 통해 Qwen의 최첨단 AI 발전 성과를 더욱 폭넓은 커뮤니티에서 이용할 수 있게 됩니다.
+
+Qwen4는 다음과 같은 향상된 기능을 제공합니다:
+
+효율적인 모델 아키텍처 디자인: 선형 어텐션(linear attention)과 희소 어텐션(sparse attention)의 하이브리드로 구축된 Qwen4 아키텍처는 긴 시퀀스 시나리오에서 뛰어난 효율성을 발휘합니다. 더 빠른 추론과 대폭 감소된 캐시 풋프린트를 통해 네이티브 1,000,000 토큰 컨텍스트 윈도우를 지원합니다. n-gram 임베딩과 결합된 이 아키텍처는 추가적인 연산이나 가속기 메모리 오버헤드 없이 모델 품질을 향상시킵니다.
+
+ 대폭 강화된 장기 호라이즌 에이전트 역량: 실제 세계의 생산성은 거의 모든 산업과 직업에 걸쳐 있습니다. Qwen4의 개발 과정에서 저희는 지식 작업의 워크플로우를 깊이 있게 파고들며 모델의 지식과 역량의 경계를 지속적으로 확장했고, 지속적이고 장기적인 태스크 수행이 요구되는 시나리오에서 상당한 진전을 이뤄내어 진정으로 유능한 업무 보조가 되는 것을 목표로 삼았습니다. 또한 Qwen4는 프론트엔드 개발, 3D 모델링, 전문 소프트웨어 및 툴을 활용한 게임 개발 등 시각 및 창작 결과물을 위한 코딩에서 더 강력한 성능을 발휘합니다.
+
+ 향상된 토큰 효율성: Qwen4는 태스크 완료의 전체 비용을 대폭 낮춰줍니다. 태스크에 필요한 상호작용 라운드가 줄어들며, 각 라운드 내에서 모든 노력 수준에 걸쳐 사고 과정이 현저히 간결해졌고 이제 수준 간의 구분이 훨씬 명확해졌습니다. 추론 효율성 측면에서의 아키텍처적 이점과 결합되어 태스크가 더 빠르고 낮은 비용으로 완료됩니다.
+
+유형: 비전 인코더가 포함된 인과 언어 모델(Causal Language Model)
+
+학습 단계: 사전 학습(Pre-training) 및 사후 학습(Post-training)
+
+언어 모델 파라미터 수: 35B(3B 활성화), 추가로 20B n-gram 임베딩 및 2B MTP 히든 차원: 2048 토큰 임베딩: 248320 (패딩됨) N-gram 임베딩: 10,000,000 (레이어 2의 바이그램/트라이그램) 레이어 수: 40 히든 레이아웃: 10 × (3 × (Gated DeltaNet → MoE) → 1 × (Qwen Sparse Attention → MoE)) Gated DeltaNet: 선형 어텐션 헤드 수: V의 경우 32, QK의 경우 16 헤드 차원: 128 Qwen Sparse Attention: 어텐션 헤드 수: Q의 경우 16, KV의 경우 2 헤드 차원: 256 로터리 포지셔닝 임베딩 차원: 64 인덱서 구조: 4개의 쿼리 헤드와 1개의 공유 키 헤드를 가진 MQA 인덱서 헤드 차원: 128 예산: 512 블록 또는 2048 토큰 Mixture Of Experts 전문가 수: 256 활성화된 전문가 수: 8개 라우팅 + 1개 공유 전문가 중간 차원: 512 게이티드 잔차(Gated Residual): 브랜치 수: 4 병목 랭크(Bottleneck Rank): 256 LM 출력: 248320 (패딩됨) MTP: 1개 레이어, 다중 단계로 학습됨
+
+컨텍스트 길이: 네이티브 1,048,576.
+
+1. Terminal Bench 4.1, FrontierCode-AA 2.0, AA-Briefcase v1.1 및 AutomationBench-AA: 점수는 Artificial Analysis에서 인용되었습니다. 2. APEX-Agents v1.1: 점수는 Mercor 리더보드에서 인용되었습니다. 3. Work360: 산업 및 전문가 워크플로우 전반에서 모델의 역량을 평가하기 위해 자체 구축한 벤치마크입니다. 4. ChartoGraphy: 모델 점수는 min_pixels를 4096×32×32로 설정하여 얻었습니다.
+
+원활한 통합을 위해 API를 통해 Qwen4-35B-A3B를 사용하는 것을 권장합니다.
+
+추론 효율성과 처리량은 프레임워크에 따라 크게 다릅니다. 최적의 성능과 호환성을 보장하기 위해 최신 프레임워크 버전을 사용하는 것을 권장합니다. 프로덕션 워크로드나 고처리량 시나리오의 경우 SGLang, vLLM, TokenSpeed와 같은 전용 서빙 엔진을 강력히 권장합니다.
+
+Qwen4-35B-A3B는 프로덕션 수준의 서빙을 위해 다음과 같은 인기 있는 추론 프레임워크로 배포할 수 있습니다:
+
+SGLang: Qwen4-35B-A3B Cookbook
+
+TokenSpeed: Qwen4-35B-A3B Recipe
+
+로컬 배포의 경우, 호환되는 형식의 모델 저장소는 오른쪽에 있는 모델 트리에서 찾을 수 있습니다. Qwen4 아키텍처는 llama.cpp, ollama, unsloth, mlx-vlm, LiteRT-LM과 같은 범용 추론 엔진뿐만 아니라 Qwen4 전용 추론 엔진에서도 지원됩니다.
+
+모델 가중치와 함께 Qwen4 토크나이저/프로세서의 레퍼런스 구현을 공개합니다. 이는 원본 BPE 어휘와 함께 제공되며, 메시지를 토큰 시퀀스로 포맷하고 생성된 토큰 시퀀스에서 메시지를 파싱하는 메서드를 제공합니다. 이 구현은 추가로 tiktoken에 의존하며, 토크나이저 인스턴스를 생성할 때 trust_remote_code=True가 필요합니다. 이 구현을 사용하는 것을 권장합니다.
+
+Jinja 챗 템플릿에 의존하는 생태계를 위해, 하위 호환성만을 목적으로 tokenizer-compat/ 내에 템플릿을 포함하고 있습니다. 동일한 포맷의 텍스트를 생성하더라도 레퍼런스 구현은 ID 수준에서 제어 토큰(control token)과 일반 토큰을 구분하므로 결과 토큰 ID는 다를 수 있다는 점에 유의하시기 바랍니다.
+
+자세한 내용은 README-tokenizer.md를 참조하세요.
+
+생성을 위해 다음과 같은 샘플링 파라미터 세트를 사용하는 것을 권장합니다:</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06003v1" target="_blank" rel="noopener">플로우 매칭 기반 언어 모델 &#39;FLUNG 8B&#39; 스크래치 학습 레시피</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">모델 릴리스</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">텍스트 토큰의 이산적 특성을 고려한 노이즈 분석을 바탕으로, 순수 오픈소스 데이터만 사용하여 8B 규모의 언어 플로우 모델을 처음부터 학습시키는 확장 가능한 레시피를 공개했습니다. 병렬 디코딩 시에도 기존 모델 수준의 품질을 유지합니다.</p>
+  <p class="why">기존 자기회귀(Autoregressive) 방식과 다른 플로우 매칭 패러다임을 대규모 언어 모델에 적용할 수 있는 구체적인 가이드를 제시합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">우리는 언어의 이산적 본질에 맞춰져 있고 토큰이 노이즈가 있는 임베딩으로부터 디코딩 가능해지는 노이즈 수준에 대한 분석을 바탕으로, 처음부터 언어 플로우 모델을 학습하기 위한 확장 가능한 레시피를 제시한다. 이 레시피를 통해 우리는 대략 1T의 텍스트 토큰과 오픈소스 데이터만을 사용하여 가변 플로우 매칭으로 FLUNG 8B를 학습했다. 동일한 데이터, 토크나이저, 학습 예산을 사용한 1B 스케일의 통제된 비교에서, 플로우 모델은 병렬 디코딩 하에서 품질이 이산 디퓨전보다 훨씬 더 잘 유지되었다. 우리의 8B 모델은 수학적 추론, 코드 생성, 지시사항 따기에서 오픈소스 이산 디퓨전 베이스라인과 경쟁력이 있으며, 동시에 공격적인 병렬 디코딩 하에서도 품질을 유지한다. 게다가, 이 모델은 전체 모델에 비해 최대 13배의 속도 향상에 도달하도록 증류될 수 있다. 이 연구의 목적은 언어 플로우를 개념 증명 단계를 넘어 범용 언어 모델링에 실행 가능한 옵션임을 증명하는 것이다.</div>
+  </details>
+  
+</article>
+  <ul class="compact">
+  
+  <li><a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model" target="_blank" rel="noopener">엣지 디바이스를 위한 선도적 피지컬 AI 모델 &#39;Ash&#39;</a><span class="src">Hugging Face Blog</span></li>
+  
+  <li><a href="https://artificialanalysis.ai/models/minimax-m4" target="_blank" rel="noopener">Artificial Analysis에 등록된 Minimax M4 벤치마크 결과</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  
+</section>
+
+<section id="cat-1">
+  <h2>연구·논문 <span class="cnt">95건</span></h2>
+  <article class="item">
+  <h3><a href="https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026" target="_blank" rel="noopener">OpenAI 수학 논문: 이색적인 4차원 구(Four-sphere)와 매끄러운 푸앵카레 추측의 반증</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 19</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50769076" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">OpenAI 연구진이 발표한 수학 논문으로, 4차원 구의 기하학적 특성을 다루며 매끄러운 푸앵카레 추측이 거짓임을 증명하는 내용을 담고 있습니다.</p>
+  <p class="why">AI 모델이 고도의 순수 수학 및 토폴로지 연구 영역에서 복잡한 증명을 보조하거나 이끌어내는 최전선 연구 결과를 보여줍니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">OpenAI · 2026년 12월 4일판 · 이탈 4차원 구와 매끄러운 푸앵카레 추측
+
+이 논문은 매끄러운 4차원 푸앵카레 추측에 반증하는 매끄러운 호모토피 4차원 구를 구성합니다. 각 예시에서, 고정된 토러스의 평행 복사본 쌍 $j$개로 이루어진 표면을 고려하되, 각 쌍은 반대 방향을 갖습니다. $j$가 음이 아닌 정수 전반에 걸쳐 변할 때, 이 표면들은 유리수 skein lasagna module에서 선형 독립인 클래스들을 나타냅니다. 표준 구 위에서는 빈 표면이 이 모듈을 생성합니다.
+
+틀이 잡힌 호바노프 호몰로지(framed Khovanov homology)의 붙이기 이론을 사용하여, 이 논문은 각 예시의 모든 핸들 분해가 1차 및 3차 핸들을 모두 필요로 한다는 것을 보여줍니다. 열린 좌표 구를 제거하면 표준 4차원 구에 매끄럽게 임베딩될 수 없는 이탈 콤팩트 4차원 구가 만들어집니다. 두 장애물 모두 임의의 매끄러운 호모토피 4차원 구와의 연결 합(connected sum) 하에서도 유지됩니다.
+
+LaTeX 소스와 참고 문헌은 build 디렉토리에 있습니다. 이 원고 디렉토리에서 latexmk를 통해 pdfLaTeX으로 PDF를 다시 빌드하십시오.
+
+cd build latexmk -pdf -halt-on-error -interaction=nonstopmode main.tex cp main.pdf ../paper.pdf
+
+@misc{OAI:Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026, author = {{OpenAI}}, title = {{Exotic four-spheres detected by Khovanov homology}}, howpublished = {OpenAI Math Release preprint \href{https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf}{OAI:Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026}}, year = {2026} }</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06319v1" target="_blank" rel="noopener">경험적 지식을 학습하는 법: 태스크 궤적을 재사용 가능한 지식으로 변환</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">LLM이 이전 작업의 실행 궤적을 자유 형식의 텍스트 형태인 재사용 가능한 지식으로 축적하여 향후 작업 성능을 높이는 &#39;경험적 지식 축적&#39; 기법을 연구했습니다. 단순한 메모리 워크플로우를 넘어 모델 스스로 일반화 가능한 규칙을 추상화하도록 훈련합니다.</p>
+  <p class="why">에이전트가 이전의 시행착오로부터 학습하고 지속적으로 발전하는 능력을 개선하는 실무적 에이전트 엔지니어링 인사이트를 제공합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">언어 모델은 경험으로부터 학습하여 연속된 태스크를 개선하는 측면에서 여전히 한계를 가지고 있습니다. 본 논문에서는 경험적 지식 축적을 연구합니다. 이는 이전 태스크의 궤적을 자유 형식 텍스트의 재사용 가능한 지식으로 변환하여 이후 태스크의 성능을 향상시키는 과정입니다. 메모리 하네스(harness)와 워크플로우가 효과적이기는 하지만, 그것만으로는 불충분합니다. 모델은 재사용에 적합한 규칙이나 절차를 추상화하는 데 종종 실패하고, 대신 미래 태스크로 일반화되지 않는 태스크 고유의 세부 사항을 기록합니다. 따라서 본 연구에서는 모델이 무엇을 유지할지 자유롭게 결정할 수 있도록 최소한의 하네스를 사용하여, 이후 태스크의 결과로부터 메모리 업데이트 정책을 학습하는 방식을 제안합니다. 우리의 방법인 NoteTaker는 각 태스크가 끝난 후 지속적인 노트북을 다시 작성하는 노트북 모델을 학습시킵니다. 이는 두 단계로 이루어집니다. 교사가 생성한 노트북 업데이트에 대한 SFT와, 각 업데이트가 영향을 미칠 수 있는 후속 태스크의 보상으로부터만 크레딧을 받는 짧은 태스크 스트림에 대한 RL입니다. AppWorld, ALFWorld, MiniGrid의 40개 태스크 스트림에서 Qwen3.5-9B가 태스크를 해결하도록 한 결과, 학습된 9B 노트북 모델은 평균 홀드아웃(held-out) 성공률을 33.6에서 53.8로 끌어올렸으며, 학습되지 않은 모델과 결합된 기존 메모리 하네스들뿐만 아니라 훨씬 더 큰 여러 노트북 모델보다도 뛰어난 성능을 보였습니다. 이러한 성능 향상은 홀드아웃된 툴과 환경, 다른 태스크 모델의 궤적, 학습 시 보았던 것보다 긴 스트림, 그리고 대부분의 경우 다른 벤치마크로도 전이됩니다. 우리의 분석에 따르면, 인과적 누적 보상(causal accumulated reward)은 지식이 종종 몇 개의 태스크가 지난 후에야 결실을 맺기 때문에, 이전 연구에서 사용된 궤적-결과 및 다음 태스크 보상보다 더 효율적으로 학습함을 보여줍니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06312v1" target="_blank" rel="noopener">50 GPU 시간 미만에 마인크래프트 비디오 디퓨전 월드 모델 처음부터 학습하기</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">오픈소스 연구의 진입 장벽이었던 비디오 디퓨전 모델의 높은 학습 비용을 낮추기 위해, 마인크래프트 환경을 위한 계산 효율적인 월드 모델 학습 레시피(WDDQ)를 50 GPU 시간 미만으로 달성했습니다.</p>
+  <p class="why">비디오 생성 및 월드 모델 연구를 제한된 컴퓨팅 자원으로도 수행할 수 있는 효율적인 학습 레시피를 공유합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">자기회귀적 비디오 확산(Autoregressive video diffusion)은 동적 환경에서의 복잡한 상호작용을 시뮬레이션할 수 있는 표현력 있는 월드 모델을 학습하기 위한 유망한 접근 방식으로 부상했습니다. 그러나 기존의 비디오 diffusion 모델은 일반적으로 학습 비용이 매우 비싸서, 오픈소스 연구가 기존 모델의 파인튜닝이나 유연성이 제한된 추론 시점의 접근 방식으로 한정되는 경우가 많습니다. 본 연구에서는 마인크래프트(Minecraft)를 위한 월드 모델의 계산 효율적인 학습 레시피인 WDDQ를 소개합니다. 특히, 고도로 압축된 잠재 공간(latent space)을 가진 오토에코더, 고충실도 인과적 diffusion 디코더, 그리고 예측기의 출력에 조건화된 잠재 프레임을 생성하는 diffusion 모델과 효율적인 마스크드 예측기를 결합한 월드 모델 아키텍처를 개발했습니다. 이 레시피를 사용하여, 50 GPU 시간 미만을 사용하여 처음부터 학습하면서도 기존 오픈소스 모델을 능가하는 월드 모델을 학습시켰습니다. 이전 연구와 달리, 우리는 사전 학습된 비전 인코더의 증류(distillation), 특정 씬에 대한 과적합(overfitting), 또는 3D 위치나 지오메트리에 대한 특권 정보(privileged information) 활용 없이 이를 달성했습니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06285v1" target="_blank" rel="noopener">FireAnt: 효율적인 온디바이스 에이전트 기반 스마트폰 제어</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">실제 GUI 기반 모바일 앱을 스크린샷과 비전-언어 백본으로 구동하는 기존 스마트폰 제어 에이전트의 높은 연산 비용 문제를 해결하기 위해, 효율적인 온디바이스 에이전트 제어 프레임워크인 FireAnt를 소개합니다.</p>
+  <p class="why">스마트폰 자동화 및 모바일 에이전트를 온디바이스 환경에서 저비용으로 실행할 수 있는 길을 엽니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">자율형 폰 제어에 관한 대부분의 연구는 효율성을 에이전트 설계만의 문제로 취급합니다. 즉, 에이전트가 작동하는 환경(거의 항상 스크린샷과 비전-언어 백본을 통해 구동되는 실제 GUI 중심 애플리케이션)은 그대로 둔 채 정책(policy)만 축소하거나 가속화합니다. 이러한 기본값은 우연이 아닙니다. 실제 앱 제어를 포함하는 공개 벤치마크들은 해당 앱들이 인터페이스 옵션으로 오직 GUI만 제공할 때 우회로를 제공하지 않습니다. 그 결과, 해당 인터페이스에 사용 가능한 가장 강력한 에이전트는 대형 비전-언어 모델(LVM)입니다. 시스템 효율성을 높이려는 시도는 시스템 전체의 속성으로서가 아니라 LVM을 출발점으로 삼는 것에서 시작됩니다. 우리는 대신 효율성이 환경과 에이전트가 결합된 엔드투엔드(end-to-end) 속성이므로 처음부터 공동으로 설계되어야 한다고 주장합니다. 우리는 FireAnt라고 불리는 에이전틱 폰 제어를 위한 API 우선 프레임워크를 통해 이러한 관점을 구현합니다. 대상 애플리케이션은 전체 GUI 스택이 아닌 경량 FastAPI 서버로 모의(mock)되어 데이터 생성과 학습을 위한 저렴하고 확장 가능한 기판을 제공합니다. 에이전트는 픽셀이 아니라 이러한 구조화된 API 위에서만 계획하고 행동하며, 포터블 액션 레이어(Portable Action Layer)가 모의된 학습 시간 환경과 실제 온디바이스 대상 환경 간의 인터페이스 차이를 조율하므로 동일한 정책이 재학습 없이 어느 쪽이든 배포될 수 있습니다. 우리의 하네스는 또한 유연하며 다양한 일반적인 에이전틱 기능(컨텍스트 관리나 안전성 등)을 지원합니다. 모의 환경과 포터블 액션 레이어를 사용하여 학습된 결과 정책은 MobileWorld와 MobileGym++ 모두에서 성공률 대 효율성 측면에서 GUI 기반 및 최첨단 범용 베이스라인을 파레토 지배(Pareto-dominate)하며, 온디바이스 배포의 메모리 및 지연 시간 제약 하에서 실제 폰 애플리케이션의 효율적인 제어를 가능하게 함을 보여줍니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06276v1" target="_blank" rel="noopener">모든 토큰이 소프트맥스를 누릴 자격은 없다 (Attention Routing Kernels)</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">지수 커널을 사용하여 메모리가 선형 증가하는 소프트맥스 어텐션과, 고정된 상태로 압축하지만 회상 능력이 제한되는 선형 어텐션의 단점을 극복하기 위해 입력에 따라 동적으로 연산과 메모리를 조절하는 Attention Routing Kernels(Ark)를 제안합니다.</p>
+  <p class="why">트랜스포머 아키텍처의 고질적인 메모리 및 연산 효율성 병목을 해결할 수 있는 새로운 어텐션 라우팅 메커니즘을 제시합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">소프트맥스(Softmax)와 선형 어텐션(linear attention)은 서로 다른 커널을 사용하여 토큰을 비교하기 때문에 메모리 트레이드오프의 양극단에 위치합니다. 전자는 지수 커널을 사용하고 모든 토큰을 캐시하여 메모리가 길이에 비례해 선형적으로 증가하며, 후자는 선형 커널을 사용하여 과거가 고정 크기 순환 상태(recurrent state)로 압축되도록 인수분해되지만 리콜(recall) 능력이 제한된다는 대가가 있습니다. 두 경우 모두 커널이 고정되어 있으므로 어느 쪽도 연산이나 메모리를 입력에 적응시키지 못합니다. 우리는 모든 레이어와 KV 그룹에서 각 토큰마다 개별적으로 커널을 선택하는 아키텍처인 어텐션 루팅 커널(Attention Routing Kernels, Ark)을 소개합니다. 학습된 라우터는 각 토큰을 두 개의 메모리 중 정확히 하나로 보냅니다. 지수 커널이 필요한 토큰은 KV 캐시에 남고, 나머지는 고정 크기 순환 상태로 접어 넣어집니다. 모든 쿼리(query)는 두 메모리를 모두 읽습니다. 라우팅 분할이 비용을 결정합니다. 학습은 선형 시간 순환 패스와 유지된 키에 대한 쌍별 어텐션을 결합하고, 추론은 고정 크기 순환 상태와 KV 캐시에 유지된 항목들을 함께 수행합니다. 400M~2B 매개변수에 걸쳐 Ark는 트랜스포머(Transformers) 및 소프트맥스 어텐션과 선형 어텐션 레이어를 혼합한 하이브리드 모델과 경쟁력 있는 성능을 보이면서도, 메모리를 각각 약 90%, 25~53% 더 적게 사용합니다. 따라서 Ark의 더 작은 메모리는 긴 컨텍스트 디코딩 속도를 높여줍니다. 64K에서 2B 모델은 GLA 하이브리드보다 $1.8\times$ 빠르고 FlashAttention-4보다 $3.8\times$ 빠릅니다. 코드는 https://github.com/goombalab/ark 에서 확인할 수 있습니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06259v1" target="_blank" rel="noopener">언어로 로봇 설계하기 (L2D): 자기 진화형 로봇을 향하여</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">프롬프트와 초기 로봇 형상을 입력받아 최적화된 기계적 디자인, 제어기, 그리고 제조 가능한 부품 파일까지 자동으로 생성해 주는 훈련 불필요 코디자인 프레임워크인 L2D를 발표했습니다.</p>
+  <p class="why">텍스트 설명만으로 물리적인 로봇 하드웨어와 소프트웨어를 동시에 설계하고 제작할 수 있는 혁신적인 접근법을 보여줍니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">로봇을 설계하려면 복잡한 역학(mechanics)과 제어 양쪽 모두의 전문 지기가 필요하며, 설계와 거동이 일치하는 지점을 찾기 위해 추측, 프로토타이핑, 테스트라는 느린 주기에 의존합니다. 이는 근본적인 질문을 제기합니다. 로봇 설계를 로봇이 수행하기 원하는 바를 설명하는 것만큼 간단하게 만들 수 있을까요? 우리는 프롬프트와 초기 로봇을 최적화된 설계 및 제어기로 변환하고 제조 가능한 부품까지 함께 제공하는 학습 불필요(training-free) 공동 설계 프레임워크인 Language to Co-Design (L2D)을 제시합니다. L2D는 1) 측정된 물리학에 기반한 프롬프트 대 설계 제안(여기서는 언어가 무엇을 바꿀지 결정하고 시뮬레이션이 얼마나 바꿀지 결정합니다), 2) 운동학, 모터, 추가된 관절, 연속 접촉 형상에 걸쳐 팔, 그리퍼, 손, 4족 보행 로봇, 휴머노이드를 아우르는 일반적인 공동 설계 공간, 그리고 3) 프롬프트에서 제작까지 이어지는 학습 불필요한 경로(여기서 추가된 부품은 시뮬레이션된 하중 하에서 최적화되고, 3D 프린팅되며, 하드웨어에 배포됩니다)를 도입합니다. 우리는 5개 로봇 가문의 15가지 작업에 대해 L2D를 시연했으며, 이 중 2개 작업은 실제 하드웨어에서 수행했습니다. 실제 결과와 시뮬레이션 결과는 프로젝트 웹사이트에서 확인할 수 있습니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06227v1" target="_blank" rel="noopener">HeadStart: 추측 디코딩을 위한 검증기 유도 병렬 드래프트</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">추측 디코딩에서 드래프트와 검증 단계가 직렬로 처리되어 병목이 발생하는 문제를 해결하기 위해, 가벼운 프롭(probe)을 통해 중간 검증기 표현을 활용하여 거부 위치와 올바른 토큰을 미리 예측하고 두 단계를 겹쳐 실행하는 HEADSTART 프레임워크를 제안합니다.</p>
+  <p class="why">LLM 추론 속도를 극대화하는 추측 디코딩(Speculative Decoding)의 효율을 한 단계 더 끌어올리는 최적화 기법입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">DFlash 및 DSpark와 같은 병렬 드래프터(drafter)는 토큰 블록을 효율적으로 생성하지만, 스펙머티브 디코딩(speculative decoding)은 여전히 드래프팅과 검증(verification)을 직렬화합니다. 즉, 현재 블록이 검증될 때까지 다음 블록을 드래프트할 수 없습니다. 이 논문에서 우리는 이 두 연산을 중첩시키는 검증자 유도 프레임워크인 HEADSTART를 소개합니다. 구체적으로, 경량 프로브(probe)가 중간 검증자 표현을 활용하여 예상되는 검증 결과를 순위화하고, 첫 번째 거절 위치와 그에 대한 보정 토큰을 공동으로 예측합니다. 그런 다음 고정된(frozen) 드래프터가 단일 패키지 패스(packed pass)에서 결과 조건부 연속(outcome-conditioned continuations)을 준비하고, 최종 검증자 판정과 일치하는 연속이 재사용됩니다. 재사용된 모든 제안은 여전히 표준 대상 검증을 거치므로, HEADSTART는 평가된 그리디 디코딩(greedy decoding) 설정 하에서 순차적 디코딩의 출력을 보존합니다. 단일 H200에서 동일 장치 실행을 사용한 7개의 벤치마크 모음 실험에 따르면, HEADSTART는 순차적 드래프팅 대비 AR 정규화된 속도 향상을 DFlash와 DSpark에서 각각 최대 54 및 44 퍼센트 포인트 향상시킵니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06223v1" target="_blank" rel="noopener">LeVJEPA 엔드투엔드 사전 학습을 위한 스케일링 법칙: 컴퓨팅 및 데이터 효율적 표현 학습</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">비디오 JEPA 모델인 LeVJEPA를 대상으로 550만~10억 1천만 파라미터 규모의 인코더를 17만 시간의 비디오 데이터로 사전 학습하며 도출한 스케일링 법칙을 체계적으로 분석했습니다.</p>
+  <p class="why">입력 공간이 아닌 표현 공간에서 학습하는 JEPA 아키텍처의 대규모 확장성과 효율성을 입증하는 중요 연구입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">관절 임베딩 예측 아키텍처(Joint-Embedding Predictive Architecture, JEPA)는 입력 공간이 아닌 표현 공간에서 학습하고 예측하는 새로운 머신러닝 패러다임으로, 비전과 로보틱스 분야에서의 잠재력 덕분에 큰 주목을 받아왔습니다. 그러나 지금까지 JEPA 사전 학습이 어떻게 확장되는지에 대한 체계적인 연구는 없었습니다. 이 연구에서 우리는 비디오 JEPA 모델인 LeVJEPA를 연구하고, 약 170,000 시간의 비디오 데이터로 사전 학습된 5.5M~1.01B 매개변수의 인코더에 대한 스케일링 법칙을 도출합니다. 우리는 사용 가능한 데이터의 한계로 인해 데이터 혼합물에 대해 한 번 이상 패스하여 학습하는 현재의 관행을 반영하는 프로토콜인, 수렴을 위한 학습의 경험적 스케일링 법칙을 확립합니다. 우리는 테스트 손실이 규모의 함수로서 이미지 인식, 비디오 이해, 로봇 조작 등의 작업에 대한 다운스트림 성능과 강하게 상관관계가 있음을 보여주며, 이는 스케일링 법칙에 의해 예측된 테스트 손실의 감소가 향상된 능력으로 이어진다는 것을 나타냅니다. 우리는 또한 대부분 신선한 데이터로 구성된 하나의 명목상 패스에 걸쳐 스케일링 법칙을 맞추어 신선한 데이터의 한계를 추가로 연구하고, 이전 문헌에서 발견된 스케일링 법칙과 연관지었습니다. 두 스케일링 법칙 모두 LeVJEPA가 데이터 효율적이며 신선한 데이터에서 더욱 그렇다는 것을 보여주며, 연산 최적 할당(compute-optimal allocation)은 추가 연산의 더 큰 몫을 데이터가 아닌 모델 크기에 할당함을 보여줍니다. 신선한 데이터에서 연산 최적 데이터 크기는 모델 크기의 제곱근에 가깝게 증가하며, 이는 더 큰 규모에서 신선한 데이터로 학습하는 것이 모델 매개변수의 공격적인 스케일링을 통해 가능할 수 있음을 시사하고, 이는 신선한 데이터를 구하기 어려워질수록 더욱 유용해집니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06167v1" target="_blank" rel="noopener">괴델을 기다리며: 자기 개선 에이전트는 개선하는 능력도 개선하는가?</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">재귀적 자기 개선(RSI) 피드백 루프에서 시스템이 후속 버전을 만들어내는 능력 자체를 향상시키고 있는지 측정하는 문제를 다룹니다. 벤치마크 성능 향상만으로는 개선 능력 자체를 격리하여 평가하기 어렵다는 점을 지적합니다.</p>
+  <p class="why">AGI 발전의 핵심인 자기 개선 루프의 진정한 성취를 평가하는 방법론적 한계와 방향을 고찰합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">재귀적 자기 개선(Recursive self-improvement, RSI)은 시스템에 대한 개선이 추가적인 개선을 만들어내는 능력 또한 향상시키는 피드백 루프입니다. AI 모델이 후속 모델의 기반이 되는 연구와 엔지니어링에 기여함에 따라, 이 피드백의 강도를 측정하는 것이 점점 더 중요해지고 있습니다. 가속화되는 벤치마크 성능을 확인함으로써 RSI를 감지하려는 시도는 오해를 불러일으킬 수 있습니다. 벤치마크 향상이 시스템의 추가 개선 생성 능력 변화를 반드시 분리해내는 것은 아니기 때문입니다. 우리는 자기 개선 에이전트의 두 가지 역할, 즉 수정을 수행하는 편집자(editor)와 수정되는 대상(target)을 구분합니다. 초기 에이전트와 자기 수정된 에이전트를 동일한 대상의 편집자로 비교함으로써, 모델의 재귀적 자기 개선 능력을 정량화할 수 있습니다. 우리는 우리의 평가 방법을 5개의 모델과 3개의 벤치마크에 걸쳐 에이전트 하네스의 자기 수정에 적용합니다. 결과에 따르면 자기 수정은 모든 모델에서 검증 작업 성능을 향상시키지만, 진화된 편집자가 편집자 우위성을 위한 명시적 선택이 있는 경우에도 초기 모델보다 일관되게 더 나은 편집을 생성하지는 않는 것으로 나타났습니다. 다만 편집당 더 적은 수의 토큰을 생성하기는 합니다. 우리는 이전 연구의 명백히 상반되는 증거를 재검토한 결과, 간단한 프롬프트 변경이 진화된 편집자의 보고된 우위를 실질적으로 좁힌다는 것을 발견했습니다. 개선 능력의 변화를 격리함으로써 우리의 방법론은 재귀적 자기 개선을 이해하고 유도하려는 노력에 정보를 제공할 수 있습니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06138v1" target="_blank" rel="noopener">RAPID: 도메인 내에서 모델을 빠르고 효율적으로 증류하는 방법</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">거대한 비전 파운데이션 모델의 일반성을 모두 유지할 필요 없이, 특정 애플리케이션 도메인에 필요한 기능만 압축하여 고성능의 컴팩트한 도메인 전문 모델로 빠르게 증류하는 효율적인 컴퓨팅 기법인 RAPID를 제안합니다.</p>
+  <p class="why">거대 파운데이션 모델을 특정 실무 도메인에 맞춰 경량화하고 배포 비용을 낮추는 핵심 엔지니어링 방법론입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">비전 파운데이션 모델은 강력한 범용 피처를 제공하지만, 그 크기와 연산 요구 사항으로 인해 많은 실제 배포 환경에서 비실용적입니다. 동시에 전형적인 애플리케이션 도메인은 종종 파운데이션 모델 능력의 일부만 필요로 합니다. 이러한 불일치로 인해 도메인 내 증류(in-domain distillation)가 매력적으로 다가옵니다. 즉, 범용성을 유지하는 대신 파운데이션 모델을 대상 도메인을 위한 컴팩트한 스페셜리스트로 압축하는 것입니다. 그러나 기존의 증류 방법은 연산 집약적이고 대규모의 범용 데이터셋을 활용하기 때문에, 데이터와 연산이 제한된 실무자들에게는 증류가 너무 큰 부담이 됩니다. 우리는 점진적 해상도 스케일링, 토큰 드로핑, 다층 피처 증류를 결합한, 소규모 데이터에서 빠른 증류를 위한 간단한 레시피를 제시합니다. 우리의 접근 방식은 5배 적은 연산으로 ImageNet 증류에서 최신(state-of-the-art) 모델을 능가합니다. 우리는 ViT-S를 처음부터 7k에서 197k개의 샘플로 도메인 내 증류하는 것이 놀랍도록 잘 작동한다는 것을 보여줍니다. 이는 8개의 도메인 내 평가에서 DINOv2-S를 능가하고 DINOv2-B 교사 모델의 성능과 거의 일치합니다. 우리의 레시피인 RAPID는 낮은 연산 예산에서도 높은 성능을 유지하고, 다양한 파운데이션 모델(CLIP, C-RADIOv3, DINOv3) 전반에 걸쳐 일반화되며, 좁은 도메인에서 더 큰 교사 모델로부터 이점을 얻습니다. 코드와 모델은 https://github.com/ecker-lab/rapid/ 에서 공개될 예정입니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06134v1" target="_blank" rel="noopener">StageGate-RSI: 에이전트 기반 취약점 발굴을 위한 단계 분리 기여도 및 통계적 게이트 재귀적 자기 개선</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">LLM 기반 자율 취약점 발굴 에이전트가 자기 개선(RSI) 과정에서 겪는 벤치마크 오염, 수정 후 특이도 붕괴 등의 문제를 해결하기 위해, 단계별로 분리된 기여도 측정과 통계적 게이트를 결합한 프레임워크를 제안합니다.</p>
+  <p class="why">코드 보안 감사 및 취약점 탐지 에이전트의 신뢰성과 자기 학습 능력을 실무 수준으로 끌어올리는 중요한 진전입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">대형 언어 모델(LLM) 기반의 자율 취약점 탐색 에이전트는 프로덕션 코드베이스를 감사하는 데 유망하지만, 자체 실행 궤적을 통해 재귀적으로 자기 개선(RSI)을 수행하도록 하는 데에는 세 가지 장애물이 있습니다. (i) 정답 레이블을 유출하거나 사전/사후 수정 극성을 반전시키는 과거 벤치마크 오염; (ii) 사후 수정 특이도 붕괴로, 엔드투엔드 에이전트는 높은 사전 수정 재현율(74.84%~76.96%)을 달성하지만 무작위 수준에 가까운 사후 수정 특이도(39.22%~43.12%)를 보이는 문제; 및 (iii) 샘플당 14%~15%의 궤적 뒤집힘 비율로 인해 단순한 반성적 진화가 검증 노이즈에 과적합되거나 재현율을 특이도와 맞바꾸게 만드는 고분산 확률적 최적화입니다. 당사는 이러한 에이전트를 평가하고 재귀적으로 자기 개선하기 위한 프레임워크인 StageGate-RSI를 소개합니다. 첫째, 5단계 자동 큐레이션 파이프라인을 통해 두 개의 제로 누출 쌍 벤치마크(PairVuln-Multi, 203개 커밋 쌍; PairVuln-Single, 1,241개 커밋 쌍)를 구축합니다. 둘째, 교사 강제 가설 카드(Teacher-Forced Hypothesis Cards)를 사용하여 1단계 가설 생성과 2단계 에이전트 검증을 분리합니다. 셋째, 4분원 대조 쌍 반성과 사전 등록된 다중 게이트 통계적 방어 프로토콜을 특징으로 하는 7개 슬롯의 RSI 외부 루프를 설계합니다. 단계 분리된 기여도 분석에 따르면 PairVuln-Single에서 엔드투엔드 사후 수정 오탐의 56.9%가 1단계 사후 수정 주제 이동에서 비롯되며, 사전 수정 가설 강제는 사후 수정 특이도를 32.36%포인트 높여 75.48%로 만들고 쌍 정확도를 14.25포인트 높여 73.23%로 끌어올립니다. 위치 전용 카드 조건에서는 2단계 사후 수정 오탐의 약 70%가 관련 없는 부차적 코드 스멜로 전환됩니다. 마지막으로, 게이트가 적용된 RSI 외부 루프는 승자의 저주와 임계값 이동을 무력화하여 섹션 경계가 지정된 기본 루브릭 진화를 통해 확정된 2.26%포인트의 검색 이득과 1.83포인트의 보류 검증 이득(6.67포인트 특이도)을 달성합니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06078v1" target="_blank" rel="noopener">HealthOpsBench: 외래 신경과의 행정 업무를 위한 에이전트 벤치마크</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">의료 AI 벤치마크가 주로 임상 진료에만 집중되어 있던 것에서 벗어나, 실제 외래 신경과 진료 기록을 바탕으로 사전 승인, 클레임 결정, 진료 의뢰 등 40가지의 실무 행정 업무를 평가하는 HealthOpsBench를 소개했습니다.</p>
+  <p class="why">의료 실무에서 AI 에이전트가 처리해야 하는 복잡한 문서 및 행정 워크플로우 자동화를 평가하는 현실적인 벤치마크입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">의료 분야의 에이전트 벤치마크는 주로 임상 업무에 초점을 맞춰왔으나, 병원이 환자를 치료하고 진료비를 청구할 수 있게 하는 많은 부분은 행정 업무입니다. 당사는 실제 병원의 비식별화된 기록을 기반으로 구축된 미국 외래 신경과 분야의 40가지 행정 업무로 구성된 HealthOpsBench를 소개합니다. 여기에는 팩스를 통한 사전 승인 6건, 급여 지급자 포털을 통한 사전 승인 13건, 청구 결정 12건, 진료 의뢰 접수 9건이 포함됩니다. 작업을 완료하기 위해 에이전트는 방문 기록, 행정 기록, 스캔된 문서 및 청구 내역 전반에 걸쳐 증거를 찾아 조율한 다음, 제출 준비가 된 급여 지급자 양식이나 청구 제기 또는 보류에 대한 정당한 결정과 같이 다음 사람이 필요로 하는 산출물을 전달해야 합니다. 에이전트는 파일 시스템, FHIR 호환 서버, 그리고 컴퓨터 사용을 통해 조작하는 시뮬레이션된 EHR 및 급여 지급자 포털을 통해 작업합니다. 6개의 프런티어 모델이 각각 모든 작업에 대해 세 번의 시도를 수행했습니다. Gemini 4 Neon이 가장 높은 종합 완료율(46.7%)을 기록했고, Claude Opus 5.5(42.1%)가 그 뒤를 이었지만, 모든 분야에서 우위를 점한 모델은 없었습니다. Neon은 중요한 증거를 찾는 데 가장 강했고, Opus는 상충되는 기록을 해결하는 데, GPT-6.2 Astra는 컴퓨터 사용이 필요한 작업에서 가장 강했습니다. EHR 화면을 동일한 차트에 대한 API 액세스로 대체하는 절제 연구(ablation)에서는 컴퓨터 사용에 가장 취약했던 모델들이 가장 크게 향상되었으나, 다른 실패 요인들은 여전히 남아 있었으며 이러한 작업에서의 최고 완료율은 56%에 도달했습니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06067v1" target="_blank" rel="noopener">분산형 αβ-CROWN을 통한 신경망 검증 스케일링</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">신경망의 행동에 대해 형식적 보증(Formal Guarantee)을 제공하는 검증 작업이 연산량과 분산 처리의 한계로 수 시간에서 수일이 걸리던 문제를 해결하기 위해, 분산 환경에서 바운드 전파와 분기 한정(Branch-and-bound)을 확장하는 분산 αβ-CROWN을 제안했습니다.</p>
+  <p class="why">AI 모델의 안전성과 공식적 증명을 대규모 GPU 클러스터로 확장하여 실용적인 시간 내에 수행할 수 있게 합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">신경망 검증은 모델 동작에 대한 형식적 보증을 제공하지만, 최신 검증 도구들이 오늘날 가용한 많은 GPU를 효과적으로 활용할 수 없기 때문에 여전히 복잡한 검증 문제에는 수 시간에서 수일이 소요됩니다. 경계 전파(bound propagation)와 분기 한정법(branch-and-bound)을 포함한 신경망 검증기의 핵심 구성 요소는 확장에 어려움이 있습니다. 경계 전파는 네트워크 자체보다 훨씬 큰 선형 경계를 생성하며, 분기 한정법은 예측할 수 없고 런타임에만 드러나는 검색 트리를 탐색합니다. 당사는 목표를 바운딩하여 GPU 간에 경계 전파를 병렬화하고, 종속 경계 패스 전반에 걸쳐 $α$-CROWN의 기울기 최적화 메모리를 제한된 상태로 유지하며, 도메인의 순서를 데이터와 분리하는 전역 검색 프론티어로 분기 한정법을 확장하는 Distributed $αβ$-CROWN을 소개합니다. 32개의 NVIDIA B200 GPU에서 Distributed $αβ$-CROWN은 리아푸노프 신경 제어기(Lyapunov neural controllers)를 약 30배 더 빠르게 인증하여 검증 시간을 최대 이틀에서 90분으로 단축했으며, VGGNet에서의 CROWN 경계 계산을 약 27배 가속했습니다. 8개의 GPU를 사용할 경우, 병렬 $α$-CROWN은 단일 GPU에서 메모리 부족 현상이 발생하는 5개의 새로운 VGGNet 강인성 속성을 인증합니다. 24개의 L40S GPU에서 병렬 CROWN은 4억 5천만 파라미터 규모의 비전-언어-행동 모델의 경계 계산을 20배 가속하여, 로봇 상태에 대한 반지름 $10^{-4}$의 $\ell_\infty$ 섭동 하에서 SmolVLA의 행동이 공칭 값의 $2\times10^{-3}$ 이내로 유지됨을 인증합니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06015v1" target="_blank" rel="noopener">CADAgentBench: 엔드투엔드 기계 공학 워크플로우를 위한 LLM 에이전트 벤치마크</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">도면 및 표준 해석부터 CAD 디자인, 물리 시뮬레이션까지 기계 부품 개발의 엔드투엔드 워크플로우를 자동화하는 LLM 에이전트를 평가하기 위해 닫힌 형태의 복원과 열린 형태의 구조 설계를 아우르는 벤치마크 CADAgentBench를 발표했습니다.</p>
+  <p class="why">제조업 및 기계 공학 분야에서 CAD와 물리 시뮬레이션을 다루는 AI 에이전트의 실무 능력을 종합적으로 평가할 수 있습니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">대형 언어 모델(LLM) 에이전트는 도면 및 표준 읽기부터 컴퓨터 지원 설계 및 물리 시뮬레이션에 이르기까지 기계 부품 개발을 자동화하는 데 있어 강력한 가능성을 보여줍니다. 그러나 기존 벤치마크는 여전히 단편화되어 있으며, 주로 구조적 물리 시뮬레이션 없이 단일 턴 형상 생성만을 테스트하거나 모델 기반 판정에 의존하고 있습니다. 당사는 폐쇄형 재구성 및 개방형 구조 설계 최적화 전반에 걸쳐 엔드투엔드 기계 공학 워크플로우를 위한 에이전틱 벤치마크인 CADAgentBench를 소개합니다. 각 작업은 3D 렌더링과 루프 내 솔이버가 포함된 대화형 샌드박스를 제공하며, 격리된 규칙 기반 검증기가 실제 스케일의 지오메트리와 미지의 하중 검사를 채점합니다. 당사는 200개의 공개 작업을 실제 산업용 부품 및 공개된 표준에 기반하여 구축했으며, 사전 지식에 대한 의존도를 제한하기 위해 치수를 교란하고 작업 해결 가능성을 검증했습니다. 11개의 프런티어 LLM 에이전트를 벤치마킹한 결과, 가장 강력한 모델이 전체 75.0%를 달성했으며 서로 다른 모델 패밀리가 두 개의 서로 다른 트랙을 주도하는 것으로 나타났습니다. 궤적 분석을 통해 3D 렌더링에도 불구하고 조밀한 도면은 여전히 어렵다는 점이 밝혀진 반면, 설계 에이전트는 루프 내 검사에는 과적합되고 최종 판정에서는 실패하는 것으로 나타났습니다. 이러한 발견은 더 넓은 연구 커뮤니티에 실용적인 지침을 제공합니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.06007v1" target="_blank" rel="noopener">DriveZip: 자율주행 VLA 모델을 위한 기하학 및 시맨틱 유도 시각 토큰 압축</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">고해상도 다중 뷰 비디오 관측을 처리하는 자율주행 비전-언어-행동 모델의 무거운 추론 비용을 줄이기 위해, 교통 참여자와 주행 가능 공간 등 계획에 유용한 정보를 보존하면서 시각 토큰을 효율적으로 압축하는 DriveZip을 제안합니다.</p>
+  <p class="why">자율주행 실시간 추론 시스템에서 멀티모달 대형 모델의 연산 병목을 해결하는 핵심 최적화 기법입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">고해상도 이미지와 다중 뷰, 다중 프레임 관측은 자율주행을 위한 비전-언어-행동 모델에 상당한 추론 비용을 부과한다. 시각 토큰 압축을 통해 이러한 비용을 줄이려면 교통 참가자와 주행 가능 공간에 대한 계획 관련 정보를 보존해야 하며, 이는 대표 토큰을 선택하는 방법과 그 주변의 소스 패치를 할당 및 집합하는 방법이라는 두 가지 결합된 결정을 수반한다. 이 문제를 해결하기 위해 본 논문에서는 비전 트랜스포머 내에서 작동하여 후속 시각 블록과 언어 모델의 연산을 줄이는 기하학 및 의미론 유도 압축 프레임워크인 DriveZip을 소개한다. 대표선정을 위해 DriveZip은 예측된 액터 및 도로 지원을 시각적 다양성과 결합하여 주행 관련 영역에 우선순위를 두는 동시에 시각적 커버리지를 유지한다. 선택된 토큰 주변에 정보성 표현을 구축하기 위해, 이미지 평면 근접성을 패치 그룹화를 위한 예측된 상대 깊이로 보완하고 궤도 계획 목적 하에서 집합 가중치를 학습한다. 10%의 압축 후 토큰 유지율에서 DriveZip은 nuScenes 플래너 모두에서 평가된 압축 방법 중 가장 낮은 평균 충돌률을 달성한다. NAVSIM에서는 87.55의 Predictive Driver Model Score를 달성하여 가장 강력한 압축 베이스라인을 3.28점 초과했으며 압축되지 않은 플래너 점수의 95.2%를 유지했다. 평가된 NeuroNCAP 롤아웃에서 DriveZip은 평균 및 매크로 점수 2.22와 2.07을 얻었으며, 이는 압축되지 않은 플래너의 2.14 및 2.02와 비교된다. 이러한 계획 결과와 함께 DriveZip은 SGLang 하에서의 $1.40\times$(가장 빠른 압축 베이스라인의 $1.18\times$와 비교)를 포함하여 네 가지 추론 구성 전반에 걸쳐 $1.32$--$1.64\times$의 엔드투엔드 속도 향상을 제공한다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.05963v1" target="_blank" rel="noopener">자연어 추론을 프로그램으로 처리하는 언어 &#39;Tracepiler&#39;</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">LLM이 출력하는 추론 과정을 프로그램의 실행 단계로 취급하고 이를 검증하는 작은 언어 &#39;Ore&#39;를 소개합니다. 정답이 맞더라도 잘못된 추론 단계를 거쳤거나 논리적 오류가 있는 경우를 정확히 잡아냅니다.</p>
+  <p class="why">LLM의 추론 트레이스를 단순히 텍스트로 보는 대신 엄격한 의미론을 가진 프로그램으로 파싱하여 검증하는 혁신적 접근입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">언어 모델은 이제 자신의 추론 과정을 작성하고 사람들은 그에 따라 행동한다. 그러나 정답이 거짓인 단계나, 참이기는 하지만 제시된 이유로부터 도출되지 않는 단계에 기반할 수 있다. 답변을 검사하는 것은 이 둘 다 보지 못하며, 최종 주장에 대한 자체 증명을 찾는 증명기는 텍스트가 만든 추론에 대해 아무것도 말해주지 않는다. 우리는 추론 추적을 프로그램으로 취급한다. 그 단계들은 추론 세계에서의 작업들이며, 추적을 검사하는 것은 그 프로그램에 시의성을 부여하는 것이다. Ore는 모델이 추적 단계를 단계별로 재작성하는 작은 언어이다. 옳든 그르든 모든 작업은 세계에 대해 정의된 효과를 가지며 두 가지 의무를 진다. 즉, 그 주장이 세계로부터 도출된다는 것과, 그 단계가 명시하는 이유로부터 도출된다는 것이다. 검사된 반모델에 의해 반박된 주장은 철회되며, 이는 추적의 첫 번째 오류를 잘 정의되게 만들고 세계를 일관되게 유지한다. 도메인은 정의, 검사된 정리, 그리고 판정이 전달하는 명명된 가정들이 포함된 Ore로 작성된 라이브러리이다. 증거는 신뢰할 수 없는 탐색을 통해 발견되며 작은 체커와 커널에 의해서만 수락된다. 워드 문제에서 Tracepiler는 모든 올바른 추적을 인증하고 판정관으로 사용된 7개의 모델 중 가장 강력한 모델보다 더 정확하며, Lean은 모든 판정을 독립적으로 재증명한다. 올바른 추적의 상당 부분은 명시된 이유가 뒷받침하지 않는 참인 단계를 포함하고 있다. 올림피아드 정수론에서 Tracepiler는 어떤 판정관보다 더 많은 첫 번째 오류를 찾아내며, 신뢰할 수 없는 증명기로 사용되는 작은 언어 모델은 각 증명이 Lean에 의해 검사되면서 자체 탐색이 열어둔 대부분의 의무를 증명한다.</div>
+  </details>
+  
+</article>
+  <ul class="compact">
+  
+  <li><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" target="_blank" rel="noopener">OpenAI 연구 논문 전문: 매끄러운 4차원 푸앵카레 추측 반증</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06322v1" target="_blank" rel="noopener">에이전트 기반 기하학적 인지 (Agentic Geometric Perception)</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06321v1" target="_blank" rel="noopener">선형성? 표현형? 가설인가? (Linear? Representation? Hypothesis?)</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06318v1" target="_blank" rel="noopener">LiteCa: 디퓨전 가속을 위한 메모리 효율적 피처 캐싱</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06311v1" target="_blank" rel="noopener">단 한 번의 스텝으로 텍스트를 이미지로 생성하는 스피어 인코더 (Sphere Encoders)</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06308v1" target="_blank" rel="noopener">비전-언어-행동 모델(VLA)의 실패 예측을 위한 내성적 피처</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06309v1" target="_blank" rel="noopener">너비에 의한 메모리를 갖춘 저얽힘 텐서 네트워크 저수조 컴퓨팅</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06305v1" target="_blank" rel="noopener">피셔 정보로부터 식별 가능한 미분 가능 노이즈 모델의 다중 회로 학습</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06304v1" target="_blank" rel="noopener">MINDI: 비전 파운데이션 모델의 누락된 인스턴스 차원 복구</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06303v1" target="_blank" rel="noopener">추가적인 오일러 스텝이 잔차 네트워크(ResNet)에 대해 밝혀주는 것</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06302v1" target="_blank" rel="noopener">디퓨전 생성 모델에서의 자기 강화적 창의성</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06298v1" target="_blank" rel="noopener">DDMD-V: 균일 이산 디퓨전 모델을 단일 스텝 비디오 생성기로 증류하기</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06297v1" target="_blank" rel="noopener">RoboLINE: 인간 에고센트릭 비디오로부터 상호작용 인식 내비게이션 학습하기</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06293v1" target="_blank" rel="noopener">모든 토큰이 보일 가치가 있는 것은 아니다: 객체 중심 비디오 추론에서 배경 토큰의 역할</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06289v1" target="_blank" rel="noopener">SuGA: 다중 작업 로봇 학습을 위한 서지컬 그래디언트 정렬</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06281v1" target="_blank" rel="noopener">선형 순환 신경망에서 보상 조절 학습의 동역학 시스템 이론</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06258v1" target="_blank" rel="noopener">PLAIDEval: 일관된 평가 검증기를 갖춘 프롬프트 레벨 축 제어 지시사항 데이터셋</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06254v1" target="_blank" rel="noopener">선호도 학습으로서의 텍스트 단순화 평가 재고 (SIMPLE Score)</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06251v1" target="_blank" rel="noopener">GlimpseBC: 전역 시야 시연으로부터 쌕딕(Saccadic) 시각 정책 학습하기</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06243v1" target="_blank" rel="noopener">워터마킹이 LLM의 불확실성 정량화(UQ)를 저해할 때</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06233v1" target="_blank" rel="noopener">CADRoom3D: 단 한 장의 이미지로 공유 기하학과 구조화된 실내 3D 복원</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06225v1" target="_blank" rel="noopener">GLANCE: 뇌-언어 문장 로그 및 뇌파 검색을 위한 신경 및 맥락 임베딩의 전역-지역 정렬</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06215v1" target="_blank" rel="noopener">역사 학문 연구에서 대형 언어 모델의 활용과 한계</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06207v1" target="_blank" rel="noopener">디퓨전 기반 뷰 합성 재방문: 고정된 백본을 유지하며 부족한 부분만 학습하기</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06206v1" target="_blank" rel="noopener">전체 패치가 스파스 트랜스코더에 대해 말해주는 것: 로컬 기울기부터 기증자 교체까지</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06200v1" target="_blank" rel="noopener">재스케일링이 ReLU 네트워크의 학습 기하학과 동역학을 형성하는 방식</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06192v1" target="_blank" rel="noopener">빠른 학습, 더 빠른 추론: 음성 LLM을 위한 마스크 기반 다중 토큰 예측</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06186v1" target="_blank" rel="noopener">전위(Potentials)를 넘어선 미분 가능한 3D 양자 수송</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06184v1" target="_blank" rel="noopener">DarijaEEG: 모로코 다리자어 상상 및 발화 음성 EEG 말뭉치와 재현 가능한 디코딩 벤치마크</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06183v1" target="_blank" rel="noopener">레이블 비율로부터의 클래스 조건부 커버리지: 개별 레이블 없는 PAC 캘리브레이션</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06178v1" target="_blank" rel="noopener">Wind2Damage: 허리케인 건물 피해 사전 예측을 위한 물리 기반 듀얼 태스크 학습</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06175v1" target="_blank" rel="noopener">유한한 2차원 타일링 문제를 위한 혼합 정수 최적화 접근법</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06172v1" target="_blank" rel="noopener">스타일인가 서명인가? 풀 리퀘스트에 나타난 AI 코딩 에이전트의 이모지 지문</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06170v1" target="_blank" rel="noopener">구조 계산서 검토를 위한 언어 모델의 수치 리플레이 및 다수결 투표</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06157v1" target="_blank" rel="noopener">MedLean: MLLM 시대의 안전 월드 모델로서의 형식 의료 검증 부활 시도</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06155v1" target="_blank" rel="noopener">상보적 저조도 객체 검출을 위한 선호도 유도 파레토 향상</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06148v1" target="_blank" rel="noopener">쿠프만 작용자(Koopman Operator) 방법을 위한 머신러닝 재방문</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06139v1" target="_blank" rel="noopener">일탈적 기계 2.0: AI 에이전트에서의 순응에서 반항까지의 Merton 이론 적용</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06133v1" target="_blank" rel="noopener">S^2Mem: 비전-언어-행동 모델에서 스파스 단서로부터 결정에 유의미한 메모리로</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06114v1" target="_blank" rel="noopener">발현된 심볼인가, 아니면 추론의 숏컷인가?</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06111v1" target="_blank" rel="noopener">StyleWarp: 스타일리시하고 속도 조절 가능한 로봇 보행을 위한 위상 정렬된 보행 모델</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06101v1" target="_blank" rel="noopener">디코딩 가능하지만 전이 불가능: 월드 간의 잠재적 행동</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06100v1" target="_blank" rel="noopener">저랭크 이미지 노이즈 제거를 위한 비볼록 특이값 축소: 전역 선형 수렴 및 오라클 오차 한계</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06081v1" target="_blank" rel="noopener">레지스트리 수정 이력이 임상시험 진행 상황의 시점 간 예측을 개선할 수 있는가?</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06066v1" target="_blank" rel="noopener">EVA-Reason: 신경 영상 추론을 위한 적응형 증거 획득 학습</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06064v1" target="_blank" rel="noopener">MMD-DRO: 분포 강건성과 오염 강건성을 연결하다</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06063v1" target="_blank" rel="noopener">알츠하이머병 연속선상에서 언어적 특징과 파인튜닝된 언어 모델을 비교한 다국어 분류</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06059v1" target="_blank" rel="noopener">분포 강건 최적화를 통한 분포 변화 하에서의 디퓨전 적응</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06041v1" target="_blank" rel="noopener">유럽 국가 선거 전 X(구 트위터) 플랫폼의 알고리즘적 증폭 편향 분석</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06033v1" target="_blank" rel="noopener">그래프 구조 변화 하에서 그래프 도메인 적응을 위한 통합 쌍대 분포 매칭 프레임워크</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06030v1" target="_blank" rel="noopener">플로우 기반 슬라이스 샘플링 (Flow-based Slice Sampling)</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06029v1" target="_blank" rel="noopener">마스크된 디퓨전 LLM을 위한 멀티홉 어텐션 그래프 샘플링</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06026v1" target="_blank" rel="noopener">순환 신경망의 학습 동역학을 위한 제어 타겟의 파레토 프론트</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06025v1" target="_blank" rel="noopener">로봇 모바일 풀필먼트 시스템(RMFS)에서 주문-랙 공동 최적화를 위한 2단계 LLM 구동 프레임워크</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06017v1" target="_blank" rel="noopener">포인트 클러스터링 인코더: 비구조화된 3D 데이터 표현 학습</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06014v1" target="_blank" rel="noopener">저렴한 데이트? 에이전트 기반 AI 로맨스 사기의 비용 측정</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06006v1" target="_blank" rel="noopener">정책 학습을 위한 라플라시안 플로우(Laplacian Flows)</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06002v1" target="_blank" rel="noopener">검증 가능한 보상(RLVR)이 에이전트의 추론 신뢰성에 미치는 영향 분석</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05991v1" target="_blank" rel="noopener">LLM 기반 시뮬레이션 환자 컴포넌트에 대한 안전성 검증 사례 연구</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05986v1" target="_blank" rel="noopener">확장을 통한 신뢰할 수 있는 물리 지능 모델 &#39;ABot-World-0.5&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05958v1" target="_blank" rel="noopener">모델 병합을 통한 비전-언어 모델(VLM)의 지각 전이 추적</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05953v1" target="_blank" rel="noopener">에이전트 실행 과정의 이해도를 높이기 위한 &#39;TraceMetis&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05939v1" target="_blank" rel="noopener">고해상도 시각적 추론을 위한 감사 가능한 메모리 컴파일 &#39;ESTA-Mem&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05919v1" target="_blank" rel="noopener">전문가 혼합(MoE) ResNet에서 학습률이 라우팅 독립성에 미치는 영향</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05893v1" target="_blank" rel="noopener">에이전트가 생성한 코드의 상태 유효성 진단</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05890v1" target="_blank" rel="noopener">가중치 편집 후 추론 설정이 성능 이점에 미치는 영향 검증</a><span class="src">arXiv</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 13건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://arxiv.org/abs/2612.06239v1" target="_blank" rel="noopener">지역 기회 공간 및 산업 경로 개발을 위한 다중 뷰 표현 학습</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06231v1" target="_blank" rel="noopener">패스 문법: 증분 구문 분석에서 표면 순서와 구조 분리하기</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05985v1" target="_blank" rel="noopener">혼합 현실(MR)을 위한 USD-ECS 런타임 내 토큰화된 아바타 구성</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05973v1" target="_blank" rel="noopener">근사 양자 상태 준비를 위한 커리큘럼 학습 기반 에이전트</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05961v1" target="_blank" rel="noopener">구조화된 정상 소스에 대한 신경망 압축의 최적성에 관한 연구</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05952v1" target="_blank" rel="noopener">메타 학습을 활용한 OFDM 시맨틱 통신 시스템</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05946v1" target="_blank" rel="noopener">궤적 인식 선택을 활용한 강건한 MaxSAT 확률적 국소 탐색</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05922v1" target="_blank" rel="noopener">스케일 및 이미지 방향 일반화를 위한 SimGaussDerResNets</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05914v1" target="_blank" rel="noopener">표현 학습을 위한 발산 주성분 함수(Divergence Principal Functions)</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05912v1" target="_blank" rel="noopener">하이브리드 정책 식별에서 추천과 탐색 분리의 대가</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05887v1" target="_blank" rel="noopener">매칭된 개입을 통한 플랜 조건부 에이전트 응답 학습</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://bsky.app/profile/ai2.bsky.social/post/3n3utx6xhak2p" target="_blank" rel="noopener">Ai2 웨비나: 기존 과학 문헌에서 새로운 발견을 이끌어내는 AI 에이전트</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3u3hbchdc2c" target="_blank" rel="noopener">멀티에이전트 강화학습을 통한 자율주행 에이전트 개발 안내</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-2">
+  <h2>실무 지식 <span class="cnt">10건</span></h2>
+  <article class="item">
+  <h3><a href="https://drawsolve.com/blog/building-with-ai" target="_blank" rel="noopener">대기업을 퇴사하고 AI(코딩 에이전트)와 함께 1인 엔지니어링 물리 엔진을 구축한 경험기</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">실무 지식</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 837</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50754860" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">23년 경력의 하드웨어/제품 디자인 엔지니어가 퇴사 후 최신 코딩 에이전트(LLM)와 독립적인 솔버를 조합해 30만 줄 규모의 물리 엔진을 1인 개발한 회고입니다. 최신 프론티어 모델이 단기간에 개발 패러다임을 어떻게 바꿨는지 보여줍니다.</p>
+  <p class="why">1인 개발자가 코딩 에이전트를 활용해 거대한 소프트웨어를 아키텍팅하고 완성하는 실무적 노하우를 얻을 수 있습니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">작성자입니다. 저는 빅테크를 지난 4월에 퇴사하고 코딩 에이전트(LLM이 심볼릭 잔차 방정식 R(x) = 0을 공식화하고, 독립적인 결정론적 솔버가 모든 수학 및 목표 추구를 처리함)를 활용해 제1원리 기반 공학 물리학 엔진을 혼자서 개발하고 있는 23년 경력의 하드웨어/제품 설계 엔지니어입니다.
+1,000회 이상의 세션, 약 30만 줄의 코드(LOC), 제품 크기의 약 75%에 달하는 테스트 스위트를 거치면서 가장 놀라웠던 점은 2주 차였습니다. 더 최신의 프레임워크 모델들이 5개월 동안 공들인 89단계의 상태 비저장(stateless) 파이프라인 대부분을 쓸모없게 만들었고, 이를 통해 15단계로 리팩토링하여 약 10만 줄의 코드를 삭제하면서도 새로운 도메인 전반에서 엔진을 더욱 강력하게 만들 수 있었습니다.
+1,000회 이상의 에이전트 세션에 걸쳐 아키텍처의 드리프트를 방지하는 방법, 솔버와 LLM의 경계, 혹은 89단계에서 15단계로의 재구축 과정에 대해 기술적인 질문이 있으시면 기꺼이 답변해 드리겠습니다.</div>
+  </details>
+  
+</article>
+  <ul class="compact">
+  
+  <li><a href="https://dmitryfrank.com/articles/ai_for_coding_in_2026" target="_blank" rel="noopener">코딩과 바이브 코딩(Vibe Coding) 사이의 스펙트럼</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys" target="_blank" rel="noopener">P-256, ED25519, Curve25519 기반 SSH 및 PGP 키 검색 및 업그레이드 방법</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://www.gotpqc.com" target="_blank" rel="noopener">양자 저항 암호(PQC) 준비 되셨나요? (Got PQC?)</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05954v1" target="_blank" rel="noopener">랭킹 기반 분류를 위한 가설 출력 조건부 프롬프팅(HypOC)</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://simonwillison.net/2026/Dec/4/datasette-lite/" target="_blank" rel="noopener">Datasette Lite를 활용한 브라우저 내 WebAssembly 기반 Datasette 실행</a><span class="src">Simon Willison</span></li>
+  
+  <li><a href="https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/" target="_blank" rel="noopener">Datasette에서의 테이블 생성 및 데이터 입력 UI 기능 소개</a><span class="src">Simon Willison</span></li>
+  
+  <li><a href="https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/" target="_blank" rel="noopener">Cursor 팀의 Grok Bot 1.0 활용 심층 분석</a><span class="src">Latent Space</span></li>
+  
+  <li><a href="https://bsky.app/profile/simonwillison.net/post/3n3sl2htb522o" target="_blank" rel="noopener">Datasette 새 테이블 관리 UI 및 설치 없는 실행법 소개</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/pytorch.org/post/3n3uhz3i3wz2u" target="_blank" rel="noopener">PyTorch 콘퍼런스: vLLM의 상태 및 하드웨어별 최적화 공유</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+</section>
+
+<section id="cat-3">
+  <h2>도구·오픈소스 <span class="cnt">9건</span></h2>
+  <article class="item">
+  <h3><a href="https://github.com/weavon/weavon" target="_blank" rel="noopener">Show HN: Rust로 작성된 9.3MB 크기의 초고속 Pandoc 대체제 &#39;Weavon&#39;</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">도구·오픈소스</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 224</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50762625" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">안전한 Rust로 작성되어 기존 Pandoc 대비 15~50배 빠르며 TeX 설치 없이 작동하는 9.3MB 크기의 단일 바이너리 문서 변환기 Weavon이 소개되었습니다. 52개 입력 포맷과 77개 출력 포맷을 지원합니다.</p>
+  <p class="why">문서 변환 파이프라인의 빌드 속도를 획기적으로 개선하고 의존성을 줄여주는 실용적인 오픈소스 도구입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">안녕하세요 HN 여러분, 저는 안전한 Rust로 작성된, Pandoc 3.13을 완벽히 대체할 수 있는 Weavon을 만들었습니다. Pandoc은 195 MB 크기의 바이너리로 배포되며, PDF를 생성하려면 보통 수 gigabytes 크기의 TeX Live를 설치해야 합니다. Weavon은 macOS ARM64에서 런타임 의존성이 libSystem뿐인 단일 9.3 MB 스트립드 바이너리입니다. Lua 5.4.8, LPeg, citeproc, 194개의 구문 강조 언어를 포함하여 Pandoc 3.13의 52개 입력 포맷과 77개 출력 포맷을 모두 지원합니다. 65,937개의 Pandoc 3.13 기본 테스트 중에서 Weavon은 65,891개(99.93%)와 일치하며, 나머지 46개는 의도적으로 다르게 처리되었습니다. Apple Silicon의 1 MB 벤치마크에서 Pandoc 3.13보다 15.3배에서 49.7배 더 빠르게 실행되며, 피크 메모리는 5.6배에서 19.2배 낮습니다. Pandoc 대체 모드 외에도 v0.2.0에는 유니코드 폰트 서브셋팅, TeX 수식, SVG 렌더링, PDF/A 및 PDF/UA 태그를 지원하는 순수 Rust 내장 PDF 엔진이 포함되어 있어 TeX Live가 필요 없습니다. 또한 무손실 DOCX 및 PPTX 왕복 변환, 샌드박스 처리된 WebAssembly 필터, 내장된 LSP 및 MCP 서버, 라이브 미리보기, Office 및 PDF 파일을 위한 git diff 드라이버, Python 및 Node 바인딩을 추가했습니다. 브라우저에서 https://weavon.org/playground를 통해 로컬로 테스트하거나 `curl -fsSL https://weavon.org/install.sh | sh` 명령어로 CLI를 설치할 수 있습니다. 벤치마크와 문서는 https://weavon.org에 있습니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.05996v1" target="_blank" rel="noopener">에이전트 사고 복구를 위한 증거 제약 인증 시스템 &#39;SAFE-IR&#39;</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">도구·오픈소스</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">LLM 에이전트가 제안한 운영 복구 조치와 실제 프로덕션 서비스 변경 권한을 분리하는 자바/스프링 부트 기반 오픈소스 프로토타입입니다. 텔레메트리 완성도와 증거를 기반으로 결정론적 게이트를 거쳐 승인 여부를 결정합니다.</p>
+  <p class="why">프로덕션 환경에서 자율 에이전트가 사고를 수습할 때 발생할 수 있는 위험한 자동 수정 작업을 안전하게 통제하는 패턴을 보여줍니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">언어 모델 에이전트는 운영상의 수정안을 제안할 수 있지만, 그럴듯한 제안이 프로덕션 서비스를 변경할 권한은 아니다. 이 글에서는 수정 제안을 결정론적 게이트인 증거 제약 수정 권한 부여(Evidence-Constrained Remediation Authorization, ECRA)와 분리하는 오픈소스 자바 및 스프링 부트(Spring Boot) 프로토타입인 SAFE-IR을 설명한다. 규칙 기반 또는 로컬 호스팅된 Ollama 제안기가 작업을 제안하고, ECRA는 텔레메트리 완전성, 뒷받침하는 증상, 작업 위험을 바탕으로 이를 허용, 거부 또는 인간의 승인을 위해 보류한다. 6개의 고정된 합성 인시던트 전반에서, 게이트는 그것이 없을 때 목격된 안전하지 않은 실행을 모두 제거했지만, 승인이 결코 부여되지 않고 거부된 제안이 결코 수정되지 않았기 때문에 합성 복구가 5개에서 2개로 떨어졌다. 해당 합성 평가에서 복구는 실행 중인 워크로드에서 관찰된 것이 아니라 오라클에 의해 할당되므로, 이러한 결과는 트레이드오프를 보여줄 뿐 효능을 측정하지는 않는다. 그 후 예비 라이브 결함 주입 평가는 로컬 호스팅된 모델, 리플레이된 제안, 컨테이너화된 서비스에 대한 외부 HTTP 상태 프로브를 사용했다. 게이트가 없는 구성과 ECRA 게이트가 구성된 두 경우 모두 다섯 가지 시나리오 중 세 가지에서 서비스를 복원했으며, ECRA는 두 가지 지연 시간 시나리오에서 뒷받침되지 않는 재시작 제안을 추가로 거부했다. 이 글은 설계, 트레이드오프, 발견된 교란 변수, 예비 라이브 결과 및 그 한계, 그리고 더 완전한 평가를 위한 프로토콜을 보고한다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.05904v1" target="_blank" rel="noopener">데이터 분석 에이전트의 연산 및 의도 추적 도구 &#39;marimo-lens&#39;</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">도구·오픈소스</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">사용자가 데이터 분석 에이전트에게 차트나 리포트 결과물을 짚으며 수정 지시를 할 때, 스크린샷만 건네는 대신 이전 연산 과정과 의도(Provenance)를 확장된 그래프 형태로 엮어 에이전트에게 전달하는 &#39;Lens&#39; 시스템을 소개합니다.</p>
+  <p class="why">코딩 및 데이터 분석 에이전트가 이전의 계산 기록을 망각하고 의도치 않게 기존 분석을 망가뜨리는 문제를 효과적으로 해결합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">분석가들은 데이터 작업을 코딩 에이전트에 위임하고 차트 막대나 보고서 숫자 같은 출력물을 가리키며 변경을 요청한다. 그러나 현재의 도구는 에이전트에게 해당 출력물만 (주로 스크린샷으로) 전달할 뿐, 그것이 어떻게 그리고 왜 계산되었는지는 배제한다. 계산 이전에 있었던 요청들이 없으면, 에이전트는 새로운 요청을 만족시킬 수 있지만 이전의 요청을 조용히 되돌려버릴 수 있다. 따라서 우리는 7,293개의 Observable 노트북 히스토리를 바탕으로 뷰, 계산, 의도를 아우르는 확장된 출처 그래프인 Lens 그래프를 구축하고 탐색하는 Lens를 소개한다. Lens를 통해 분석가는 인터페이스를 통해 출력물을 가리키고, 에이전트는 Lens 도구를 호출하여 그 뒤에 있는 계산과 이전 요청들을 읽은 다음 다시 가리킨다. 우리는 반응형 Python 노트북인 marimo를 위해 marimo-lens에서 Lens를 구현했다. 공개 팀 노트북에 대한 세 가지 실험에서, marimo-lens를 사용하는 모든 에이전트가 가리킨 출력물 뒤의 계산을 더 정확하게 찾아내고 이에 대한 이전 요청을 보고했으며, 이미지를 읽을 수 없는 에이전트의 경우 입력 토큰이 훨씬 적었다. 새로운 요청이 이전 요청과 충돌할 때, marimo-lens를 사용하는 에이전트는 이전 변경 사항을 되돌리는 경우가 훨씬 적었다. 우리는 marimo-lens를 오픈소스로 배포하고 초기 사용 사례를 보고한다.</div>
+  </details>
+  
+</article>
+  <ul class="compact">
+  
+  <li><a href="https://github.com/needlestack/lest-c64" target="_blank" rel="noopener">LLM이 어셈블리어로 작성한 코모도어 64(C64) 3D 1인칭 게임</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://ritmps.github.io/chumps/" target="_blank" rel="noopener">오픈소스 체적 캡처(Volumetric Capture) 기술</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06161v1" target="_blank" rel="noopener">NetHack+: 장기 에이전트 연구를 위한 설정 가능한 환경</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.06141v1" target="_blank" rel="noopener">USC AIHub: 고등교육을 위한 공유 생성형 AI 인프라의 설계 및 실증</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://bsky.app/profile/ai2.bsky.social/post/3n3u6cyudka2o" target="_blank" rel="noopener">오픈 VLM &#39;Molmo 3&#39; 허깅페이스 Transformers v5.26.0 공식 통합</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 1건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://simonwillison.net/2026/Dec/3/datasette-graphql/" target="_blank" rel="noopener">datasette-graphql 3.1a0 버전 릴리스</a><span class="src">Simon Willison</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-4">
+  <h2>업계 동향 <span class="cnt">16건</span></h2>
+  <article class="item">
+  <h3><a href="https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/" target="_blank" rel="noopener">GCP의 20분 주디 AI 알림이 10시간 늦게 작동하여 7만 6천 달러 요금 폭탄 맞은 사연</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">업계 동향</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 570</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50760520" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">Google Cloud Platform(GCP)의 이상 비용 감지 AI 알림 시스템이 지연 작동하는 바람에 클라우드 사용량이 폭증하여 7만 6천 달러의 요금 청구서와 함께 추심 기관에 넘겨진 개발자의 뼈아픈 사연입니다.</p>
+  <p class="why">클라우드 기반 AI 인프라 운영 시 비용 모니터링 자동화와 예산 한도 설정의 중요성을 일깨워줍니다.</p>
+  
+  
+</article>
+  <ul class="compact">
+  
+  <li><a href="https://openai.com/index/expanding-ai-access-california-government" target="_blank" rel="noopener">캘리포니아 공공기관을 위한 AI 접근성 확대 (ChatGPT Enterprise 무료 제공 및 할인)</a><span class="src">OpenAI News</span></li>
+  
+  <li><a href="https://www.noemamag.com/intellectual-debt-after-generative-ai/" target="_blank" rel="noopener">생성형 AI 시대 이후의 &#39;지적 부채(Intellectual Debt)&#39;</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://futurism.com/artificial-intelligence/openai-financial-trouble" target="_blank" rel="noopener">OpenAI의 자금 조달 난항: &#39;거품의 바람이 빠지다&#39;</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://finance.yahoo.com/markets/article/goldman-sachs-is-seeing-the-first-signs-of-ai-taking-american-jobs-191438734.html" target="_blank" rel="noopener">골드만삭스, 미국에서 AI가 일자리를 대체하는 초기 징후 포착</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.05930v1" target="_blank" rel="noopener">생성형 AI로 최적화된 이력서가 채용 후보자 순위에 미치는 영향</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/" target="_blank" rel="noopener">AI 리더보드의 진화: Artificial Analysis Intelligence Index v5 개편</a><span class="src">Latent Space</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 9건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/" target="_blank" rel="noopener">구글 AI의 2026년 11월 주요 업데이트 총정리</a><span class="src">Google AI</span></li>
+  
+  <li><a href="https://tornikeo.com/avoiding-embarrassment/" target="_blank" rel="noopener">당황스러움을 피하는 비용이 점점 비싸지는 현상에 대하여</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://simonwillison.net/2026/Dec/4/november/" target="_blank" rel="noopener">시몬 윌리슨의 11월 후원자 전용 뉴스레터 요약</a><span class="src">Simon Willison</span></li>
+  
+  <li><a href="https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/" target="_blank" rel="noopener">앤트로픽 등의 투자를 받은 AI 서비스 기업 &#39;Ode&#39; 심층 인터뷰</a><span class="src">Latent Space</span></li>
+  
+  <li><a href="https://bsky.app/profile/ai2.bsky.social/post/3n3ugxessk22o" target="_blank" rel="noopener">Ai2 &#39;Beyond the Model&#39; 주간 릴리스 요약 및 NeurIPS 발표 예고</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/pytorch.org/post/3n3ubce3egz27" target="_blank" rel="noopener">PyTorch 생태계 Q3 오픈소스 업그레이드 브리핑</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3tvzxwjg22h" target="_blank" rel="noopener">단기적 AI 텍스트 탐지 도구의 효용성에 대한 단상</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/ai2.bsky.social/post/3n3umfdufb22o" target="_blank" rel="noopener">NeurIPS 2026 Ai2 연구원 발표 일정 안내</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/pytorch.org/post/3n3txa2di3j2v" target="_blank" rel="noopener">PyTorch 인증(PTCA) 사이버 위크 할인 프로모션</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-5">
+  <h2>정책·안전 <span class="cnt">2건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://spectrum.ieee.org/anthropic-ipo-security" target="_blank" rel="noopener">여전히 구형 탈옥(Jailbreak) 취약점에 무력한 Claude</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://eastsidewatch.com/news/2026/11/redmond-police-secretly-implemented-ai-mass-surveillance/" target="_blank" rel="noopener">워싱턴주 레드먼드 경찰청의 비밀 AI 대규모 감시 시스템 도입 논란</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  
+</section>
+
+<section id="cat-6">
+  <h2>커뮤니티 화제 <span class="cnt">10건</span></h2>
+  <article class="item">
+  <h3><a href="https://an.dywa.ng/ecc.html" target="_blank" rel="noopener">AI가 2015년부터 NSA가 알고 있던 암호학적 공격을 재발견했는가?</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">커뮤니티 화제</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 775</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50762585" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">Hacker News에서 높은 호응을 얻은 글로, AI 모델이 보안 및 암호화 분야에서 인간이 미처 인지하지 못했거나 국가 정보기관 수준에서만 다루어졌던 공격 벡터를 독자적으로 발견해 냈는지에 대한 토론이 이어지고 있습니다.</p>
+  <p class="why">AI의 추론 능력이 보안 및 암호 분석 영역에 미치는 잠재적 위험성과 혁신성을 동시에 보여줍니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">NSA는 &#34;현재 사용 중인 일부 암호화 시스템의 보안에 영향을 미치는 최근 발견&#34;1, 즉 타원 곡선 암호(ECC)23에 대해 발표했습니다. 이 발견은 월요일에 모듈 격자 기반 양자 후속 암호(PQC)를 대상으로 한 은하계 수준의 양자 공격4과는 별개이며, RSA5에는 영향을 미치지 않습니다.
+
+내 생각에 이 &#39;최근 발견&#39;은 새로운 것이 아니라 재발견일 가능성이 높습니다. NSA가 늦어도 2015년부터 ECC의 취약점을 알고 있었으며, 이를 통해 비용은 많이 들지만 256비트 곡선에 대해 실현 가능한 공격이 가능했다는 추측이 있었습니다6. LLM이 이를 재현할 수 있는 능력을 입증함에 따라 이 취약점은 더 이상 비밀로 유지될 수 없게 되었고, 이로 인해 256비트 곡선을 계속 공개적으로 사용하는 위험이 정보기관들의 감시 이익보다 커지게 되었습니다.
+
+불행히도 256비트 곡선, 특히 Curve25519는 오랜 기간 동안 Chrome, Firefox, WireGuard, Signal, WhatsApp 및 기타 모든 프로그램의 기본값이었고 지금도 그렇습니다. 이 이론이 시사하는 바는 파이브 아이즈(Five Eyes)가 캡처된 인터넷 트래픽에 대해 표적 복호화를 수행할 능력을 가졌을 수 있다는 점입니다7.
+
+이번 &#39;최근 발견&#39;의 영향을 받지 않은 것들을 살펴보는 것이 가장 흥미롭습니다. NSA 권고안은 다음과 같이 명시하고 있습니다:
+
+가능한 경우 PQC 설정을 활성화하고, 그렇지 않으면 가장 강력한 승인된 고전적 옵션으로 구성하십시오. CNSA 1.0 승인 알고리즘은 부록을 참조하십시오. 8
+
+CNSA 1.0은 최고 등급(TOP SECRET)까지의 정보에 사용하도록 NSA가 승인한 알고리즘 목록입니다. 2015년에 발표되어 매우 오래된 방식입니다. 왠지 암호학적 폭탄선언은 이 알고리즘들에게는 타격을 주지 않았으며, 몇 달 안에 중국 모델들이 동일한 &#39;최근 발견&#39;을 찾아내더라도 당분간은 여전히 안전합니다.
+
+다음은 CNSA 1.0의 비대칭 알고리즘입니다:
+
+타원 곡선은 192비트의 보안 수준이 필요한 것으로 지목된 반면, 모듈러 지수 연산 DH(이산 대수의 어려움에도 의존함)와 RSA는 128비트로 통과되었습니다. 승인된 목록의 이전 버전인 Suite B에는 &#34;미스터리하게 사라진&#34; P-256이 있었고10 RSA가 놀랍게도 다시 추가되었습니다. 2017년 NIST는 상업용/오픈소스 채택에 맞춰 미국 정부가 사용할 수 있도록 128비트 보안 수준의 Curve25519를 표준화할 의향이 있다고 발표했습니다11. 그러나 이는 실현되지 않았습니다.
+
+만약 NSA가 몇 주 전에 실용적인 타원 곡선 공격에 대해 갑자기 통보를 받았더라면, 이 공격이 384비트 이상의 곡선을 곧바로 무력화할 수 있도록 (새로운 공격들이 대개 그렇듯) 최적화되지 않을 것이라고 어떻게 그토록 확신할 수 있었을까요? PQC가 불가능할 때 CA들이 RSA로 전환하도록 만드는 대신 왜 Chrome은 P-256 인증서만 드롭했을까요3? P-256에서 P-384로 전환하는 비용과 RSA-3072로 전환하는 비용이 비슷한데 말입니다. 내 생각에 &#39;최근 발견&#39;은 NSA에게 놀라운 일이 아닙니다. 그것은 그들이 수년 동안 알고 있었던 것이며, 384비트 곡선으로는 확장되지 않을 것이라고 확신하는 내용입니다.
+
+또한 2015년에 NSA는 여전히 RSA를 사용하고 있던 벤더들에게 ECC로 전환하느라 애쓰지 말고 대신 PQC를 기다리라고 말했습니다.
+
+Suite B 타원 곡선 알고리즘으로 아직 전환하지 않은 파트너와 벤더들에게는, 현시점에서 큰 비용을 들여 전환하기보다는 다가오는 양자 내성 알고리즘 전환을 준비할 것을 권장합니다. […] 불행히도 타원 곡선 사용의 증가는 양자 컴퓨팅 연구의 지속적인 진전이라는 현실에 부딪혔고, 이로 인해 타원 곡선 암호화는 한때 많은 이들이 희망했던 장기적인 해결책이 아님 명백해졌습니다.12
+
+그리고 그들은 벤더들이 ECC로 전환하지 않는 것을 정당화하기 위해 (이미 레거시로 간주되던) RSA를 다시 가져왔습니다:
+
+그 이후로 NSA는 이러한 레거시 시스템 중 일부가 우리가 계획했던 것보다 훨씬 더 오래 유지될 것임을 인식하게 되었습니다.13
+
+이것은 이치에 맞지 않습니다. ECC를 해독하는 데는 RSA보다 더 적은 큐비트가 필요할 것으로 예상되지만14, 2015년에는 둘 다 터무니없이 불가능했습니다. 양자 컴퓨터가 실제 위협이었다면 왜 DH를 허용했을까요? 왜 RSA를 다시 추가했을까요? 다시 말하지만, 유일한 설명은 NSA가 특별히 타원 곡선에 대해 걱정하는 무언가가 있었고 벤더들이 그로부터 멀어지도록 유도하고 싶어 했다는 것뿐입니다.
+
+ECC와 PQC 하이브리드에 대한 반대
+
+IETF의 애플리케이션 수준 PQC 프로토콜 표준화 과정에서, ECC와 모듈 격자 PQC를 모두 사용하는 (이미 널리 받아들여진) 하이브리드 체계를 둘러싼 약간의 논란이 있었습니다. 표면적으로 이것은 당연한 일입니다. 만약 새로 나온 PQC 알고리즘에 실패가 발생하더라도(SIKE에 일어났던 것처럼), 우리에게는 여전히 대비책으로 ECC가 남아있기 때문입니다.
+
+NSA와 GCHQ는 하이브리드 체계에 강력하게 반대하며 단독 PQC(solo-PQC)를 지원하는 소프트웨어와 하드웨어만 구매할 것이라고 밝혔고, 단독 PQC 표준을 밀어붙이기 위해 표준화 과정을 조작했을 수도 있습니다15. 하이브리드에 반대하는 그들의 논거는 구현하기 복잡하고 효율성이 떨어진다는 것이었는데16, PQC에 비해 ECC가 얼마나 간단하고 효율적인지를 고려하면 이는 말이 되지 않습니다. 어떤 비용이든 미미한 수준인 반면 이점은 엄청납니다. 이로 인해 하이브리드에 반대하는 진짜 이유는 그들이 모듈 격자 PQC가 취약하다는 것을 은밀히 알고 있거나 예상하고 있기 때문이라는 추측이 제기되었습니다.
+
+그러나 이제 우리는 모듈 격자 PQC에 대한 앤트로픽(Anthropic)의 은하계 양자 공격4이 최첨단 LLM이 할 수 있는 최선의 것임을 알게 되었습니다. 나는 2026년 11월 기준으로 LLM이 인간이 발견한 모든 수학적 결과를 생성할 수 있다고 믿으므로, NSA가 앤트로픽이 찾지 못한 무언가를 알고 있었을 가능성은 낮습니다.
+
+이것은 앤트로픽/OpenAI가 공개한 것보다 PQC에 대한 더 나은 공격을 발견했지만 NSA가 함구령을 내렸을 가능성을 남겨둡니다. 더 이상 수학적 비밀이란 존재하지 않기 때문에 이것은 극도로 어리석은 일일 것입니다. 중국 모델이 동일한 결과를 찾아내어 파이브 아이즈의 민간 부문을 상대로 사용하기까지는 몇 달에서 1년밖에 걸리지 않을 것입니다. LLM은 비밀 유전의 계산 방식을 너무나 극적으로 바꾸어 놓았기 때문에, 우리는 암호 분석 결과의 부재를 포함하여 NSA의 말을 그대로 믿어야 한다고 생각합니다.
+
+NSA가 하이브리드에 반대하는 또 다른 설명이 있습니다. 즉, 그들은 ECC가 취약하다는 것을 알고 있었고 더 이상 이에 신경 쓸 이유가 없다고 판단했다는 것입니다. X25519 하이브리드에만 반대하고 P-384는 허용했을 수도 있지만, 아마도 너무 많은 정보를 누출할까 걱정했을 수 있습니다.
+
+https://www.nsa.gov/Pre</div>
+  </details>
+  
+</article>
+  <ul class="compact">
+  
+  <li><a href="https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html" target="_blank" rel="noopener">eMudhra d=4 개인키를 거의 찾아낼 뻔했던 과정에 대한 회고</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 8건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://simonwillison.net/2026/Dec/4/talk-python/" target="_blank" rel="noopener">Talk Python 팟캐스트: 파이썬 3.15와 3.11 사용 경험</a><span class="src">Simon Willison</span></li>
+  
+  <li><a href="https://bsky.app/profile/emollick.bsky.social/post/3n3ujdzpxdc2d" target="_blank" rel="noopener">Fable 5.2를 활용한 딥타임 인류 서사 생성 실험</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/emollick.bsky.social/post/3n3spraf5rc2z" target="_blank" rel="noopener">AI에게 패배한 마지막 인간들(John Henrys)에 대한 고찰</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3uhwdrbgk2w" target="_blank" rel="noopener">AI 추론 과정에 대한 풍자적 코멘트</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3u6twlrgc2i" target="_blank" rel="noopener">일론 머스크 관련 청문회에 대한 커뮤니티 반응</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3ss7kjlvk2b" target="_blank" rel="noopener">Thinking Machines의 블루스카이 진입에 대한 긍정적 반응</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/caseynewton.bsky.social/post/3n3shmjiyfc2q" target="_blank" rel="noopener">소셜 미디어 짧은 감상평</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/benjedwards.com/post/3n3sifjywe22c" target="_blank" rel="noopener">지하 층간소음에 대한 유머러스한 소셜 게시글</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+
+
+
+
+
+
+
+<footer>
+  
+  소스 13/19 성공 · 생성 2026-12-05 11:19 KST
+  <ul>
+    
+    <li class="ok">✓ OpenAI News (50건)</li>
+    
+    <li class="ok">✓ Google DeepMind (50건)</li>
+    
+    <li class="ok">✓ Google AI (20건)</li>
+    
+    <li class="ok">✓ Anthropic News (50건)</li>
+    
+    <li class="ok">✓ Hugging Face Blog (50건)</li>
+    
+    <li class="ok">✓ Hacker News (22건)</li>
+    
+    <li class="fail">✗ Reddit r/LocalLLaMA (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FLocalLLaMA%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.m</li>
+    
+    <li class="fail">✗ Reddit r/MachineLearning (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FMachineLearning%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://develo</li>
+    
+    <li class="fail">✗ Reddit r/singularity (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2Fsingularity%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.</li>
+    
+    <li class="fail">✗ Reddit r/ClaudeAI (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FClaudeAI%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.moz</li>
+    
+    <li class="fail">✗ Reddit r/OpenAI (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FOpenAI%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.mozil</li>
+    
+    <li class="ok">✓ arXiv (100건)</li>
+    
+    <li class="ok">✓ HF Daily Papers (50건)</li>
+    
+    <li class="ok">✓ Simon Willison (30건)</li>
+    
+    <li class="ok">✓ Interconnects (20건)</li>
+    
+    <li class="fail">✗ Import AI (0건) — Client error &#39;403 Forbidden&#39; for url &#39;https://importai.substack.com/feed&#39;
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403</li>
+    
+    <li class="ok">✓ Latent Space (20건)</li>
+    
+    <li class="ok">✓ AI News (smol.ai) (31건)</li>
+    
+    <li class="ok">✓ Bluesky (320건)</li>
+    
+  </ul>
+</footer>
+</div>
+</body>
+</html>
