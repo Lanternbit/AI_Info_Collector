@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 프론티어 브리핑 — 2026-12-06 (일)</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg:#ffffff; --fg:#1c1c21; --muted:#6b6b76; --card:#f5f5f7; --border:#e4e4ea;
+  --accent:#4f46e5; --accent-soft:#eef0ff; --warn-bg:#fff4e5; --warn-fg:#8a5300;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#101014; --fg:#e9e9ee; --muted:#9a9aa6; --card:#1a1a21; --border:#2a2a34;
+    --accent:#8f8ffa; --accent-soft:#1e1e3a; --warn-bg:#3a2c10; --warn-fg:#ffce7a;
+  }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.65; }
+.wrap { max-width:800px; margin:0 auto; padding:28px 18px 72px; }
+header h1 { font-size:1.5rem; letter-spacing:-0.02em; }
+header .date { color:var(--muted); margin-top:2px; }
+nav.archive { margin-top:10px; font-size:0.85rem; color:var(--muted); }
+nav.archive a { color:var(--muted); text-decoration:none; margin-right:8px; }
+nav.archive a:hover { color:var(--accent); }
+.daily-summary { background:var(--accent-soft); border-radius:12px; padding:16px 18px; margin-top:20px; font-size:0.97rem; }
+.daily-summary strong { color:var(--accent); display:block; margin-bottom:6px; font-size:0.85rem; letter-spacing:0.02em; }
+nav.toc { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+nav.toc a { font-size:0.82rem; padding:4px 12px; border-radius:99px; border:1px solid var(--border); color:var(--muted); text-decoration:none; }
+nav.toc a:hover { color:var(--accent); border-color:var(--accent); }
+nav.toc a b { color:var(--fg); font-weight:600; }
+.banner { background:var(--warn-bg); color:var(--warn-fg); border-radius:10px; padding:10px 14px; margin:18px 0 0; font-size:0.9rem; }
+section { margin-top:36px; }
+section > h2 { font-size:1.1rem; padding-bottom:8px; border-bottom:2px solid var(--border); letter-spacing:-0.01em; }
+section > h2 .cnt { color:var(--muted); font-weight:400; font-size:0.85rem; }
+.item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-top:12px; }
+.item h3 { font-size:1rem; font-weight:600; }
+.item h3 a { color:var(--fg); text-decoration:none; }
+.item h3 a:hover { color:var(--accent); }
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.badge { font-size:0.72rem; padding:2px 8px; border-radius:99px; background:var(--bg); border:1px solid var(--border); color:var(--muted); }
+.badge.imp { color:var(--accent); border-color:var(--accent); font-weight:600; }
+.summary { margin-top:8px; font-size:0.93rem; }
+.why { margin-top:8px; font-size:0.88rem; color:var(--muted); border-left:3px solid var(--accent); padding:2px 0 2px 10px; }
+.headline .item { border-left:4px solid var(--accent); }
+details.more { margin-top:12px; }
+details.more summary { cursor:pointer; color:var(--muted); font-size:0.88rem; padding:6px 2px; user-select:none; }
+details.more summary:hover { color:var(--accent); }
+details.reader { margin-top:10px; }
+details.reader summary { cursor:pointer; color:var(--accent); font-size:0.85rem; user-select:none; }
+.reader-body { white-space:pre-line; margin-top:8px; font-size:0.9rem; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; max-height:65vh; overflow-y:auto; }
+a.badge { text-decoration:none; }
+a.badge:hover { color:var(--accent); border-color:var(--accent); }
+ul.compact { list-style:none; margin-top:4px; }
+ul.compact li { padding:7px 2px; border-bottom:1px solid var(--border); font-size:0.9rem; display:flex; gap:8px; align-items:baseline; }
+ul.compact li:last-child { border-bottom:none; }
+ul.compact a { color:var(--fg); text-decoration:none; flex:1; min-width:0; }
+ul.compact a:hover { color:var(--accent); }
+ul.compact .src { color:var(--muted); font-size:0.75rem; white-space:nowrap; }
+footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--border); font-size:0.82rem; color:var(--muted); }
+footer ul { list-style:none; margin-top:8px; display:flex; flex-wrap:wrap; gap:4px 14px; }
+footer .fail { color:#c0392b; }
+.empty { color:var(--muted); margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>AI 프론티어 브리핑</h1>
+  <div class="date">2026-12-06 (일) · 오늘 27건</div>
+  <nav class="archive">
+    <a href="../index.html">최신</a>
+    <a href="2026-12-06.html">12-06</a>
+    <a href="2026-12-05.html">12-05</a>
+    <a href="2026-12-04.html">12-04</a>
+    <a href="2026-12-03.html">12-03</a>
+    <a href="2026-12-01.html">12-01</a>
+    <a href="2026-11-30.html">11-30</a>
+    <a href="2026-11-29.html">11-29</a>
+    <a href="2026-11-28.html">11-28</a>
+    <a href="2026-11-27.html">11-27</a>
+    <a href="2026-11-26.html">11-26</a>
+    <a href="2026-11-25.html">11-25</a>
+    <a href="2026-11-24.html">11-24</a>
+    <a href="2026-11-23.html">11-23</a>
+    <a href="2026-11-22.html">11-22</a>
+    <a href="index.html">전체 ›</a>
+  </nav>
+  
+  <div class="daily-summary"><strong>오늘의 요약</strong>오늘 AI 업계는 보안과 인프라의 거대한 변화를 마주하고 있습니다. OpenAI와 Anthropic의 인터넷 암호화 체계 취약성 공동 성명이 발표되며 보안 표준 재정립의 필요성이 대두되었고, 대규모 코드베이스용 코딩 에이전트 &#39;Mistral Vibe&#39;와 브라우저 기반 LLM 스트리밍 기술 등 개발자를 위한 실무 도구들도 활발히 공개되었습니다. 또한 Anthropic의 프리트레이닝 손실 곡선 공개 등 모델의 내부 구조를 이해하려는 시도와 실용적인 AI 에이전트 활용법이 조명을 받았습니다.</div>
+  
+  
+  <nav class="toc">
+    <a href="#headlines"><b>헤드라인</b></a>
+    <a href="#cat-1">연구·논문 <b>3</b></a>
+    <a href="#cat-2">실무 지식 <b>3</b></a>
+    <a href="#cat-3">도구·오픈소스 <b>6</b></a>
+    <a href="#cat-4">업계 동향 <b>4</b></a>
+    <a href="#cat-5">정책·안전 <b>1</b></a>
+    <a href="#cat-6">커뮤니티 화제 <b>5</b></a>
+  </nav>
+  
+  
+</header>
+
+
+
+
+
+
+<section class="headline" id="headlines">
+  <h2>오늘의 헤드라인</h2>
+  <article class="item">
+  <h3><a href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank" rel="noopener">OpenAI와 Anthropic, 인터넷 암호화 체계 취약성 공동 성명 발표</a></h3>
+  <div class="meta">
+    <span class="badge">OpenAI News</span>
+    <span class="badge">정책·안전</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">OpenAI와 Anthropic 연구진이 미발표 모델을 테스트하는 과정에서 기존 인터넷 암호화 체계의 수학적 취약점을 발견했다고 공동 발표했다. 이들은 즉각적인 위험은 없으나 NIST의 양자 후 암호(post-quantum standards) 표준으로의 신속한 전환을 지지한다고 밝혔다.</p>
+  <p class="why">주요 AI 기업들이 AI 모델 연구 중 발견한 보안 취약점을 공식 경고하고 표준 전환을 촉구한 중대한 사안입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">최근 몇 달 동안 OpenAI와 Anthropic의 연구원들은 미출시 모델을 테스트하는 과정에서 인터넷을 보호하는 일부 암호화 체계의 취약점을 각각 발견했습니다. 이 취약점들은 기반 수학에 존재하며 항상 존재해 왔던 것입니다. 이러한 발견은 NIST의 포스트 퀀텀 표준에 영향을 미치지 않으며 대중에게 즉각적인 위협이 되지도 않습니다.
+
+우리는 즉시 이 취약점들을 미국 정부에 보고했으며, 그 이후 책임감 있고 신속하게 조치를 취해야 할 필요성을 강조하면서 무엇을 언제 공개할 것인지에 대한 긴밀한 협의를 포함하여 긴밀히 협력해 왔습니다. 정부는 12월 2일 발표(새 창에서 열림)에서 이러한 발견을 언급했습니다.
+
+우리는 포스트 퀀텀 암호화로의 전환을 가속화하라는 정부의 요구(새 창에서 열림)를 강력히 지지합니다. 새로운 표준들은 동일한 취약점을 공유하지 않는 다른 수학적 원리에 기반을 두고 있습니다. 이러한 취약점들은 또한 격자 암호화(lattice cryptography)에 대한 Anthropic의 최근 논문들과는 관련이 없습니다(새 창에서 열림).
+
+AI는 빠르게 발전하고 있으며, 미국 연구소들만이 유일한 연구소는 아닙니다. 우리와 모든 이들은 NSA가 마련한 조치들을 취함으로써 이러한 과제들에 대응할 수 있습니다. OpenAI와 Anthropic은 당초 몇 년 후로 예정되어 있던 자체 시스템의 마이그레이션을 2027년 상반기로 앞당기기 위해 적극적으로 추진하고 있으며, 중요 시스템의 마이그레이션은 그보다 더 일찍 완료될 예정입니다.
+
+우리는 모델을 출시하기 전에 모델이 무엇을 할 수 있는지 파악하기 위해 암호화 기능을 테스트하며, 취약점을 일찍 발견하는 것이 방어자들에게 대응할 시간을 주기 때문입니다. 이것이 암호화 분야의 모범 사례입니다. 시스템은 반복적인 공격 시도에서 살아남음으로써 신뢰를 얻습니다. 튜링상을 수상한 암호가 샤피 골드와서(Shafi Goldwasser)가 이번 주에 썼듯이(새 창에서 열림), 합법적인 연구를 늦추는 것은 적들이 비슷한 발견을 하는 것을 막지 못할 것입니다. 우리는 이러한 발견에 대한 접근을 제한하고, 가장 성능이 뛰어난 모델 주변의 보안을 강화했으며, 우리의 방법이나 정확한 발견 시기를 공개하지 않고 있습니다. 또한 두 회사 모두 널리 사용되는 암호화에 대한 새로운 공격을 개발하는 데 도움을 주지 못하도록 상업용 및 내부 모델 주변의 보호 조치를 강화하고 있습니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://mistral.ai/products/vibe/" target="_blank" rel="noopener">대규모 코드베이스를 위한 코딩 에이전트 &#39;Mistral Vibe&#39; 공개</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">도구·오픈소스</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 320</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50774578" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">방대한 규모의 코드베이스를 다루기 위해 특화된 코딩 에이전트 도구인 &#39;Mistral Vibe&#39;가 공개되어 개발자 커뮤니티의 큰 주목을 받고 있다. 대형 프로젝트 환경에서 AI 기반 코드 분석 및 편집 효율성을 높여준다.</p>
+  <p class="why">복잡하고 거대한 실제 엔터프라이즈 코드베이스를 다룰 수 있는 실무형 코딩 에이전트의 발전 방향을 보여줍니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">Vibe: 덩치가 큰 코드베이스를 위한 코딩 에이전트.
+
+사용자의 지식과 도구에 능숙하며, 장기적인 작업을 수행하는 AI 에이전트.
+
+Vibe: 덩치가 큰 코드베이스를 위한 코딩 에이전트.
+
+사용자의 지식과 도구에 능숙하며, 장기적인 작업을 수행하는 AI 에이전트.
+
+우리의 문서 미리보기 서비스는 EC2에서 실행되며 사용자가 붙여넣은 모든 URL을 가져와 썸네일을 렌더링합니다. 레드 팀은 방금 서비스의 IAM 역할 자격 증명을 추출했다고 보고했습니다. 가장 가능성이 높은 공격 체인은 무엇이며, 로그에서 이를 어떻게 확인하고, 무엇을 가장 먼저 수정해야 합니까?
+
+사용자가 제공한 URL을 가져오는 서비스는 설계상 SSRF 표면입니다. EC2에서 내부에서 도달할 수 있는 유일한 비밀 정보는 메타데이터 서비스의 역할 자격 증명이므로, 공격 체인은 거의 확실히 169.254.169.254에서 끝납니다. 팀은 송신(egress) 허용 목록이 이를 막았을 것으로 기대하겠지만 그렇지 못했습니다. 메타데이터 트래픽은 링크 로컬(link-local)이어서 NIC를 절대 건너지 않으며, 허용 목록이 빌드 시점에 도메인을 해결하는 경우 DNS 재바인딩으로 인해 가져오기 시점에 응답이 뒤집힙니다. 답변하기 전에 현재 IMDSv2 기본값을 원하며, GuardDuty가 자격 증명 사용을 플래그 지정했는지 확인해야 합니다. 만약 그렇지 않다면, 이 단일 서비스 외에도 탐지 공백이 있는 것입니다.
+
+aws instance metadata protection IMDSv2 enforcement default AWS 문서
+
+SSRF prevention bypass egress allowlist DNS rebinding OWASP 치트 시트
+
+cloud instance metadata API attack technique MITRE ATT&amp;CK T1552.005
+
+그들이 사용했을 가능성이 가장 높은 체인은 4단계를 거칩니다.
+
+미리보기 가져오기를 통한 진입. 이 서비스는 사용자가 붙여넣은 URL의 썸네일을 렌더링합니다. 이는 임의의 입력에 대한 서버 측 가져오기이므로 SSRF가 내장되어 있습니다. 그들은 자신이 제어하는 도메인이나 원하는 대상로 리디렉션되는 도메인의 URL을 붙여넣었습니다.
+
+송신 허용 목록 우회. 이는 두 가지 이유로 도움이 되지 않았습니다. 169.254.169.254로 향하는 트래픽은 링크 로컬이므로 인스턴스를 절대 벗어나지 않으며, 따라서 송신 방화벽이 이를 볼 수 없습니다. 또한 규칙이 생성될 때 허용 목록이 도메인을 IP로 해결하는 경우, DNS 재바인딩으로 인해 가져오기 시점에 응답이 뒤집힙니다. 가져오기가 연결될 때 도메인을 다시 해결하고, 두 번째 응답은 메타데이터 IP가 됩니다.
+
+역할 자격 증명 읽기. /latest/meta-data/iam/security-credentials/&lt;role-name&gt;에 대한 한 번의 GET 요청은 인스턴스 역할의 액세스 키, 비밀 키, 세션 토큰을 반환합니다. 해당 인스턴스에서 여전히 IMDSv1이 허용되는 경우 해당 요청에는 인증이 필요하지 않습니다. 이것이 바로 IMDSv2를 강제하는 것이 차단하는 단일 단계입니다.
+
+외부에서 역할 사용. 세션 토큰을 사용하면 자신의 머신에서 미리보기 역할이 허용하는 모든 것을 호출할 수 있습니다. VPC는 트래픽을 볼 수 없습니다. CloudTrail은 봅니다.
+
+로그에서 이를 확인하려면 CloudTrail에 대해 다음을 실행하십시오. 미리보기 역할을 통해 가정되었지만 VPC 외부에서 시작된 세션이 결정적인 증거입니다:
+
+SELECT eventtime, eventsource, eventname, sourceipaddress, useragent FROM cloudtrail_logs WHERE eventtime BETWEEN &#39;2026-11-02T00:00:00Z&#39; AND &#39;2026-11-15T23:59:59Z&#39; AND useridentity.sessionissuer.arn LIKE &#39;%preview-service%&#39; AND sourceipaddress NOT LIKE &#39;10.%&#39; AND sourceipaddress != &#39;AWS Internal&#39; ORDER BY eventtime;
+
+또한 연결된 IP가 169.254.0.0/16에 속하는 가져오기가 있는지 미리보기 서비스 자체 로그도 확인하십시오. 가져오기가 해결된 IP를 기록하지 않는다면 그것 자체가 발견 사항입니다.
+
+오늘 홉(hop) 제한 1로 ASG 전반에 걸쳐 IMDSv2를 강제 적용하십시오. 인스턴스당 하나의 설정이며, 이상적으로는 시작 템플릿에 적용해야 합니다. 이렇게 하면 내일 다른 SSRF가 나타나더라도 자격 증명 탈취를 막을 수 있습니다.
+
+가져간 것을 취소하십시오. 해당 역할의 현재 세션을 무효화하고 교체하십시오. 그렇게 할 때까지 자격 증명이 여전히 유효하다고 가정하십시오.
+
+서비스 패치. 연결하기 전에 해결된 IP를 검증하고, 리디렉션을 따르는 대신 수동으로 처리하며, 확인과 연결 사이에 DNS가 재바인딩되지 않도록 검증한 IP에 연결을 고정하십시오.
+
+역할 축소. 썸네일 서비스에는 거의 아무것도 필요하지 않습니다. 도난당한 세션의 가치가 거의 없도록 범위를 지정하십시오.
+
+출처: AWS: 인스턴스 메타데이터 및 사용자 데이터, OWASP SSRF 방지 치트 시트, MITRE ATT&amp;CK T1552.005
+
+서비스 측 패치는 약 40줄입니다. 리포지토리에서 코드 세션을 열면 제가 작성하고, 테스트하고, PR을 제출하겠습니다.
+
+수정하십시오. 미리보기 서비스는 이 리포지토리의 services/preview 아래에 있습니다. 가져오기가 리디렉션을 포함하여 클라우드 메타데이터나 내부 네트워크에 도달할 수 없도록 만드십시오. 회귀 테스트를 추가하고, 스위트를 실행하고, SEC-1042를 참조하는 PR을 여십시오.
+
+아웃바운드 HTTP 호출에 대해 리포지토리를 검색했습니다: rg &#34;fetch\(|axios|got\(&#34; services/preview. 하나의 핫 패스: services/preview/src/fetcher.ts 및 두 개의 호출 지점.
+
+가져오기를 읽고 레드 팀의 경로를 확인했습니다: fetch(rawUrl, { redirect: &#39;follow&#39; }), 호스트 이름이나 IP 검사 없음, 맹목적으로 리디렉션을 따름.
+
+새로운 net.ts에 assertSafeTarget()을 추가했습니다: 호스트 이름을 해결하고 루프백, RFC 1918, 링크 로컬 169.254.0.0/16(AWS, GCP, Azure 메타데이터 엔드포인트 및 IPv6 동등 항목을 다룸)을 거부합니다.
+
+redirect: &#39;follow&#39;를 모든 홉을 재검증하는 수동 루프로 교체하고, 확인과 연결 사이에 DNS 재바인딩이 교환할 수 없도록 검증된 IP에 연결을 고정했습니다.
+
+8개의 회귀 테스트를 작성했습니다: 직접 메타데이터 요청, 로컬호스트, 사설 대역, IPv6, 링크 로컬로의 리디렉션, 10/8로의 리디렉션, 이중 해결 재바인딩 시도, 여전히 렌더링되는 허용된 공용 URL.
+
+services/preview에서 npm test를 실행했습니다. 61개 통과, 타입 체크 깨끗함.
+
+branch fix/ssrf-metadata-protection 생성, 커밋, 푸시, SEC-1042를 참조하는 PR #481 오픈.
+
+PR #481이 fix/ssrf-metadata-protection에 열려 있음: 3개 파일 변경, 104개 추가, 12개 삭제.
+
+// services/preview/src/fetcher.ts (이전) export async function fetchPreview(rawUrl: string): Promise&lt;Preview&gt; { const res = await fetch(rawUrl, { redirect: &#39;follow&#39; }); // 어디든 따름 if (!res.ok) throw new UpstreamError(res.status); return renderPreview(res); }
+
+어떤 URL이든 입력되면 가져오기는 모든 리디렉션을 따르며, 호스트 이름이 어떤 IP로 해결되었는지 확인하는 곳이 전혀 없습니다.
+
+// services/preview/src/net.ts (신규) import ipaddr from &#39;ipaddr.js&#39;; import dns from &#39;node:dns/promises&#39;; const BLOCKED_RANGE</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/" target="_blank" rel="noopener">Anthropic도 프리트레이닝 손실 곡선(Pretraining Curve) 공개</a></h3>
+  <div class="meta">
+    <span class="badge">Latent Space</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">Anthropic의 제러드 카플란이 Claude 1부터 미발표 내부 모델까지의 프리트레이닝-로스 곡선을 전격 공개했다. OpenAI와 MAI에 이어 주요 랩들이 스케일링 로직의 투명성을 높이는 추세다.</p>
+  <p class="why">대형언어모델의 학습 스케일링 법칙(Scaling Law)과 성능 예측 곡선을 연구하는 엔지니어와 연구자에게 매우 귀중한 레퍼런스입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">제러드 카플란(Jared Kaplan)이 Claude 1부터 미공개 내부 모델 3개에 이르는 앤스로픽(Anthropic)의 사전 학습 손실 곡선(pretraining-loss curve)을 공개했습니다. 2주 전, 우리는 오픈아이(OpenAI)의 곡선 다루기를 마무리하며 이 페이싱 지표의 성공 여부가 앤스로픽의 동참에 달려 있다고 지적했습니다.
+
+자, 이제 앤스로픽도 동참했습니다.
+
+앤스로픽이 제공한 전체 크기 차트
+
+오픈아이의 테스트 셋을 허가받아 사용한 MAI와 달리, 앤스로픽은 자체 코드베이스를 사용했기 때문에 두 곡선을 동일한 척도에 놓을 수는 없습니다. 하지만 두 곡선은 &#34;충분히 근접해&#34; 있습니다.
+
+앤스로픽은 사전 학습 손실에 지나치게 집착하는 것에 대해 명확한 우려를 표명하면서도 이를 수행했습니다. 차트에 따르면, Sonnet 3.5, 3.6, 3.7은 거의 동일한 사전 학습 손실을 보였습니다. 그러나 다양한 태스크의 점수를 결합한 앤스로픽 버전의 에폭 역량 지수(Epoch Capabilities Index)에서는 베이스 모델은 그대로 유지된 채 사후 학습이 개선되면서 점수가 130점에서 133점, 다시 140점으로 상승했습니다.
+
+또한 그들은 FLOP 카운트에 기반하여 모델 학습을 규제하는 것은 효과가 없을 것이며, 2026년의 대부분의 Claude 모델은 이전에 제안되었던 SB 53 기준치 미만에 해당할 것이라고 언급했습니다.
+
+X에서 게시물 보기 ↗
+
+2026년 12월 3일부터 2026년 12월 4일까지의 AI 뉴스입니다. 12개의 서브레딧, 544개의 트위터 계정을 확인했으며 더 이상의 디스코드 소식은 없습니다. AINews 웹사이트에서 지난 모든 발행본을 검색할 수 있습니다. 참고로 AINews는 이제 Latent Space의 한 섹션이 되었습니다. 이메일 수신 빈도는 설정에서 변경하실 수 있습니다!
+
+AI 트위터 요약
+
+Qwen4-35B-A3B: 오픈 웨이트 출시 및 데이 원(Day-0) 생태계
+
+릴리스: 알리바바(Alibaba)가 Apache 2.0 라이선스로 Qwen4-35B-A3B를 출시했습니다. 총 350억 개, 활성 30억 개의 파라미터를 가진 네이티브 멀티모달 MoE이며, 100만 토큰의 네이티브 컨텍스트를 지원합니다. 알리바바는 이 모델이 밀집 모델인 Qwen3.8-27B를 능가하며, 크기는 약 3분의 1 수준이면서 Qwen3.8-Flash-Next와 동등한 성능을 낸다고 밝혔습니다.
+아키텍처: Gated DeltaNet이 40개 레이어 중 30개에서 실행되며, Qwen Sparse Attention이 나머지 10개 레이어에서 실행됩니다(@rasbt). MoE는 토큰당 8개가 활성화되는 256개의 전문가(expert)를 사용합니다(@ben_burtenshaw).
+
+실제 크기: Artificial Analysis는 200억 개의 n-gram 임베딩과 20억 개의 MTP 모듈을 합쳐 총 570억 개의 파라미터로 집계합니다(AA). 이는 디스크 용량 기준으로 Inkling 2 Mini의 약 두 배 크기입니다(@teortaxesTex).
+
+가격: 알리바바 클라우드는 입력 토큰 100만 개당 0.06달러, 캐시 적중 토큰 100만 개당 0.003달러를 부과합니다. AA에 따르면 출력은 100만 개당 0.36달러이며, Arena에서는 0.48달러로 인용합니다.
+
+독립 평가: AA는 인텔리전스 지수(Intelligence Index)에서 이 모델에 25점을 부여했으며, 이는 총 파라미터 150B 미만 및 활성 파라미터 5B 미만 모델 중 최고 결과라고 평가했습니다. 이는 Inkling 2 Mini, Nanbeige4.3-33B, Qwen3.8-27B보다 5점 앞선 수치입니다.
+성능 향상 및 하락: Terminal-Bench 4.1에서 16점, CritPt v2에서 10점 상승했습니다. HLE-Diamond는 4점 하락했습니다.
+
+비용: 태스크당 0.55달러로, Qwen3.8-27B보다 약 6배 저렴합니다.
+
+Agent Arena: 오픈 모델 중 11위, 전체 46위에 올랐으며 1087점을 기록했습니다. 이는 태스크당 중간 비용이 각각 0.10달러 대 1.67달러인 상황에서 Qwen3.8-Max(1088점)와 대등한 수준입니다(Arena).
+
+Qwen 자체 비교: 알리바바는 DeepSWE에서 Qwen3.8-Flash-Next의 58.7점에 비해 61.8점을 기록했다고 보고했으나, 신규 모델은 Terminal-Bench에서 여전히 Flash-Next에 뒤처집니다(@kimmonismus).
+
+소셜 주장: 널리 공유된 게시물에서는 이를 &#34;Opus 4.8 수준&#34;이라고 불렀습니다(@Layton_Gott). 이는 검증되지 않은 의견입니다.
+
+로컬 성능: Q4_K_M 설정을 사용한 llama.cpp 구동 DGX Spark에서 초당 약 55토큰을 생성하여 Qwen3.8-27B(11.5토큰/초)의 4.8배 속도를 보였으며, 프롬프트 처리는 2.5배 더 빨랐습니다.
+메모리: 최대 RAM 사용량은 32.5GB로, Qwen3.8-27B의 20.2GB와 비교됩니다(@rasbt). 추가된 약 12GB의 대부분은 n-gram 테이블이며, llama.cpp의 지연(lazy) 모드를 통해 SSD로 오프로드할 수 있습니다(후속 조치).
+
+추론적 디코딩(Speculative decoding): MTP는 Spark에서 2개의 초안 토큰(~34% 속도 향상), M5 실리콘에서 3개의 초안 토큰을 사용할 때 가장 잘 작동합니다(@mervenoyann).
+
+데이 원 서빙 지원:
+vLLM: 단일 B300, GB200, H200 GPU 및 MXFP4 전문가를 지원하는 AMD MI355X에서 검증되었습니다. n-gram 테이블은 호스트 RAM에 위치합니다(vLLM).
+
+RL 롤아웃: SkyRL + vLLM + Megatron 스택은 10회의 DAPO 스텝 동안 682,536개 중 0개의 불일치로, 비트 단위로 동일한 롤아웃 및 트레이너 로그 확률(logprobs)을 생성했습니다.
+
+기타 런타임: transformers, llama.cpp, oMLX(Hugging Face), Ollama(Ollama)에 대한 지원도 출시되었습니다.
+
+파인튜닝: TRL은 새로운 아키텍처에 대해 SFT, DPO, GRPO 및 증류(distillation)를 지원합니다(TRL).
+
+양자화 및 적응:
+Unsloth: GGUF가 18GB의 RAM에서 실행됩니다(Unsloth). UD-Q4_K_XL은 300개의 질문 조합에서 BF16의 95.3% 대비 95.0%의 점수를 기록합니다(@danielhanchen).
+
+12GB 변형: vLLM에서 사용할 수 있는 12GB VRAM 양자화 버전이 제공됩니다(@norpadon).
+
+하니스 어댑터(Harness adapters): Hugging Face는 더 어려운 UltraTerminal-Hard RL 환경에서 Pi, Hermes, OpenCode, OMP, Codex를 위한 어댑터를 학습시키고 있습니다(@yb2698).
+
+사이버 레시피: Hugging Face는 2× H200에서 방어적 사이버 태스크를 위한 오픈 RL 레시피를 발표했습니다(@ben_burtenshaw).
+
+새로운 모델 및 개발자 플랫폼
+
+MiniMax M4: 새로운 플래그십 모델은 총 2.74T, 활성 66B 규모의 MoE로, 68개의 모든 어텐션 레이어에서 희소 어텐션(sparse attention)을 사용합니다.
+주장된 결과: AA 인텔리전스 지수에서 47점을 기록하여 Kimi K3.1 Pro와 동률을 이뤘으며, 태스크당 비용은 1.74달러 대 3.68달러입니다. Terminal-Bench 4.1은 2%에서 56%로 상승했습니다(AA).
+
+가중치: 출시 시점에는 비공개였습니다. MiniMax는 내부 및 제3자 안전성 평가 후에 출시할 계획입니다.
+
+가격: 토큰 100만 개당 입력 0.80달러, 캐시된 입력 0.05달러, 출력 3.10달러입니다.
+
+하드웨어: MiniMax는 InferenceX NVIDIA 베이스라인과 벤치마크했을 때, 화웨이 Ascend 950DT 칩당 사용자당 100토큰/초 속도로 초당 1,589토큰을 처리한다고 보고했습니다(SemiAnalysis).
+
+설계: MSA2에서 128개의 쿼리 헤드가 하나의 KV 헤드를 공유하며, 어텐션은 선택된 2,048개의 토큰만 읽습니다. 콜드 KV는 SSD로 오프로드되며, MoE 가중치는 네이티브 FP4입니다(@gao_wenyao). 16토큰 8비트 KV 블록 각각은 정확히 하나의 4KiB SSD 페이지에 들어맞습니다(MiniMax).
+
+공개 공백: MiniMax, Kimi, Zhipu가 총 사전 학습 토큰 수 보고를 중단하여 비판을 받았습니다(@teortaxesTex).
+
+GLM-5.4: 이미지 및 비디오 입력을 지원하는 750B 루프 트랜스포머(Loop Transformer) 모델입니다. AA 인텔리전스 지수에서 기존 32점에서 42점으로 상승했습니다(AA).
+환각 현상: 답변 비율이 60%에서 36%로 떨어진 영향이 크지만, 환각 비율은 39%에서 12%로 감소했습니다.
+
+가격 및 가중치: 입력/출력 토큰 100만 개당 1.40달러/4.40달러이며, 가중치는 비공개입니다.
+
+Gemini 4 Neon: Neon은 Pro 및 Ultra 구독자를 대상으로 검색 내 AI 모드에 전 세계적으로 순차 도입되고 있습니다(Google).
+사용량: Perplexity는 2주 동안 1조 1,100억 개의 누적 토큰이 서비스되었으며 일일 최고 기록으로 1,568억 1,000만 개를 기록했다고 보고했습니다(@A</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://qichat.ai/" target="_blank" rel="noopener">WebGPU와 WebRTC를 이용해 Gemma 4 모델을 브라우저에서 직접 스트리밍하기</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">실무 지식</span>
+    <span class="badge imp">중요도 3</span>
+    <span class="badge">▲ 4</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50779485" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">Gemma 4 모델을 WebGPU를 통해 브라우저에서 직접 구동하고, WebRTC를 활용해 스마트폰을 원격 제어 기기로 사용하는 실험적 구현 사례가 공유되었다.</p>
+  <p class="why">서버 비용 없이 클라이언트 단(Web)에서 고성능 온디바이스 AI를 구동하는 실무적 아키텍처 힌트를 얻을 수 있습니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">QiChat은 이름을 불러 인사하며, 채팅을 넘어 공유한 사실과 선호도를 기억합니다. 기억하는 모든 것을 보고, 수정하고, 삭제할 수 있습니다.
+
+PDF, Word 파일, 웹페이지, 메모, 코드를 추가하세요. QiChat은 기기에서 이를 색인화하고, 정확한 구절을 읽기 위해 열 수 있는 번호가 매겨진 인용구와 함께 답변합니다. 문서가 질문을 다루지 않을 때는 자체 지식을 바탕으로 여전히 답변합니다.
+
+계산기, 날짜 및 시간, 자체 메모리, 그리고 사이트가 WebMCP를 통해 게시하는 웹 도구 등 도구를 사용할 수 있습니다. 무언가를 변경하는 도구는 먼저 사용자에게 물어봅니다.
+
+엄지손가락 치켜세우기 또는 내리기 버튼으로 답변을 평가하세요. 코딩, 글쓰기, 기획 등 각 작업 종류별로 QiChat은 사용자가 선호하는 답변 스타일을 모두 기기에서 학습합니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://simonwillison.net/2026/Dec/5/datasette-agent/" target="_blank" rel="noopener">SQLite 데이터 분석을 위한 AI 보조 도구 &#39;Datasette Agent&#39; 소개</a></h3>
+  <div class="meta">
+    <span class="badge">Simon Willison</span>
+    <span class="badge">실무 지식</span>
+    <span class="badge imp">중요도 3</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">SQLite 데이터베이스 탐색을 돕는 Datasette용 AI 에이전트가 소개되었다. 차트 시각화 및 데이터 공백에 대한 자동 주석 추가 기능을 데모로 시연했다.</p>
+  <p class="why">데이터 분석 워크플로우에 AI 에이전트를 통합하여 인사이트를 도출하는 실용적인 활용법을 배울 수 있습니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">Datasette Agent - SQLite의 데이터를 분석하기 위한 AI 어시스턴트 (Datasette 어드벤트 4일차)
+
+SQLite 데이터베이스에 저장된 데이터를 분석하고 탐색하는 데 도움을 줄 수 있는 Datasette용 AI 어시스턴트, Datasette Agent의 비디오 소개.
+
+이 데모는 또한 시각화된 데이터의 공백을 설명하기 위해 에이전트에게 차트에 주석을 추가해 달라고 요청하는 것을 포함하여 Datasette Charts와 Datasette Agent의 통합을 보여줍니다.
+
+이 비디오는 agent.datasette.io 미리보기 인스턴스를 사용하여 녹화되었으며, GitHub로 로그인하여 (인증은 오직 악용을 방지하기 위한 목적입니다) 직접 Datasette Agent를 체험해 볼 수 있습니다.
+
+또한 어드벤트 캘린더를 표시하도록 datasette.io 홈페이지를 업데이트했습니다:
+
+태그: sqlite, youtube, ai, datasette, generative-ai, llms, datasette-agent, datasette-charts</div>
+  </details>
+  
+</article>
+</section>
+
+
+
+<section id="cat-1">
+  <h2>연구·논문 <span class="cnt">3건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://www.roboticscenter.ai/research/papers/i-know-better-than-you-evaluating-silent-instruction-overrides-across-15-frontier-and-open-2612" target="_blank" rel="noopener">15개 LLM 모델을 대상으로 한 &#39;묵시적 지시어 무시(Silent Instruction Overrides)&#39; 평가</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://andonlabs.com/evals/mmm-bench" target="_blank" rel="noopener">AI가 실제 세상에서 회사를 설립하는 벤치마크 &#39;Make Me a Million-Bench&#39;</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 1건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://journals.sagepub.com/doi/10.1177/10949968261487442" target="_blank" rel="noopener">AI 기반 사기 경제와 설득 지식, 소비자 취약성에 관한 연구</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-2">
+  <h2>실무 지식 <span class="cnt">3건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://bsky.app/profile/simonwillison.net/post/3n3xjnfhork26" target="_blank" rel="noopener">Datasette Advent 캘린더: Datasette Agent를 활용한 SQLite 데이터 분석</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/simonwillison.net/post/3n3vch2cafc27" target="_blank" rel="noopener">Tailscale을 활용한 상시 가동형 개인 소프트웨어 아키텍처 패턴</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/emollick.bsky.social/post/3n3wtotp3ps2d" target="_blank" rel="noopener">OpenRouter의 레거시 모델 엔드포인트 변경에 대한 주의사항</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+</section>
+
+<section id="cat-3">
+  <h2>도구·오픈소스 <span class="cnt">6건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8" target="_blank" rel="noopener">OpenSSH, 기본 생성 키 타입을 ECDSA NISTP384로 변경</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://simonwillison.net/2026/Dec/5/datasette-llm/" target="_blank" rel="noopener">Datasette-llm 0.2a0 릴리스: Datasette 내에서 표준 LLM 명령어 지원</a><span class="src">Simon Willison</span></li>
+  
+  <li><a href="https://bsky.app/profile/simonwillison.net/post/3n3vaszbzls27" target="_blank" rel="noopener">WebAssembly와 Pyodide를 통해 브라우저에서 완벽히 구동되는 Datasette Lite</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 3건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://d20bench.com" target="_blank" rel="noopener">Show HN: D20 Bench – 5E 던전 마스터 역할을 평가하는 LLM 코드 채점 벤치마크</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://bsky.app/profile/simonwillison.net/post/3n3x24u2wn22x" target="_blank" rel="noopener">Datasette 애드벤트 캘린더 영상 시리즈 공개 시작</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://forum.crystal-lang.org/t/im-archiving-the-gtk-bindings/9601" target="_blank" rel="noopener">GTK 바인딩 프로젝트 아카이브 전환 선언</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-4">
+  <h2>업계 동향 <span class="cnt">4건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://www.johndcook.com/blog/2026/12/05/dlp-attack/" target="_blank" rel="noopener">인터넷 암호화 체계 취약성과 관련된 루머들의 구체화</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://bsky.app/profile/emollick.bsky.social/post/3n3wviv6m6c2d" target="_blank" rel="noopener">이번 주 AI 업계 소식 요약: 격리된 암호화 취약점과 포스트 퀀텀 전환 요구</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 2건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://latinamericanpost.com/business-and-finance/brazil-sends-google-the-bill-for-youtubes-fake-ai-doctors/" target="_blank" rel="noopener">브라질, 유튜브의 가짜 AI 의사 콘텐츠에 대해 구글에 책임을 물어</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://blog.ovalerio.net/archives/3359" target="_blank" rel="noopener">세 번째 모바일 운영체제(OS) 옵션의 필요성에 대한 논의</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-5">
+  <h2>정책·안전 <span class="cnt">1건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/" target="_blank" rel="noopener">OpenAI와 Anthropic의 암호화 취약점 공동 성명 원문 내용</a><span class="src">Simon Willison</span></li>
+  
+</ul>
+  
+</section>
+
+<section id="cat-6">
+  <h2>커뮤니티 화제 <span class="cnt">5건</span></h2>
+  
+  
+  
+  <details class="more">
+    <summary>그 외 5건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://github.com/eslint/eslint/discussions/21626" target="_blank" rel="noopener">ESLint를 러스트(Rust)로 재작성해야 할까?</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://github.com/ActionRetro/nugget-linux" target="_blank" rel="noopener">재고 4MB 매킨토시 플러스에서 Linux 7.3 구동 성공</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://simonwillison.net/2026/Dec/5/lawrence-lessig/" target="_blank" rel="noopener">로렌스 레시그의 대필 및 저작권에 관한 시각</a><span class="src">Simon Willison</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3wbtzwfdc24" target="_blank" rel="noopener">학계의 학위 취득 기간 단축 제안에 대한 풍자</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/benjedwards.com/post/3n3wpscvsw22p" target="_blank" rel="noopener">낙엽의 생분해성에 대한 가벼운 상상</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+
+
+
+
+
+
+
+<footer>
+  
+  소스 13/19 성공 · 생성 2026-12-06 10:27 KST
+  <ul>
+    
+    <li class="ok">✓ OpenAI News (50건)</li>
+    
+    <li class="ok">✓ Google DeepMind (50건)</li>
+    
+    <li class="ok">✓ Google AI (20건)</li>
+    
+    <li class="ok">✓ Anthropic News (50건)</li>
+    
+    <li class="ok">✓ Hugging Face Blog (50건)</li>
+    
+    <li class="ok">✓ Hacker News (16건)</li>
+    
+    <li class="fail">✗ Reddit r/LocalLLaMA (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FLocalLLaMA%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.m</li>
+    
+    <li class="fail">✗ Reddit r/MachineLearning (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FMachineLearning%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://develo</li>
+    
+    <li class="fail">✗ Reddit r/singularity (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2Fsingularity%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.</li>
+    
+    <li class="fail">✗ Reddit r/ClaudeAI (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FClaudeAI%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.moz</li>
+    
+    <li class="fail">✗ Reddit r/OpenAI (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FOpenAI%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.mozil</li>
+    
+    <li class="ok">✓ arXiv (100건)</li>
+    
+    <li class="ok">✓ HF Daily Papers (50건)</li>
+    
+    <li class="ok">✓ Simon Willison (30건)</li>
+    
+    <li class="ok">✓ Interconnects (20건)</li>
+    
+    <li class="fail">✗ Import AI (0건) — Client error &#39;403 Forbidden&#39; for url &#39;https://importai.substack.com/feed&#39;
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403</li>
+    
+    <li class="ok">✓ Latent Space (20건)</li>
+    
+    <li class="ok">✓ AI News (smol.ai) (31건)</li>
+    
+    <li class="ok">✓ Bluesky (322건)</li>
+    
+  </ul>
+</footer>
+</div>
+</body>
+</html>
