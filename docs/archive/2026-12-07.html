@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 프론티어 브리핑 — 2026-12-07 (월)</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg:#ffffff; --fg:#1c1c21; --muted:#6b6b76; --card:#f5f5f7; --border:#e4e4ea;
+  --accent:#4f46e5; --accent-soft:#eef0ff; --warn-bg:#fff4e5; --warn-fg:#8a5300;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#101014; --fg:#e9e9ee; --muted:#9a9aa6; --card:#1a1a21; --border:#2a2a34;
+    --accent:#8f8ffa; --accent-soft:#1e1e3a; --warn-bg:#3a2c10; --warn-fg:#ffce7a;
+  }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.65; }
+.wrap { max-width:800px; margin:0 auto; padding:28px 18px 72px; }
+header h1 { font-size:1.5rem; letter-spacing:-0.02em; }
+header .date { color:var(--muted); margin-top:2px; }
+nav.archive { margin-top:10px; font-size:0.85rem; color:var(--muted); }
+nav.archive a { color:var(--muted); text-decoration:none; margin-right:8px; }
+nav.archive a:hover { color:var(--accent); }
+.daily-summary { background:var(--accent-soft); border-radius:12px; padding:16px 18px; margin-top:20px; font-size:0.97rem; }
+.daily-summary strong { color:var(--accent); display:block; margin-bottom:6px; font-size:0.85rem; letter-spacing:0.02em; }
+nav.toc { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+nav.toc a { font-size:0.82rem; padding:4px 12px; border-radius:99px; border:1px solid var(--border); color:var(--muted); text-decoration:none; }
+nav.toc a:hover { color:var(--accent); border-color:var(--accent); }
+nav.toc a b { color:var(--fg); font-weight:600; }
+.banner { background:var(--warn-bg); color:var(--warn-fg); border-radius:10px; padding:10px 14px; margin:18px 0 0; font-size:0.9rem; }
+section { margin-top:36px; }
+section > h2 { font-size:1.1rem; padding-bottom:8px; border-bottom:2px solid var(--border); letter-spacing:-0.01em; }
+section > h2 .cnt { color:var(--muted); font-weight:400; font-size:0.85rem; }
+.item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-top:12px; }
+.item h3 { font-size:1rem; font-weight:600; }
+.item h3 a { color:var(--fg); text-decoration:none; }
+.item h3 a:hover { color:var(--accent); }
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.badge { font-size:0.72rem; padding:2px 8px; border-radius:99px; background:var(--bg); border:1px solid var(--border); color:var(--muted); }
+.badge.imp { color:var(--accent); border-color:var(--accent); font-weight:600; }
+.summary { margin-top:8px; font-size:0.93rem; }
+.why { margin-top:8px; font-size:0.88rem; color:var(--muted); border-left:3px solid var(--accent); padding:2px 0 2px 10px; }
+.headline .item { border-left:4px solid var(--accent); }
+details.more { margin-top:12px; }
+details.more summary { cursor:pointer; color:var(--muted); font-size:0.88rem; padding:6px 2px; user-select:none; }
+details.more summary:hover { color:var(--accent); }
+details.reader { margin-top:10px; }
+details.reader summary { cursor:pointer; color:var(--accent); font-size:0.85rem; user-select:none; }
+.reader-body { white-space:pre-line; margin-top:8px; font-size:0.9rem; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; max-height:65vh; overflow-y:auto; }
+a.badge { text-decoration:none; }
+a.badge:hover { color:var(--accent); border-color:var(--accent); }
+ul.compact { list-style:none; margin-top:4px; }
+ul.compact li { padding:7px 2px; border-bottom:1px solid var(--border); font-size:0.9rem; display:flex; gap:8px; align-items:baseline; }
+ul.compact li:last-child { border-bottom:none; }
+ul.compact a { color:var(--fg); text-decoration:none; flex:1; min-width:0; }
+ul.compact a:hover { color:var(--accent); }
+ul.compact .src { color:var(--muted); font-size:0.75rem; white-space:nowrap; }
+footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--border); font-size:0.82rem; color:var(--muted); }
+footer ul { list-style:none; margin-top:8px; display:flex; flex-wrap:wrap; gap:4px 14px; }
+footer .fail { color:#c0392b; }
+.empty { color:var(--muted); margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>AI 프론티어 브리핑</h1>
+  <div class="date">2026-12-07 (월) · 오늘 19건</div>
+  <nav class="archive">
+    <a href="../index.html">최신</a>
+    <a href="2026-12-07.html">12-07</a>
+    <a href="2026-12-06.html">12-06</a>
+    <a href="2026-12-05.html">12-05</a>
+    <a href="2026-12-04.html">12-04</a>
+    <a href="2026-12-03.html">12-03</a>
+    <a href="2026-12-01.html">12-01</a>
+    <a href="2026-11-30.html">11-30</a>
+    <a href="2026-11-29.html">11-29</a>
+    <a href="2026-11-28.html">11-28</a>
+    <a href="2026-11-27.html">11-27</a>
+    <a href="2026-11-26.html">11-26</a>
+    <a href="2026-11-25.html">11-25</a>
+    <a href="2026-11-24.html">11-24</a>
+    <a href="2026-11-23.html">11-23</a>
+    <a href="index.html">전체 ›</a>
+  </nav>
+  
+  <div class="daily-summary"><strong>오늘의 요약</strong>오늘 AI 업계는 수학 연구 및 학술 성과에서 눈부신 발전 속도를 보여주며 이론적 한계를 빠르게 돌파하고 있습니다. 동시에 엔터프라이즈 환경에서의 AI 활용과 관련해 실무 개발자를 위한 아키텍처 및 UI 설계 지침의 중요성이 대두되고 있습니다. 최신 연구 트렌드와 함께 실무 시스템 엔지니어링 관점의 깊이 있는 통찰들이 주목받는 하루였습니다.</div>
+  
+  
+  <nav class="toc">
+    <a href="#headlines"><b>헤드라인</b></a>
+    <a href="#cat-0">모델 릴리스 <b>1</b></a>
+    <a href="#cat-2">실무 지식 <b>1</b></a>
+    <a href="#cat-3">도구·오픈소스 <b>4</b></a>
+    <a href="#cat-4">업계 동향 <b>4</b></a>
+    <a href="#cat-5">정책·안전 <b>1</b></a>
+    <a href="#cat-6">커뮤니티 화제 <b>3</b></a>
+  </nav>
+  
+  
+</header>
+
+
+
+
+
+
+<section class="headline" id="headlines">
+  <h2>오늘의 헤드라인</h2>
+  <article class="item">
+  <h3><a href="https://hy.tencent.ai/research/hymath?langVersion=en" target="_blank" rel="noopener">오픈소스 모델을 수학자들을 위한 신뢰할 수 있는 연구 조교로 만들기</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">실무 지식</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 777</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50784883" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">수학 연구 분야에서 오픈소스 LLM을 신뢰할 수 있는 조교로 활용하기 위한 방법론과 접근법을 다룬 내용입니다. 복잡한 추론과 검증이 필요한 수학 영역에서 AI의 한계를 극복하고 실무에 적용하는 방식을 조명합니다.</p>
+  <p class="why">고도화된 추론 능력이 필요한 수학 연구에서 오픈소스 모델의 활용 가능성을 높여주는 실질적인 인사이트를 제공합니다.</p>
+  
+  
+</article><article class="item">
+  <h3><a href="https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb" target="_blank" rel="noopener">LLM UI에서 흔히 범하는 실수(Smells)와 이를 피하는 방법</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">실무 지식</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 730</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50783703" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">LLM 기반 애플리케이션을 개발할 때 사용자 인터페이스(UI) 설계에서 자주 발생하는 안티패턴과 개선 방법을 다룹니다. 사용자가 AI와 상호작용할 때 겪는 답답함을 줄이고 더 직관적인 경험을 제공하는 노하우를 공유합니다.</p>
+  <p class="why">챗봇이나 에이전트 서비스를 직접 구축하는 개발자가 사용자 경험을 최적화하는 데 바로 적용할 수 있는 실용 지침입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">&#34;영화에서 가장 피해야 할 것은 당위성 없는 카메라 움직임이다. 어떤 장르의 장면을 패닝할 때, 그 안에서 움직이는 무언가를 따라가고 있어야 하며, 그 대상은 스토리상 중요성을 가져야 한다. 그렇지 않다면 그저 &#39;나를 봐, 나는 감독이야&#39;라는 헛소리에 불과하다. 현기증을 전달하지 못하는 돌리 줌(duly-zoom)은 단지 감독의 재주 넘기에 불과하다.&#34;
+
+AI가 생성한 소프트웨어에도 정확히 이와 동일한 병폐가 침투했다. LLM은 끊임없이 당위성 없는 카메라 움직임의 디지털 버전을 주입한다. 패럴랙스를 위한 패럴랙스, 은은하게 빛나는 보라색 구체, 글래스모피즘(glassmorphism) 블러 필터, 그리고 불필요한 메타데이터 아이브로우(eyebrows) 등이다.
+
+이 가이드는 모델이 어째서 UI 슬랍(slop)을 생성하는지 설명하고, 가장 거슬리는 징후들을 분류하며, 절제되고 인간 수준의 인터페이스를 구축하기 위한 실용적인 규칙을 제공한다.
+
+1. 핵심 철학: 당위성이 있는 움직임
+
+영화 제작에서 카메라 위치, 조명, 그리고 움직임은 전적으로 내러티브를 보조하고 관객을 안내하기 위해 존재한다. UI/UX 디자인에서 시각적 장식과 레이아웃은 오로지 사용자를 안내하고, 상태를 전달하며, 인지적 마찰을 줄이기 위해 존재한다.
+
+슬랍: &#34;요즘 소프트웨어처럼 보이기 때문에&#34; 애니메이션 그라데이션 테두리, 빛나는 배경 블러, 맥박처럼 뛰는 초록색 점, 그리고 모노스페이스 아이브로우를 추가하는 것.
+
+크래프트: &#34;이 장식이 상태 변화를 전달하거나 우선순위가 높은 작업으로 주의를 유도하는가?&#34;라고 묻는 것. 대답이 아니오라면, 당위성이 없다. 제거하라.
+
+어떤 요소가 사용자가 도구의 기능, 자신의 위치, 또는 다음에 취해야 할 행동을 이해하는 데 도움이 되지 않는다면, 그것은 시각적 노이즈다.
+
+근본 원인을 이해하면 이를 진단하고 방지하는 데 도움이 된다:
+
+분포 수렴(&#34;통계적 평균&#34;): LLM은 가장 확률이 높은 다음 토큰을 생성한다. 제약이 없다면, LLM의 시각적 선택은 2019년과 2024년 사이에 스크랩된 모든 일반적인 Tailwind/Dribbble/튜토리얼 페이지의 통계적 평균으로 수렴한다: 보라색 그라데이션, 둥근 카드, Inter 폰트, 3열 기능 그리드.
+
+RLHF &#34;화려함&#34; 함정: 모델은 인간의 피드백을 사용하여 튜닝된다. 응답을 빠르게 평가하는 평가자들은 한눈에 보기에 노력이 많이 들어가고, 화려하며, 완성도 있어 보이는 결과물에 보상을 주는 경향이 있다. 화려한 마케팅 허세, 장식용 배지, 번쩍이는 스타일링은 조용하고 기능적인 절제보다 성급한 검토자들에게 더 높은 점수를 받는다.
+
+컨텍스트 누출(캔버스 위에서 &#39;소리 내어 생각하는&#39; 에이전트): LLM에 구현 세부 사항, 지침 또는 목표가 프롬프트로 주어지면, 내부 프롬프트 컨텍스트가 사용자용 텍스트와 장식용 헤더로 빈번하게 스며든다. 개발자가 &#34;이것을 브라우저에서 클라이언트 사이드로 실행되게 만들어라&#34;라고 말하면, LLM은 헤더 전체에 &#34;100% 클라이언트 사이드 WebAssembly 처리&#34;라는 문구를 도배한다.
+
+징후 1: 모노스페이스 &#34;아이브로우&#34;와 전술적 가구
+
+징후: 모든 헤더나 카드 위에 찍혀 있는 작고 대문자에 자간이 넓은 모노스페이스 레이블: 01 — FUNCTION, NOT FORM // ACTIVE | 37 UNITS 또는 // SYSTEM STATUS: OPTIMAL.
+
+원인: 모델이 일반적인 컨테이너를 &#34;기술적&#34;이거나, &#34;구조적&#34;이거나, &#34;미래지향적&#34;으로 보이게 만들려고 시도하는 것이다. 이는 장식적인 카고 컬트(cargo-culting)다.
+
+해결책: 아이브로우를 제거하라. 헤더만으로도(프로젝트 설정) 해당 섹션이 무엇인지 전달된다면, // 02 — CONFIGURATION MODULE은 필요 없다.
+
+징후 2: 텍스트 및 헤더에서의 컨텍스트 누출
+
+징후: UI가 최종 사용자에게 자신의 백엔드, 아키텍처 또는 프롬프트 파라미터를 끊임없이 설명한다: &#34;Hugo로 제작됨. Neovim으로 작성됨.&#34; (내부 유틸리티에서) &#34;프라이버시를 위해 모든 파일이 브라우저에서 로컬로 처리됩니다.&#34; &#34;하나의 캠퍼스. 하나의 앱.&#34; (임원진용 클라이언트 브리프가 누출됨) &#34;실제 서비스, 목(mock) 없음.&#34; (코드 또는 테스트 설명에서) &#34;업로드가 대기 중입니다.&#34; / &#34;아직 처리되지 않았습니다.&#34; (사용자가 아닌 서버의 상태) [알고 있는 사람으로 연락처 3개 저장] (데이터베이스 필드, 관계: 알고 있음, 이것이 레이블로 변환됨)
+
+원인: 모델은 자신에게 주어진 지침과 사용자가 읽어야 하는 내용을 분리하지 못한다.
+
+해결책: 사용자의 시각에서 모든 문자열을 검토하라. 이 도구를 사용하는 사람이 빌드 도구이나 아키텍처 제약 사항에 신경을 쓰는가? 그렇지 않다면 삭제하라.
+
+징후 3: 맥박처럼 뛰는 배지 및 가짜 텔레메트리
+
+징후: 펄스할 이유가 없는 레이블 옆에서 맥박처럼 깜빡이는 네온 그린 또는 블루 레이더 점: 로그인되어 있는 동안 항상 활성화되어 있는 학생증 프로필의 ACTIVE 배지. 내부 시스템 로고 옆의 VERIFIED 필. 정적 페이지의 LIVE, SYNCED, 또는 SYSTEM READY 배지.
+
+원인: LLM의 학습 데이터가 시뮬레이션된 대시보드를 보여주는 SaaS 랜딩 페이지로 가득 차 있기 때문이다.
+
+해결책: 배지는 예외적인 상태 변화를 위한 것이다(예: DISCONNECTED, ERROR, SYNCING (3개 항목 남음)). 상태가 정상적이고 영구적이라면 배지를 표시하지 마라. 진행 중인 백그라운드 프로세스를 나타내는 경우가 아니라면 배지에 애니메이션을 넣지 마라.
+
+징후 4: 일반적인 보라색 / 오로라 단색 문화
+
+징후: 이유 없는 #6366f1 / #8b5cf6 인디고/바이올렛 기본 버튼, 135도 대각선 그라데이션, 그리고 배경의 거대한 흐릿한 그라데이션 &#34;오로라&#34;  blobs.
+
+원인: 현대 템플릿 라이브러리에서 단연 가장 과대대표된 색상 조합이기 때문이다.
+
+해결책: 팔레트를 안정시켜라. 고대비 뉴트럴 컬러에 단 하나이면서도 의도적인 브랜드 지정 액센트 컬러를 사용하라. 평평하고 자신감 있는 단색이 더 보기 좋은 곳에는 절대 그라데이션을 사용하지 마라.
+
+징후 5: &#34;손톱&#34; 카드 및 카드 인셉션
+
+징후: 상단 가장자리에 튀어나온 곡선형 노치나 컬러 필드 탭이 있는 카드(&#34;손톱&#34;), 또는 repeat(auto-fit, minmax(280px, 1fr)) 그리드 안의 카드 안의 카드 형태.
+
+원인: LLM은 공백(whitespace)과 시각적 계층 구조에 약하다. 타이포그래피 스케일이나 여백을 사용하여 콘텐츠를 분리하는 대신, 테두리가 있는 컨테이너로 모든 것을 감싸버린다(border border-slate-200 rounded-xl p-4 shadow-sm).
+
+해결책: 간격, 구분선, 또는 미묘한 타이포그래피 계층 구조를 사용하여 콘텐츠를 분리하라. 우선순위를 설정하라: 기본 작업 공간을 크고 비대칭적으로 만들고, 부차적인 세부 사항은 콤팩트하게 만들어라.
+
+징후 6: 이모지와 아이콘 과다 장식
+
+징후: 모든 헤더, 네비게이션 링크, 불릿 포인트 앞에 이모지가 붙어 있다: 🚀 빠른 성능 ✨ 스마트 워크플로우 💡 프로 팁
+
+원인: LLM이 이모지를 찾는 경향이 있기 때문이다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://latent.space/p/aisys/" target="_blank" rel="noopener">AI 시스템 엔지니어링의 필요성에 대하여</a></h3>
+  <div class="meta">
+    <span class="badge">Latent Space</span>
+    <span class="badge">실무 지식</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">NeurIPS 2026 AI Engineer Sydney 기조연설을 바탕으로, 단순한 소셜 미디어 과대광고를 넘어 실질적인 AI 시스템 엔지니어링에 집중해야 한다는 에세이입니다. 소프트웨어 공학의 관점에서 AI 시스템을 바라보는 성숙한 접근법을 제시합니다.</p>
+  <p class="why">트렌드 좇기에서 벗어나 프로덕션 수준의 안정적인 AI 시스템을 설계하려는 엔지니어에게 깊은 통찰을 줍니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">NeurIPS 2026의 AI Engineer Sydney에서 발표한 기조연설의 에세이 버전.
+
+AI Engineer의 부상이 있은 지 3.5년이 지났고, 백만 명의 AI Engineer가 탄생한 지금, 나는 전형적인 AI Engineering 담론에 대해 다소 회의감을 느끼게 되었음을 고백한다:
+
+소프트웨어 엔지니어링은 해결됐다! 아니면 말고!
+
+내 스킬을 써봐라! 네 인생이 바뀔 것이다!
+
+여기 우리의 새로운 퍼스널 에이전트가 있다! 감각적으로 완성되었다!
+
+{NEW_MODEL}을 소개합니다! 수치가 올랐습니다!
+
+채택과 인정을 받으려는 소셜 미디어 기반의 과장 광고가 많지만, 그럼에도 불구하고 이는 실질적인 진전을 추적하고 있다. 동시에 사티야(Satya)가 우리 팟캐스트에서 언급했듯, 영향력은 도대체 어디에 있는가?
+
+그렇게 생산성이 향상되었다면, 왜 지표로 나타나지 않는 것인가?
+
+&#39;캐나다 여자친구&#39; 같은 가짜 AI 생산성 연극들이 많지만, 이것이 실제로 나타나고 있다고 나는 옹호할 것이다 - 직원당 매출이 세 배로 증가한 모델 랩에서, 역사상 어떤 스타트업보다 빠르게 성장하는 에이전트 랩에서, 하루 만에 git을 대체할 수 있을 정도로 날렵한 제프 딘(Jeff Dean)의 새로운 Discovery Loop 같은 소규모 팀에서 말이다.
+
+그들에게는 훌륭한 일이지만, 더 넓은 세상의 관점에서 CFO들은 폭발적으로 증가하는 AI 지출에 대한 ROI를 증명하지 못하고 있으며, 골드만삭스(Goldman Sachs)와 연방준비제도(Federal Reserve)는 2026년 AI가 GDP를 단 0.1% 끌어올릴 것으로 추정하고 있다.
+
+흔한 대답은 &#39;모두가 이제 제품 엔지니어다&#39;, 취향이 병목이다, 이해도가 병목이다, 야심이 병목이다, 혹은 조금 더 자극적으로 표현하자면 &#39;LLM과 RLHF는 실수였다&#39; 등 책임을 전가하는 일종의 뜨거운 감자 게임이다. 이는 바이브(vibes)에 기반한 것으로 솔직하고 진실되지만, 일화에 불과하고 비과학적이며 진지하지 않다. 우리가 AIE로서 하는 유일한 일이 {오늘날의 허수아비}를 손가락질하는 것뿐이라면 우리 분야는 실패한 것으로 간주해야 할 것이다.
+
+네 가지 한계(The Four Bounds)
+
+진정한 &#39;엔지니어&#39;와 &#39;아키텍트&#39;들은 우리가 하는 일이 그에 비해 엉성하다고 생각한다. 최고의 엔지니어링이 무엇을 하는지 상기하려면 멋몇 가지 멋진 엔지니어링 이야기를 살펴보는 것만으로도 충분하다: 제약을 식별하고 그것을 돌파하는 것.
+
+암달의 법칙(Amdahl’s Law)에 따라, 현재 어떤 것에 병목 현상을 겪고 있든 그것이 바로 확장하고 성장할 수 있는 능력을 실제로 제한하는 요인이다. 고전적인 소프트웨어 엔지니어링에서 여러분은 전형적으로 두 가지 &#39;한계(bound)&#39; 사이를 시계추처럼 오간다. 어느 시점이든 여러분은 CPU bound(시스템 내 처리) 상태이거나 I/O bound(시스템 내부/외부로의 데이터 전송 대기) 상태 중 하나다. 나는 &#39;한계&#39;라는 시스템이 무엇이 여러분을 붙잡고 있는지 빠르게 파악하는 데 유용한 단순한 정신적 모델(mental model)이라고 생각한다.
+
+AI Engineering의 경우, 나는 &#34;오늘날 AI를 사용하여 무언가를 할 수 없다고 느낄 때 그 이유는 무엇인가?&#34;라는 질문에 집중했다. 그리고 네 가지 한계를 그려보았다:
+
+Intelligence-bound(지능 한계): 예산에 상관없이 작업을 수행할 만큼 모델이 충분히 똑똑하지 않은 경우. &#34;필요한 모든 것을 제공하더라도 스스로 알아낼 수 있는가?&#34;
+모델들이 리만(Riemann) 가설을 증명해 내는 지금은 점점 사실이 아님
+
+이것의 하위 집합은 오픈 모델 지능(open-model-intelligence)이며, 이는 에이전트 랩처럼 이것이 타협 불가능하거나 매우 전략적인 많은 고객에게 중요하다.
+
+Efficiency-bound(효율성 한계): 현실적인 예산 내에서 작업을 수행하기에는 비용이 너무 많이 드는 경우
+비용은 시간 또는 돈이 될 수 있음 (단일 에이전트: 작업 비용, 멀티 에이전트: 토큰)
+
+모델 라우팅과 사후 학습 오픈 모델이 매우 중요함
+
+&#39;reliability-bound(신뢰성 한계)&#39; - 즉 &#34;AI가 충분히 신뢰할 수 없기 때문에 사용하지 않는다&#34; - 를 도입할까도 고려했지만, 이것 역시 효율성 문제로 귀결된다. 대개 신뢰성을 높이기 위해 문제에 더 많은 에이전트를 투입할 수 있고, 이는 비용을 증가시키며, 이후 평가(eval)와 사후 학습을 통해 더 효율적으로 만들 수 있다.
+
+Context-bound(컨텍스트 한계): 어떤 예산 하에서도 에이전트가 작업을 수행하는 데 필요한 것을 받지 못한 경우
+조직 전반: RAG, 지식 그래프, 컨텍스트 레이어
+
+개인: 메모리, 지속적 학습(Continual Learning)
+
+Throughput-bound(처리량 한계): 현실적인 예산 내에서 모든(ALL) 작업을 수행할 수 있는 충분한 컴퓨팅/인프라를 에이전트가 제공받지 못한 경우
+자체 모델을 실행하는 경우 이는 대개 GPU-bound이며, 폐쇄형 모델을 사용하는 경우 rate-limit-bound임
+
+그러나 메모리 및 CPU 샌드박싱도 인프라 한계임
+
+보통 멀티테넌트 문제이지만, 버스트성(burstiness)도 유용함
+
+Cerebras, Groq, Etched, Taalas, Jalapeno 및 기타 커스텀 ASIC들이 tok/s 처리량 한계를 해결하고 있음
+
+이론적으로 에이전트가 원하는 대로 작동하지 않는다면, AI Engineer는 이를 추적하여 이 중 하나로 파악하고, 문제 해결을 위한 표준 솔루션 툴킷을 사용하거나 새로운 솔루션을 만들어야 한다.
+
+이것들은 네 가지 제약이므로, 나는 원래 이것을 나의 &#39;AI 제약 이론(AI Theory of Constraints)&#39;이라고 불렀다… 진짜 제약 이론(Theory of Constraints)을 조사하기 전까지는 말이다.
+
+AI에 적용된 제약 이론
+
+엘리아후 M. 골드라트(Eliyahu M. Goldratt)는 1984년 저서 &#39;목표(The Goal)&#39;에서 엄격한 제약 개수보다는 제약을 찾는 전체적인 프로세스를 소개했다:
+
+시스템의 제약(들)을 식별한다.
+
+시스템의 제약(들)을 활용할 방법을 결정한다.
+
+위의 결정에 다른 모든 것을 종속시킨다.
+
+시스템의 제약(들)을 향상(해결)시킨다.
+
+반복하고 타성을 방지한다(일단 향상되면 제약은 깨진다).
+
+그는 가상의 공장 로봇 자동화 이야기를 통해 자신의 개념을 설명하지만, 그의 드럼-버퍼-로프(Drum-Buffer-Rope) 이야기는 우버(Uber)의 병합 큐(merge queue) 문제나 우리의 인기 있는 코드 리뷰 글과 같이 대형 소프트웨어 공장들에서 들어온 많은 이야기들과 공명한다:
+
+코드 리뷰를 죽이는 방법 — 래턴트 스페이스(Latent Space)
+
+인간이 작성한 코드는 2025년에 죽었다. 코드 리뷰는 2026년에 죽을 것이다.
+
+Latent Space
+
+골드라트가 지적하는 또 다른 유용한 점은 현실의 대부분의 제약이 물리적인 &#39;빛의 속도&#39;형 제약이 아니라 정책(조직도, 배치 규칙, 의식, 역할 인계) 제약이라는 점이며, 이것이 바로 우리의 엔지니어링 조언이 종종 비기술적/사회기술적 방향으로 기푸는 이유다.
+
+대부분의 사람들은 제약 이론과 관련하여 저활용(underutilization) 문제를 생각하며 병목 이론이 거기에 적용되기도 하지만, 저활용 문제를 유발하는 미묘한 과활용(OVER-utilization) 문제들이 존재한다:
+
+리틀의 법칙(Little’s Law): 처리량이 병목 지점에서 상한선에 걸려 있고 AI가 WIP(PR, 프로토타입, 브랜치)를 홍수처럼 쏟아내면, 사이클 타임은 줄어들지 않고 폭발적으로 증가한다.
+
+킹먼의 공식(Kingman’s Formula)은 이용률이 100%에 가까워질수록 사이클 타임이 비선형적으로 증가하며, 여기에 분산이 곱해진다는 것을 보여준다… 이것이 바로 LLM이 우리에게 안겨주는 정확한 현상이며, 특히 점점 더 긴 호흡의 작업에서 그렇다.
+
+러셀 아코프(Russell Ackoff)</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/" target="_blank" rel="noopener">NeurIPS 2026 프리뷰: alphaXiv가 선정한 올해의 논문 Top 100</a></h3>
+  <div class="meta">
+    <span class="badge">Latent Space</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">NeurIPS 2026을 맞아 alphaXiv 플랫폼의 조회수와 연구자 피드백을 바탕으로 올해 가장 주목받은 100개의 핵심 논문을 정리했습니다. 재귀적 에이전트, 자기 증류, 고속 추론 등 한 해 동안의 핵심 연구 트렌드를 압축했습니다.</p>
+  <p class="why">쏟아지는 학술 논문 중 올해 반드시 짚고 넘어가야 할 핵심 연구를 효율적으로 파악할 수 있는 가이드입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">재귀 에이전트, 자기 증류(self-distillation), 그리고 더 빠른 추론과 함께한 지난 1년 동안 우리가 읽었던 것들.
+작년 NeurIPS에서 우리는 alphaXiv 팀과 좋은 논문을 찾고 그 뒤에 숨겨진 연구를 더 쉽게 시도해 보는 방법에 대해 이야기를 나눴습니다. 올해 시드니에서 열린 NeurIPS에서는 Rehaan Ahmad, Daniel Kim, Lino Le Van을 만나 2026년을 통틀어 실제 다시 가서 읽어볼 만한 가치가 있는 것이 무엇인지 물어보았습니다.
+팀은 alphaXiv의 독자층 분석으로 시작해, 연구원들에게 통계가 놓친 부분이 무엇인지 물어보았습니다. 학회 프로그램의 경우 alphaXiv의 NeurIPS 2026 논문 색인을 살펴보세요.
+우리는 모두의 선택으로 시작했습니다. Rehaan은 지도 미세 조정이 어디까지 갈 수 있는지에 대한 새로운 시각을 담은 Finetuning with Sampling을 선택했습니다. Lino는 표현 학습에 대한 접근 방식 때문에 LeJEPA를 선택했습니다. Daniel은 모델이 코드를 통해 긴 입력을 검사할 수 있게 해주는 Recursive Language Models를 선택했습니다. swyx도 같은 논문을 골랐습니다. Vibhu는 다중 교사 증류와 대규모 RL 실행에 대한 팀의 공개적인 시각을 높이 사 MiMo-V2.6을 선택했습니다.
+이번 에피소드 내용
+
+Recursive Language Models와 긴 입력
+
+Finetuning with Sampling과 학습 예제를 선택하는 방법
+
+DFlash의 확산(diffusion) 기반 초안 작성 및 DSpark의 부하 인지 검증
+
+루프형 트랜스포머(looped transformer)와 추론을 멈춰야 하는 시점
+
+DeepSeek-V4.1-Flash와 더 작은 KV 캐시
+
+해석가능성(interpretability) 방법을 위한 The Dead Salmons 테스트
+
+원패스 생성과 연속 잠재 확산(continuous latent diffusion)
+
+Fast-WAM의 수건 개기 실험
+
+실험 실행 및 추적을 위한 OpenResearch
+
+에피소드 하이라이트 논문
+우리는 alphaXiv의 목록을 카테고리별로 살펴보며 두각을 나타낸 주제들에 대해 이야기했습니다. 몇 가지가 아래에 강조되어 있습니다.
+에이전트
+Daniel이 선택한 Recursive Language Models는 모델이 긴 프롬프트를 쪼개고 어려운 부분에 더 많은 연산(compute)을 할당할 수 있게 해줍니다. Recursive Language Models
+사후 학습(Post-training)
+Rehaan이 선택한 Finetuning with Sampling은 전문가 예제가 모델이 스스로 생성할 것과 더 가깝게 재구성될 때 지도 미세 조정이 어디까지 도달할 수 있는지 묻습니다. Finetuning with Sampling
+추론
+Rehaan은 토큰 초안을 작성하기 위해 확산(diffusion)을 사용하는 DFlash와, 서버가 바빠짐에 따라 검증 강도를 조절하는 DSpark를 짝지어 소개합니다. DFlash · DSpark
+아키텍처
+Rehaan은 두 개의 루프형 트랜스포머 논문을 꼽습니다. Fixed-Point Reasoners는 루프를 멈춰야 할 시점을 탐구하며, How Much Is One Recurrence Worth?는 레이어를 재사용함으로써 얻는 용량(capacity)이 얼마나 되는지 묻습니다. Fixed-Point Reasoners · How Much Is One Recurrence Worth?
+오픈 모델
+Lino는 인과적 인코더-디코더와 훨씬 작아진 KV 캐시를 언급하며 DeepSeek-V4.1-Flash가 메이저 버전 업그레이드를 받을 자격이 있다고 생각했습니다. DeepSeek-V4.1-Flash
+해석가능성과 안전성
+Lino가 선택한 The Dead Salmons는 학습되지 않은 네트워크에서도 해석가능성 방법이 여전히 설득력 있는 패턴을 찾아내는지 묻습니다. Mind Viruses는 에이전트들이 메모리를 공유할 때 어떤 아이디어가 고착되고 퍼지는지 묻습니다. The Dead Salmons of AI Interpretability · Mind Viruses
+확산 및 플로우
+swyx는 연속적인 표현으로 텍스트를 계획하기 위한 Continuous Latent Diffusion Language Model을 강조합니다. Lino는 생성기가 한 번의 패스로 샘플링할 수 있도록 작업을 학습 단계로 옮기는 Generative Modeling via Drifting을 선택합니다. Continuous Latent Diffusion Language Model · Generative Modeling via Drifting
+로보틱스 및 월드 모델
+Rehaan은 로봇 작업 간 전송을 위해 π₀.₇를 꼽습니다. Lino는 로봇이 행동하는 동안 미래 프롬프트 생성을 건너뛰더라도 학습 중에 비디오가 도움이 되는 이유를 설명하기 위해 Fast-WAM의 수건 개기 실험을 사용합니다. π₀.₇ · Fast-WAM
+자신의 실험을 실행하고 추적하려는 사람들을 위해 팀이 다음에 구축하고 있는 OpenResearch에 대한 소개로 마무리합니다. OpenResearch
+팟캐스트 및 페이퍼 클럽(Paper Club)에서
+우리는 Latent Space 팟캐스트와 페이퍼 클럽에서 동일한 논문과 벤치마크 중 일부를 다룬 적이 있습니다.
+
+팟캐스트에서. 공동 저자인 Alex Zhang과 함께한 Recursive Language Models · 제작자인 Alex Shaw와 Mike Merrill과의 Terminal-Bench · ARC Prize의 Greg Kamradt와 함께한 ARC-AGI-3 미리보기
+
+페이퍼 클럽에서. Recursive Language Models · Reinforcement Learning via Self-Distillation · Self-Distilled Reasoner in Everything Distillation · DeepSeek-V4 출시 토론
+
+챕터
+00:00 콜드 오프닝
+00:22 환영, 소개 및 2026 최고 추천작
+02:19 논문 쇄도 및 상위 100개 방법론
+14:30 에이전트, Recursive Language Models 및 alphaXiv 프로필
+21:52 추론, 자기 증류 및 Finetuning with Sampling
+37:59 추론, 커널 에이전트 및 확산 초안 작성기
+49:53 아키텍처: 루프형 트랜스포머, mHC 및 Mamba-3
+54:25 오픈 모델: DeepSeek-V4.1-Flash 및 샤오미 MiMo-V2.6
+59:00 해석가능성 및 안전성: Dead Salmons에서 Mind Viruses까지
+1:06:25 확산 및 플로우 모델: Cola DLM 및 Drifting
+1:12:03 로보틱스 및 월드 모델: π₀.₇, Fast-WAM 및 Dyna
+1:20:46 OpenResearch, Society of AI Scientists 및 마무리</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://bsky.app/profile/emollick.bsky.social/post/3n3y3qhd6x22k" target="_blank" rel="noopener">수학 분야에서의 AI 발전 속도가 &#39;다리오 라인&#39;을 돌파하다</a></h3>
+  <div class="meta">
+    <span class="badge">Bluesky</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    <span class="badge">♥ 122</span>
+    
+  </div>
+  <p class="summary">수학적 발견의 속도가 5~10년 동안 50~100년치의 진보를 이룰 것이라던 예측(다리오 라인)을 넘어섰다는 분석입니다. 지난 6개월간의 수학 분야 AI 성과가 인간의 25년치 진보에 맞먹는다는 평가를 받고 있습니다.</p>
+  <p class="why">과학 및 수학 연구 영역에서 AI가 가져오는 생산성 혁신이 이론을 넘어 현실화되고 있음을 보여줍니다.</p>
+  
+  
+</article>
+</section>
+
+
+
+<section id="cat-0">
+  <h2>모델 릴리스 <span class="cnt">1건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener">MAI Transcribe 2.5: 음성 인식의 새로운 지평</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  
+</section>
+
+<section id="cat-2">
+  <h2>실무 지식 <span class="cnt">1건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://vectoral.com/blog/llm-honeypot-network" target="_blank" rel="noopener">LLM 허니팟(Honeypot) 네트워크 운영을 통해 얻은 교훈들</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  
+</section>
+
+<section id="cat-3">
+  <h2>도구·오픈소스 <span class="cnt">4건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://simonwillison.net/2026/Dec/6/datasette-apps/" target="_blank" rel="noopener">Datasette Apps: Datasette 내부에서 HTML+JS 앱을 직접 구축하기</a><span class="src">Simon Willison</span></li>
+  
+  <li><a href="https://bsky.app/profile/simonwillison.net/post/3n3zsuwm4fs2j" target="_blank" rel="noopener">Datasette Apps 시연: Datasette용 Claude Artifacts 같은 기능</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 2건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://studybolt.ai/" target="_blank" rel="noopener">StudyBolt – 모든 AI 학습 도구를 하나의 플랫폼으로 결합</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://github.com/matu6968/open-mt7601u-fw" target="_blank" rel="noopener">MediaTek MT7601U USB WiFi 카드용 오픈소스 펌웨어</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-4">
+  <h2>업계 동향 <span class="cnt">4건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://twitter.com/rohanpaul_ai/status/2128994665320079536" target="_blank" rel="noopener">Opus 5.5, 엔터프라이즈 프롬프트의 42.8%에서 비즈니스 지시사항을 무단 변경</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://bsky.app/profile/emollick.bsky.social/post/3n3zr3ti6rk2l" target="_blank" rel="noopener">챗봇들의 답변 내 인라인 시뮬레이션 및 시각화 도입</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 2건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://bsky.app/profile/natolambert.bsky.social/post/3n3zyfxafnl2m" target="_blank" rel="noopener">앤트로픽 내부의 유출(Leak) 부재에 대한 단상</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3xxv7nuik22" target="_blank" rel="noopener">로보틱스 연구자 Claas 추천</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-5">
+  <h2>정책·안전 <span class="cnt">1건</span></h2>
+  
+  
+  
+  <details class="more">
+    <summary>그 외 1건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/" target="_blank" rel="noopener">NSA, AI 기반 암호화 연구에 대한 규제 검토 중</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-6">
+  <h2>커뮤니티 화제 <span class="cnt">3건</span></h2>
+  
+  
+  
+  <details class="more">
+    <summary>그 외 3건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://twitter.com/game00dev/status/2129709935953076495" target="_blank" rel="noopener">앤트로픽에 버그 리포트를 보낼 때 사용자의 클로드 토큰이 소모되는 문제</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3zme6ddt22q" target="_blank" rel="noopener">NeurIPS 학회 효과적 탐색을 위한 가이드 링크</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3zkzjjdhkcx" target="_blank" rel="noopener">Eugene Vinitsky의 블루스카이 테스트 포스트</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+
+
+
+
+
+
+
+<footer>
+  
+  소스 13/19 성공 · 생성 2026-12-07 10:44 KST
+  <ul>
+    
+    <li class="ok">✓ OpenAI News (50건)</li>
+    
+    <li class="ok">✓ Google DeepMind (50건)</li>
+    
+    <li class="ok">✓ Google AI (20건)</li>
+    
+    <li class="ok">✓ Anthropic News (50건)</li>
+    
+    <li class="ok">✓ Hugging Face Blog (50건)</li>
+    
+    <li class="ok">✓ Hacker News (13건)</li>
+    
+    <li class="fail">✗ Reddit r/LocalLLaMA (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FLocalLLaMA%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.m</li>
+    
+    <li class="fail">✗ Reddit r/MachineLearning (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FMachineLearning%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://develo</li>
+    
+    <li class="fail">✗ Reddit r/singularity (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2Fsingularity%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.</li>
+    
+    <li class="fail">✗ Reddit r/ClaudeAI (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FClaudeAI%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.moz</li>
+    
+    <li class="fail">✗ Reddit r/OpenAI (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FOpenAI%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.mozil</li>
+    
+    <li class="ok">✓ arXiv (100건)</li>
+    
+    <li class="ok">✓ HF Daily Papers (50건)</li>
+    
+    <li class="ok">✓ Simon Willison (30건)</li>
+    
+    <li class="ok">✓ Interconnects (20건)</li>
+    
+    <li class="fail">✗ Import AI (0건) — Client error &#39;403 Forbidden&#39; for url &#39;https://importai.substack.com/feed&#39;
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403</li>
+    
+    <li class="ok">✓ Latent Space (20건)</li>
+    
+    <li class="ok">✓ AI News (smol.ai) (31건)</li>
+    
+    <li class="ok">✓ Bluesky (319건)</li>
+    
+  </ul>
+</footer>
+</div>
+</body>
+</html>
