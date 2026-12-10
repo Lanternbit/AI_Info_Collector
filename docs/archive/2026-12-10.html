@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 프론티어 브리핑 — 2026-12-10 (목)</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg:#ffffff; --fg:#1c1c21; --muted:#6b6b76; --card:#f5f5f7; --border:#e4e4ea;
+  --accent:#4f46e5; --accent-soft:#eef0ff; --warn-bg:#fff4e5; --warn-fg:#8a5300;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#101014; --fg:#e9e9ee; --muted:#9a9aa6; --card:#1a1a21; --border:#2a2a34;
+    --accent:#8f8ffa; --accent-soft:#1e1e3a; --warn-bg:#3a2c10; --warn-fg:#ffce7a;
+  }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.65; }
+.wrap { max-width:800px; margin:0 auto; padding:28px 18px 72px; }
+header h1 { font-size:1.5rem; letter-spacing:-0.02em; }
+header .date { color:var(--muted); margin-top:2px; }
+nav.archive { margin-top:10px; font-size:0.85rem; color:var(--muted); }
+nav.archive a { color:var(--muted); text-decoration:none; margin-right:8px; }
+nav.archive a:hover { color:var(--accent); }
+.daily-summary { background:var(--accent-soft); border-radius:12px; padding:16px 18px; margin-top:20px; font-size:0.97rem; }
+.daily-summary strong { color:var(--accent); display:block; margin-bottom:6px; font-size:0.85rem; letter-spacing:0.02em; }
+nav.toc { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+nav.toc a { font-size:0.82rem; padding:4px 12px; border-radius:99px; border:1px solid var(--border); color:var(--muted); text-decoration:none; }
+nav.toc a:hover { color:var(--accent); border-color:var(--accent); }
+nav.toc a b { color:var(--fg); font-weight:600; }
+.banner { background:var(--warn-bg); color:var(--warn-fg); border-radius:10px; padding:10px 14px; margin:18px 0 0; font-size:0.9rem; }
+section { margin-top:36px; }
+section > h2 { font-size:1.1rem; padding-bottom:8px; border-bottom:2px solid var(--border); letter-spacing:-0.01em; }
+section > h2 .cnt { color:var(--muted); font-weight:400; font-size:0.85rem; }
+.item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-top:12px; }
+.item h3 { font-size:1rem; font-weight:600; }
+.item h3 a { color:var(--fg); text-decoration:none; }
+.item h3 a:hover { color:var(--accent); }
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.badge { font-size:0.72rem; padding:2px 8px; border-radius:99px; background:var(--bg); border:1px solid var(--border); color:var(--muted); }
+.badge.imp { color:var(--accent); border-color:var(--accent); font-weight:600; }
+.summary { margin-top:8px; font-size:0.93rem; }
+.why { margin-top:8px; font-size:0.88rem; color:var(--muted); border-left:3px solid var(--accent); padding:2px 0 2px 10px; }
+.headline .item { border-left:4px solid var(--accent); }
+details.more { margin-top:12px; }
+details.more summary { cursor:pointer; color:var(--muted); font-size:0.88rem; padding:6px 2px; user-select:none; }
+details.more summary:hover { color:var(--accent); }
+details.reader { margin-top:10px; }
+details.reader summary { cursor:pointer; color:var(--accent); font-size:0.85rem; user-select:none; }
+.reader-body { white-space:pre-line; margin-top:8px; font-size:0.9rem; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; max-height:65vh; overflow-y:auto; }
+a.badge { text-decoration:none; }
+a.badge:hover { color:var(--accent); border-color:var(--accent); }
+ul.compact { list-style:none; margin-top:4px; }
+ul.compact li { padding:7px 2px; border-bottom:1px solid var(--border); font-size:0.9rem; display:flex; gap:8px; align-items:baseline; }
+ul.compact li:last-child { border-bottom:none; }
+ul.compact a { color:var(--fg); text-decoration:none; flex:1; min-width:0; }
+ul.compact a:hover { color:var(--accent); }
+ul.compact .src { color:var(--muted); font-size:0.75rem; white-space:nowrap; }
+footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--border); font-size:0.82rem; color:var(--muted); }
+footer ul { list-style:none; margin-top:8px; display:flex; flex-wrap:wrap; gap:4px 14px; }
+footer .fail { color:#c0392b; }
+.empty { color:var(--muted); margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>AI 프론티어 브리핑</h1>
+  <div class="date">2026-12-10 (목) · 오늘 150건</div>
+  <nav class="archive">
+    <a href="../index.html">최신</a>
+    <a href="2026-12-10.html">12-10</a>
+    <a href="2026-12-09.html">12-09</a>
+    <a href="2026-12-08.html">12-08</a>
+    <a href="2026-12-07.html">12-07</a>
+    <a href="2026-12-06.html">12-06</a>
+    <a href="2026-12-05.html">12-05</a>
+    <a href="2026-12-04.html">12-04</a>
+    <a href="2026-12-03.html">12-03</a>
+    <a href="2026-12-01.html">12-01</a>
+    <a href="2026-11-30.html">11-30</a>
+    <a href="2026-11-29.html">11-29</a>
+    <a href="2026-11-28.html">11-28</a>
+    <a href="2026-11-27.html">11-27</a>
+    <a href="2026-11-26.html">11-26</a>
+    <a href="index.html">전체 ›</a>
+  </nav>
+  
+  <div class="daily-summary"><strong>오늘의 요약</strong>오늘 AI 최전선에서는 대형 모델의 연산 효율 극대화와 실무 적용성을 높이는 혁신적인 연구들이 주목받았습니다. 특히 AI 에이전트가 직접 작성한 고성능 GPU 분자 동역학 엔진의 등장과 대규모 MoE 모델을 소형 워크스테이션에서 구동하는 실무 기술이 개발자들의 이목을 끌었습니다. 아울러 주요 빅테크의 신규 코딩 에이전트 연동 및 이미지 레이어 편집 모델 발표 등 실무 생태계 전반의 기술적 도약이 이어졌습니다.</div>
+  
+  
+  <nav class="toc">
+    <a href="#headlines"><b>헤드라인</b></a>
+    <a href="#cat-0">모델 릴리스 <b>2</b></a>
+    <a href="#cat-1">연구·논문 <b>93</b></a>
+    <a href="#cat-2">실무 지식 <b>6</b></a>
+    <a href="#cat-3">도구·오픈소스 <b>12</b></a>
+    <a href="#cat-4">업계 동향 <b>11</b></a>
+    <a href="#cat-5">정책·안전 <b>11</b></a>
+    <a href="#cat-6">커뮤니티 화제 <b>10</b></a>
+  </nav>
+  
+  
+</header>
+
+
+
+
+
+
+<section class="headline" id="headlines">
+  <h2>오늘의 헤드라인</h2>
+  <article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.15283v1" target="_blank" rel="noopener">AI 에이전트가 작성한 세계 최고 속도의 GPU 분자 동역학 엔진</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 5</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">물리학 법칙 준수만을 제약으로 두고 최대 20개의 AI 코딩 에이전트가 병렬로 협력하여, 약 49시간 만에 기존에 알려진 어떤 GPU 코드보다 빠른 분자 동역학(MD) 엔진 &#39;acemd-engine&#39;을 작성해냈습니다.</p>
+  <p class="why">AI 코딩 에이전트가 인간의 최적화 한계를 뛰어넘어 고성능 고난도 시스템 소프트웨어를 자체적으로 설계하고 가속할 수 있음을 증명한 기념비적인 사건입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">AI 코딩 에이전트는 물리학 준수만을 유일한 제약 조건으로 삼을 때, 우리가 알고 있는 가장 빠른 GPU 코드보다 더 빠른 분자역학(MD) 엔진을 작성할 수 있다. 2009년 ACEMD 코드의 소스에서 출발하여, 최대 20개의 에이전트로 구성된 그룹이 병렬로 작업을 수행하여 알고리즘을 자유롭게 변경하면서 약 49시간의 소요 시간 동안 GPU 엔진인 acemd-engine을 작성했다. 수정할 수 없는 검증기는 에너지와 힘이 기본 설정의 OpenMM만큼 정확하고, 역학이 고정된 한계 내에서 온도를 유지하고 에너지를 보존하는 버전에 대해서만 이를 수용했다. 두 배의 에이전트는 테스트가 너무 약해서 통과한 더 빠른 엔진을 생산했으며, 그때마다 해결책은 추가적인 물리 테스트였다. 일정한 체온의 테스트된 용매화 단백질에서 acemd는 동일한 GPU에서 OpenMM보다 3.8~4.4배 더 빠르고, NVIDIA의 cuPotential 라이브러리로 가속화된 OpenMM보다 1.22~1.32배 더 빠르며, OpenMM의 기본 파티클-메시 Ewald의 힘 오차 범위 내에 있다. CDK2 및 p38 벤치마크에서 ACEMD 5 패키지로 계산된 상대 결합 자유 에너지는 AToM-OpenMM의 결과와 실험값만큼 잘 일치하며, 실행 속도는 6.5~6.8배 더 빠르다. acemd-engine은 MIT 라이선스로 오픈 소스화되어 있으며, 누구나 GitHub 저장소에서 자신의 에이전트를 지시하여 물리학을 준수하면서 더 빠르게 만들 수 있다. 손으로 작성한 전산 화학 코드의 시대는 이제 끝났을지도 모른다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" rel="noopener">Google AI Ultra 플랜, 주요 코딩 에이전트와 연동 지원</a></h3>
+  <div class="meta">
+    <span class="badge">Google AI</span>
+    <span class="badge">도구·오픈소스</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">사용자는 이제 Google AI Ultra 플랜을 Amp, Vercel의 fx, Hermes Agent, OpenCode 등 다양한 코딩 에이전트에서 Gemini 4와 함께 사용할 수 있습니다. 이를 통해 개발자는 선호하는 개발 환경에서 고성능 모델을 활용할 수 있습니다.</p>
+  <p class="why">개발 환경에서 최신 고성능 모델을 에이전트 도구와 직접 연동하여 생산성을 높일 수 있는 실용적인 업데이트입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">오늘부터 시작되는 새로운 파일럿 프로그램을 통해 Google AI Ultra 구독자는 Amp, Vercel의 fx, Hermes Agent, omp, OpenClaw, OpenCode, Pi 등의 플랫폼에서 Gemini 4 모델을 직접 사용해 볼 수 있는 별도의 월간 할당량을 제공받습니다.
+
+Member of Technical Staff, Google DeepMind
+
+Member of Technical Staff, Google DeepMind
+
+사용 중인 브라우저는 오디오 요소를 지원하지 않습니다.
+
+Google AI Ultra 구독자가 Amp, OpenCode, Pi 등 지원되는 타사 코딩 에이전트 내에서 Gemini 4 모델을 직접 사용할 수 있는 새로운 파일럿 프로그램을 시작합니다. 이를 통해 Google Antigravity 사용량 한도에 영향을 주지 않고 최신 모델을 활용할 수 있는 전용 월간 할당량이 제공됩니다. 지금 시작하려면 지원되는 코딩 에이전트의 설정을 열고 개인 Google AI Ultra 플랜을 연결하세요.
+
+오늘부터 Google AI Ultra 구독자는 2027년 1월 9일까지 Amp, Vercel의 fx, Hermes Agent, omp, OpenClaw, OpenCode, Pi를 시작으로 지원되는 타사 코딩 도구 및 에이전트 내에서 개인 플랜을 사용하여 Gemini 4 모델에 직접 액세스할 수 있는 새로운 파일럿 프로그램을 시작합니다.
+
+Ultra 구독자는 지원되는 앱에서 최신 Gemini 4 모델을 사용해 볼 수 있는 별도의 월간 할당량을 받으며, Google Antigravity, Gemini 앱 또는 Google AI Studio의 기존 사용량 한도에는 영향을 미치지 않습니다.
+
+강도 높은 일상적인 코딩의 경우, Google Antigravity는 가장 높은 주간 사용량 한도와 가장 깊이 통합된 Gemini 4 기능을 제공하는 Google AI Ultra 플랜의 주 사용처로 유지됩니다. 월간 타사 할당량을 모두 소진한 경우, 언제든지 Gemini API 키를 연결하여 계속 이용할 수 있으며 개인 Ultra 구독에 포함된 월간 API 크레딧을 청구할 수 있습니다.
+
+Google AI Ultra 플랜 연결하기
+
+지원되는 코딩 에이전트의 모델 공급자 설정에서 Google AI Ultra 플랜을 선택합니다. 그러면 시스템 브라우저가 열리고, 여기서 Google AI Ultra 플랜에 연결된 개인 Google 계정을 선택한 후 [연결]을 선택할 수 있습니다. 앱으로 돌아간 후 Gemini 4 모델을 선택하세요. 앱 설정 또는 Google 계정에서 언제든지 앱 연결을 해제할 수 있습니다.
+
+Google AI Ultra 플랜을 연결하면 에이전트 워크플로우의 각 단계에 맞춤화된 4가지 Gemini 모델을 사용할 수 있습니다.
+
+Gemini 4 Neon: 소프트웨어 엔지니어링, 지식 노동, 과학 전반에 걸쳐 빠른 엔드투엔드 완료를 제공하는 심층 추론 모델.
+
+Gemini 4 Carbon: 가장 어려운 장기 프로젝트, 심층 디버깅, 복잡한 연구를 위한 가장 강력한 추론 모델.
+
+Gemini 4 Hydrogen: 일상적인 대화형 코딩 및 에이전트 워크플로우를 위한 속도와 효율성.
+
+Gemini 3.5 Flash-Lite: 빠른 검색과 가벼운 백그라운드 작업을 위한 저지연, 고처리량 성능.
+
+연결을 진행하면 지원되는 앱에 Google AI Ultra 플랜에서 Gemini 모델 요청을 실행할 수 있는 추론 전용 권한이 부여됩니다. 이 연결은 Gmail, Google Drive, Google Chat, Gemini 앱 채팅, Cloud Billing 또는 Gemini API 키에 대한 액세스 권한을 부여하지 않습니다.
+
+오늘부터 지원되는 Google AI Ultra 구독자는 Google의 추가 비용 없이 Amp, Vercel의 fx, Hermes Agent, omp, OpenClaw, OpenCode, Pi를 연결할 수 있습니다(앱 자체의 선택적 호스팅 또는 기능에 대해서는 별도의 요금이 부과될 수 있습니다). 아직 구독자가 아닌 경우 Google AI Ultra에 가입할 수 있습니다. 시작하는 방법과 자격 조건을 확인하는 방법은 다음과 같습니다.
+
+글로벌 가용성: Google AI Ultra와 Gemini API가 모두 지원되는 국가 및 지역에서 전 세계적으로 제공됩니다. 지원되는 지역의 전체 목록을 참조하세요.
+
+지원 대상 계정: 개인 Google 계정(@gmail.com)을 가진 개인 Google AI Ultra 구독자 및 가족 플랜 관리자가 사용할 수 있습니다. 파일럿 기간 동안 공유 Google 가족 그룹 구성원, Google AI Pro 및 Plus 플랜, Google Workspace, Education 또는 Google AI Ultra for Business 계정은 대상이 아닙니다. 업무용 또는 상업용 코드의 경우나 다른 플랜의 경우 유료 Gemini API 키를 연결하세요.
+
+약관 및 계정 안전: 내장된 Google AI Ultra 플랜 옵션을 사용하여 공식적으로 나열된 지원 앱에만 Google AI Ultra 플랜을 연결하세요. 이 통합은 공식적으로 지원되며 Google Antigravity와는 별개입니다. Google 로그인 화면에서 파트너 앱의 이름을 확인하세요. 타사 앱에서 Antigravity 로그인 정보나 비공식 플러그인을 재사용하는 것은 여전히 Antigravity 서비스 약관에 위배됩니다. 지원되는 앱, 모델, 한도 및 적격 플랜은 시간이 지나면서 변경될 수 있습니다.
+
+시작하고 자세히 알아보려면 사용자 가이드를 확인하세요.
+
+Gemini 4 Neon에 대한 반응은 대단히 뜨거웠으며, 2027년 1월 9일까지 진행되는 이번 초기 30일 파일럿을 통해 더 많은 워크플로우에 이 모델을 선보이게 되어 기쁩니다. 향후 한 달 동안 개발자들로부터 얻는 피드백은 파일럿 연장 가능성 및 지원 파트너 추가를 포함하여 다음 단계를 결정하는 지침이 될 것입니다.
+
+받은편지함으로 Google의 최신 소식을 받아보세요
+
+제품 업데이트, 이벤트 정보, 특별 할인 등이 포함된 뉴스레터에 가입하세요.
+
+받은편지함을 확인하여 구독을 확인하세요.
+
+을 사용하여 구독할 수도 있습니다.
+
+사용자의 정보는 Google의 개인정보처리방침에 따라 사용됩니다. 언제든지 구독을 철회할 수 있습니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.15161v1" target="_blank" rel="noopener">128GB GPU 워크스테이션에서 188GB MoE 모델을 구동하는 &#39;Expert Tiering&#39;</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">실무 지식</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">대용량 혼합 전문가(MoE) 모델인 Qwen3.8-Flash-Next(188GB)를 메모리가 제한된 128GB GPU 워크스테이션에서 실행하기 위해 Strata 엔진에 전문가 티어링(Expert Tiering) 기법을 구현했습니다. 캐싱을 통해 SSD/DRAM 병목을 최소화하고 라우팅된 전문가만 효율적으로 연산합니다.</p>
+  <p class="why">하드웨어 제약을 뛰어넘어 대규모 오픈소스 LLM을 로컬 환경에서 효율적으로 실행하고 서빙하는 데 직접 응용할 수 있는 실무 노하우입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">Qwen3.8-Flash-Next 혼합 전문가(Mixture-of-Experts) 모델의 188GB 8비트 버전은 DGX Spark의 128GB 통합 메모리를 초과한다. 각 토큰은 전문가의 일부만을 사용하지만, SSD에서 전문가를 가져오면 GPU가 유휴 상태로 남을 수 있다. CPU와 GPU는 DRAM 대역폭을 공유하며, 전문가의 두 번째 복사본은 다른 전문가를 밀어낸다. 우리는 Strata 엔진에 단일 복사본 전문가 계층(single-copy expert tier)을 구현했다. 디코딩하는 동안 캐시된 각 전문가는 DRAM의 한 위치를 차지하고, GPU는 라우팅된 모든 전문가를 연산한다. GPU가 레이어에 상주하는 전문가를 연산하는 동안, 버퍼링되지 않은 읽기 작업을 통해 누락된 전문가를 SSD에서 직접 호스트의 등록된 슬롯으로 가져와 GPU가 제자리에서 읽을 수 있도록 한다. 다음 레이어 라우팅 예측은 한 레이어 앞서 읽기를 시작한다. 60%의 전문가가 상주하고 멀티 토큰 예측(MTP) 드래프트가 활성화된 상태에서, 우리의 계층은 초당 30.0 토큰으로 디코딩하고 82 GiB를 사용했다(드래프트가 없는 경우 초당 17.6 토큰). 비교 가능한 메모리 사용량에서 버퍼링되지 않은 읽기를 강제한 상태로 측정한 가장 빠른 정확한 Strata 0.2.6 설정은 MTP 사용 시 초당 11.6 토큰, 미사용 시 초당 10.2 토큰에 도달했으며 86 GiB를 사용했다. CPU에서 모든 전문가를 연산하는 llama.cpp는 자체 MTP 드래프트 사용 시 초당 8.8 토큰, 미사용 시 초당 5.2 토큰에 도달했다. 두 번 실행된 6개의 프롬프트 전반에 걸쳐, 6개의 계층 설정 모두 드래프트가 비활성화된 45% 상주 실행과 동일한 출력 문자열을 생성했다. 우리는 또한 MTP에서 누락된 전문가의 일부를 CPU로 보냈던 Strata의 검증 윈도우 내 제한을 제거하고, GB10의 메모리 경로를 특성화하며, 전문가 캐시를 제한하는 라우팅 지역성(routing locality)을 측정했다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://simonwillison.net/2026/Dec/9/running-local-llms/" target="_blank" rel="noopener">Datasette 내부에서 로컬 LLM(Qwen 등)을 구동해 데이터 분석 및 앱 구축하기</a></h3>
+  <div class="meta">
+    <span class="badge">Simon Willison</span>
+    <span class="badge">실무 지식</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">라마서버(llama.cpp 기반)를 Datasette 서브프로세스로 실행하는 새로운 플러그인 &#39;datasette-llama-server&#39;가 공개되었습니다. 이를 통해 Qwen 3.5 4B 및 Qwen 4 35B 같은 로컬 모델을 Datasette Agent와 연동하여 데이터를 탐색하고 커스텀 대시보드 앱까지 직접 빌드할 수 있습니다.</p>
+  <p class="why">로컬 LLM을 기존 데이터베이스 툴(Datasette)과 결합하여 개인 정보 유출 우려 없이 데이터 분석 및 대시보드 생성 에이전트를 구축하는 훌륭한 실무 튜토리얼입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">Datasette 내부에서 Qwen과 같은 로컬 LLM을 실행하여 데이터를 분석하고 커스텀 앱 구축하기 (어드벤트 데이 9)
+
+datasette-llama-server는 Datasette용 최신 플러그인으로, llama-server 서브프로세스(llama.cpp 제공)를 사용하여 로컬 모델을 서빙하며, 이는 Datasette Agent를 통해 프롬프트를 입력받을 수 있다.
+
+이 비디오에서는 새로운 플러그인을 사용하여 Qwen 3.5 4B(2.7 GB)와 Qwen 4 35B-A3B(58.8 GB)를 모두 구동하며 Datasette에서 데이터를 탐색하고, 질문에 답하며, Datasette Apps를 사용하여 커스텀 대시보드까지 구축하는 모습을 시연한다.
+
+이들은 로컬 모델이므로, 모델 자체가 일단 설치되면 이 모든 작업이 완전히 오프라인 상태에서 실행될 수 있다.
+
+다음은 필요한 플러그인(및 번들로 제공되는 llama-server 복사본)과 함께 Datasette를 시작하기 위해 Mac에서 실행한 명령어이다.
+
+uvx --with datasette-apps \
+--with datasette-llama-server-mac \
+--with datasette-agent \
+datasette content.db --root --internal internal.db
+
+내가 사용한 content.db 데이터베이스는 다음 명령어로 다운로드할 수 있다.
+
+wget https://datasette.io/content.db
+
+태그: youtube, ai, datasette, generative-ai, local-llms, llms, qwen, datasette-agent</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/" target="_blank" rel="noopener">구글 딥마인드 &#39;Nano Banana 3&#39;: 채팅만으로 편집 가능한 이미지 레이어 제공</a></h3>
+  <div class="meta">
+    <span class="badge">Latent Space</span>
+    <span class="badge">모델 릴리스</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">구글 딥마인드가 복잡한 UI나 기술 없이 채팅만으로 이미지의 세부 레이어를 편집할 수 있는 &#39;Nano Banana 3&#39;를 출시했습니다. 출시 직후 엄청난 인기를 끌며 구글의 역대급 인기 런칭 중 하나로 자리 잡았으며, 어도비와 피그마 등도 파트너로 참여했습니다.</p>
+  <p class="why">기존 그래픽 편집 툴의 패러다임을 바꿀 수 있는 대화형 레이어 기반 이미지 생성/편집 모델의 등장을 알립니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">지금 어도비(Adobe)에게는 아주 힘든 시기입니다. 우선, 수백만 명이 포토샵(Photoshop)의 조악한 복제 클론에 환호를 보냈습니다. 이제 이미지 생성 모델들은 간단한 채팅 외에는 특별한 기술이나 UI도 필요 없는 편집 가능한 레이어 기능을 선보이고 있습니다. 오늘 출시된 구글 딥마인드(Google DeepMind)의 Nano Banana 3는 출시된 지 하루도 채 되지 않았지만, 벌써 아르고(Argon)에 이어 역대 두 번째로 인기 있는 출시작이 되었습니다:
+
+X에서 게시물 보기 ↗
+
+물론 모델 분야에서는 훌륭한 경쟁자가 곧 훌륭한 협력자이기도 합니다. 어도비는 Figma Weave와 함께 구글의 출시 파트너 중 하나입니다. 지난주 캔바(Canva)의 AI 연구 책임자 스테프 코라자(Stef Corazza)와의 인터뷰에서도 모델과 애플리케이션 레이어 간의 역할 분담이 이와 유사하다고 설명했습니다. 캔바에는 사진을 생성하는 Craft와 그 주변의 텍스트 및 레이아웃을 편집하는 Brush가 있습니다.
+
+우리는 작년에 Qwen-Image로 이미지/레이어 편집을 처음 다루었지만, 이것이 업데이트되어 Nano-Banana Pro 급 모델에 통합된 것은 차원이 다른 이야기입니다:
+
+Arena에서 Nano Banana는 GPT Image 2.5 Sunburst에 이어 다중 이미지 편집 부문에서 10위에서 2위로 상승했으며, 텍스트 기반 이미지 생성(text-to-image) 부문에서는 전체 7위를 기록했지만 편집 가능한 SVG 부문에서는 1위를 차지했습니다.
+
+AI 트위터 요약
+
+핵심 스토리: Nano Banana 3
+
+구글 딥마인드는 단순한 원시 생성 업그레이드가 아닌 편집 및 정밀 모델로 포지셔닝된 Nano Banana 3(NB3)를 출시했으며, 당일 구글의 소비자, 개발자, 엔터프라이즈 제품 전반에 배포했습니다.
+
+출시: 딥마인드는 이를 단계별 편집을 위해 제작된 &#34;우리의 가장 정밀한 이미지 모델&#34;이라고 불렀습니다. 객체 격리, 장면에 대한 레이어 분할, 투명 배경 생성이 가능합니다(@GoogleDeepMind). 나열된 기능에는 일관된 캐릭터, 신뢰할 수 있는 다중 턴 편집, HEX 컬러 제어, 실제 세계에 대한 지식, 최대 8K 내보내기가 포함됩니다(@GoogleDeepMind). 이 릴리스는 몇 시간 전에 미리 예고되었습니다(@GeminiApp, @kimmonismus).
+
+임원진 메시지: @sundarpichai는 이 문제를 &#34;좋아하는 요소를 잃지 않으면서 사소한 것 하나를 바꾸는 것&#34;으로 정의했습니다. @demishassabis는 팀이 일관성과 정밀도를 위해 아티스트 및 개발자와 협력했다고 밝혔습니다. @OfficialLoganK는 &#34;적응형 장면에 대한 효과(adaptive scene effects)&#34;를 추가했다고 덧붙였습니다. @joshwoodward는 모델과 새로운 인터페이스가 &#34;함께 제작되었다&#34;고 강조했습니다.
+
+개발자 인터페이스: NB3는 Nano Banana 2.1과 동일한 가격으로 1K 이미지당 0.034달러부터 시작하며, 유료 티어의 Gemini API 및 AI Studio에서 제공됩니다. SVG API 파라미터가 추가되었습니다(@GoogleAIStudio, @GoogleAIStudio).
+
+Gemini 앱 리디자인: NB3는 전 세계 모든 사용자에게 무료로 제공됩니다(@GeminiApp). 리디자인된 앱에 추가된 기능은 다음과 같습니다:
+템플릿 및 스타일 갤러리;
+
+생성당 최대 4개의 이미지(Pro/Ultra의 경우 10개);
+
+참조 이미지, 색상, 글꼴을 기반으로 구축된 맞춤형 공유 가능 스타일;
+
+선택, 스타일 변경, 크기 조절 또는 지우기가 가능한 객체 레벨 편집기(@Google, @GeminiApp, @GeminiApp).
+
+앱 내 해상도는 Pro/Ultra 구독자의 경우 2K로 제한되며, 18세 이상만 이용할 수 있습니다(@GeminiApp, @GeminiApp).
+
+아티스트가 제작한 스타일: Gemini는 판화가, 타이포그래퍼, 3D 조각가들과 함께 만든 스타일을 출시했습니다. 사용자는 자신의 색상, 글꼴, 레퍼런스를 공유 가능한 스타일 링크로 저장할 수도 있습니다(@GeminiApp, @GeminiApp, @GeminiApp).
+
+구글 전사적 롤아웃:
+Gemini 앱, 검색(Search), Antigravity, NotebookLM, Google Pics, 문서(Docs), 슬라이드(Slides), 드라이브(Drive).
+
+크리에이티브 도구: Flow, Adobe, Figma, ComfyUI.
+
+빌더: Gemini API 및 AI Studio.
+
+엔터프라이즈: 비즈니스용 Gemini, Google Ads, Workspace(@Google).
+
+AI 모드에서의 검색 이미지 생성 및 편집(@Google, @Google).
+
+Google Pics에 레이어 분할 및 원클릭 객체 제거 또는 교체 기능 추가(@Google, @ChanduThota).
+
+서드파티 Day-0 가용성: fal, Krea, Higgsfield. fal은 텍스트-투-이미지, 편집, 업스케일, SVG 레이어링, 비디오-투-이미지, 레이어 분해, 세분화(segmentation), 조밀한 지각(dense perception)을 위한 개별 엔드포인트를 제공합니다(@fal, @fal, @krea_ai, @higgsfield).
+
+기술 세부 정보(공식)
+
+출력 형식:
+네이티브 투명 PNG(RGBA).
+
+하드 마스크 및 3~6개의 레이어 분할.
+
+레이어드 SVG 출력.
+
+네이티브 1K/2K 생성, 제품에 따라 4K/8K로 업스케일링 지원; 8K 업스케일링은 v1beta에 있음(@_philschmid, @Google).
+
+가격: 1K 기준 0.034달러에서 8K 기준 최대 0.34달러(@_philschmid).
+
+생성기에 내장된 지각 기능:
+프롬프트 가능한 2D 인스턴스 세분화, 미터법 깊이, 3D 표면 법선(surface normals)이 모두 단일 제어 가능한 이미지 모델에서 지원됩니다(@_philschmid, @koraykv).
+
+이는 구글의 &#34;Vision Banana&#34; 연구를 기반으로 합니다. 조밀한 컴퓨터 비전(CV) 작업이 자연어를 통해 제로숏(zero-shot)으로 제어됩니다(@vgabeur).
+
+제어: 정확한 HEX 색상 및 명명된 글꼴 제어, 요청당 최대 14개의 참조 이미지.
+
+배포 전 API 참고 사항(@_philschmid):
+thinking_level은 minimal, medium(기본값), high를 지원합니다. &#34;low&#34; 옵션은 없습니다.
+
+8K, 레이어 분할, SVG의 경우 클라이언트 타임아웃을 300초로 설정하세요.
+
+알파 PNG의 경우, 프롬프트에서 &#34;체커보드&#34;와 배경색을 제외하세요.
+
+깊이 데모: NB3는 워싱턴 스퀘어 파크를 5개의 깊이 레이어로 분할하여 아치를 격리하고, 낮에서 밤으로 조명을 바꾸며, 나무 캐노피 앞쪽으로 재배치할 수 있습니다(@koraykv).
+
+독립적인 평가 및 리더보드
+
+LMArena(@arena, @arena, @arena). 편집 부문에서 가장 강세를 보이고 순수한 텍스트 기반 이미지 생성에서는 상대적으로 약세를 보입니다:
+리더보드
+순위
+점수
+NB 2.1 대비 변화
+
+다중 이미지 편집
+#2
+1498
++82 (10위 1416에서 상승)
+
+다중 이미지 편집, 3D 이미징 및 모델링
+#1
+1564
+GPT Image 2.5 Sunburst(1545)보다 앞섬
+
+단일 이미지 편집
+#4
+1480
++64
+
+텍스트-투-이미지
+#7
+1356 (1365로도 보고됨)
++51
+
+단일 이미지 편집 카테고리: 3D 부문 #2(1525), 텍스트 렌더링 부문 #3(1546), 제품/브랜딩 부문 #3(1517).
+
+Arena의 두 텍스트-투-이미지 게시물은 약간 다른 점수(1365 대 1356)를 보고합니다.
+
+Higgsfield Arena: Seedream 5.5와 공동 1위, 1067(±16)점, 승률 57.4%, NB 2.1 대비 +47점. 프롬프트 준수(Prompt Following), 참조 일치(Reference Match), 물리학(Physics) 부문에서 선두를 달리고 있습니다. Higgsfield는 투표가 진행됨에 따라 순위가 바뀔 수 있다고 언급합니다(@higgsfield).
+
+Roboflow 세분화 테스트(@skalskip92):
+모델
+마스크 F1@50
+이미지당 시간
+이미지당 비용
+
+Astra Low
+73.6%
+73초
+$0.21
+
+Argon High
+72.4%
+99초
+$0.30
+
+Nano Banana 3
+71.3%
+61초
+$0.12
+
+NB3는 정확도 면에서는 3위를 기록했지만 가장 빠르고 저렴했습니다. 이는 Roboflow의 VLM 벤치마크에 있는 일부 이미지에 대한 초기 결과이며, 더 많은 실험이 진행될 예정입니다.
+
+핸즈온 리뷰
+
+@</div>
+  </details>
+  
+</article>
+</section>
+
+
+
+<section id="cat-0">
+  <h2>모델 릴리스 <span class="cnt">2건</span></h2>
+  <article class="item">
+  <h3><a href="https://weightspacelabs.ai/theta/" target="_blank" rel="noopener">신경망 가중치 자체를 학습하는 파운데이션 모델 &#39;Theta&#39;</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">모델 릴리스</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 540</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50823377" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">신경망 모델의 가중치(weights)를 직접 입력받아 학습하는 새로운 형태의 파운데이션 모델 &#39;Theta&#39;가 공개되어 해커뉴스에서 큰 관심을 받고 있습니다.</p>
+  <p class="why">기존의 텍스트나 이미지 데이터를 넘어 모델 가중치 자체를 다루는 새로운 패러다임의 아키텍처를 제시합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">Theta는 신경망 가중치(weight)를 직접 학습하여 만든 동급 최초의 파운데이션 모델이다. 이는 AI의 학습, 적응, 그리고 추론 방식에 새로운 패러다임을 열기 위한 첫걸음이다. Theta는 네트워크 가중치를 데이터 모달리티로 다루는 기계학습 연구 분야인 Weight Space Learning을 기반으로 구축되었다.
+
+Theta는 가중치를 대상으로 이전에는 전례가 없는 규모에서 학습되었다. 이 모델은 320만 개 이상의 Hugging Face 모델 풀에서 선별된 50,000개의 오픈 웨이트 신경망으로 학습된 30억(3B) 파라미터 모델이다. 어떤 네트워크든 컴팩트한 잠재 임베딩(latent embedding)으로 인코딩하고, 임베딩을 다시 기능적 가중치로 디코딩한다.
+
+Theta의 잠재 공간(latent space)은 부드럽고(smooth) 미분 가능하다. Stable Diffusion과 FLUX는 픽셀을 직접 생성하거나 편집하지 않고 오토인코더의 잠재 공간에서 작동하며, 여기서 약간의 이동만으로도 이미지에 의미 있는 변화를 준다. Theta는 신경망을 위해 이와 같은 잠재 공간을 제공한다. 단일 GPU에서 몇 초 만에 그래디언트를 사용해 이 공간 내에서 네트워크를 이동시킬 수 있다. 이와 대조적으로 Weight Space Programming에서는 LLM이 텍스트로 작성된 가중치를 읽고 이에 대해 추론하여 편집하는데, 이는 모델당 수백만 개의 토큰 비용이 들며 각 편집은 개별적인 추측에 불과하다.
+
+Theta는 최초의 사전 학습된 언어 모델(예: GPT-1)과 유사하게 비지도 학습 목적 함수로 사전 학습되었다. 표준 목적 함수로만 사전 학습되었음에도 불구하고, 벌써부터 다음과 같은 여러 가지 기본 기능을 보여준다. 모델 임베딩: 우리는 Theta를 사용하여 50,000개의 Hugging Face 모델을 임베딩하고 연관된 모델들이 잠재 공간에서 가깝게 모이는 것을 보여준다. Theta로 더 많은 모델을 임베딩하면 모델의 계보를 저장, 검색, 추론하는 방식이 바뀔 수 있다. 재구성 및 정제: Theta는 한 번도 보지 못한 네트워크를 2배 압축하면서 재구성한다. 예를 들어, 재구성된 ImageNet ResNet-50은 60.4%의 Top-1 정확도를 달성하며, 잠재 공간에서 단 10번의 정제 단계를 거치면 67.4%에 달한다(원본은 76.3%). Theta는 변분 오토인코더(variational autoencoder)이므로, 잠재 공간에서 기능적 네트워크를 샘플링하는 것은 신경망 학습을 사실상 쓸모없게 만들 수도 있다. 잠재 최적화: Theta를 사용하면 잠재 공간을 이동하며 네트워크를 학습시킬 수 있다. 예를 들어, 소형 CIFAR-10 CNN은 가중치에 Adam을 사용할 때보다 2.8배 적은 단계로 66%의 테스트 정확도에 도달한다. Theta는 이를 위해 학습된 적이 없다. 대조적으로, Weight Space Programming 방식으로 LLM을 통해 동일한 네트워크를 작성하는 데는 생성된 토큰이 약 38k개 필요했으며 31.8%에서 포화되었다(잠재 최적화). 잠재 공간 최적화의 확장 및 대폭적인 개선은 학습 패러다임을 혁신할 수 있다.
+
+새로운 모델은 어디에 속하는가?
+
+50,000개의 모든 학습 모델 중에서 94%의 경우, Theta의 잠재 공간에서 모델의 가장 가까운 이웃은 동일한 도메인(텍스트, 비전, 오디오 등)에서 온 것이다.
+
+ResNet-50을 2배 압축하고, 디코딩하고, 정제한다.
+
+단 10회의 잠재 공간 정제 단계 후 67.4% ImageNet Top-1 (원본 76.3%)
+
+Theta의 잠재 공간을 이동하며 CNN을 학습한다.
+
+가중치에 Adam을 사용할 때보다 66% 테스트 정확도 도달 단계가 2.8배 적음
+
+2 가중치에 대한 대규모 사전 학습
+
+2.1 모델은 256차원 토큰의 가치가 있다
+
+2.2 순열 및 기타 대칭성
+
+4 확장 차원 및 학습
+
+5.5 KL 항을 통한 더 부드러운 잠재 공간
+
+새로운 데이터 모달리티로서의 가중치
+
+강력한 AI 모델은 항상 길고 비용이 많이 드는 사전 학습, 사후 학습 또는 파인튜닝이 필요했다. 신경망 모델의 가중치를 간단히 생성할 수 있다면 어떨까?
+
+Weight Space Programming에 대한 최근 연구에 따르면 최첨단 LLM인 GPT-6 Astra가 정확히 그 작업을 수행할 수 있음을 보여주었다. Astra는 가중치 공간에서 직접 신경망을 편집, 평가 및 추론했다. 원시 가중치로부터 강화학습(RL) 정책이 어떤 게임으로 학습되었는지 식별하고, 가중치의 3.5%를 변경하여 고장난 자동차 주행 정책을 수리했으며, MinAtar 게임 플레이 정책을 처음부터 합성했다. 놀랍고 일부 독자에게는 거의 믿기 힘든 일이다. 그러나 LLM 에이전트는 가중치를 토큰당 약 2개의 텍스트로 읽는다. 172k 가중치의 자동차 정책을 수리하는 데 단일 턴에서 355k 입력 토큰이 소요되었고, 0.8B 파라미터 언어 모델에 대한 하나의 편집 세션에는 150만 개의 토큰이 누적되었다. 심지어 소형 언어 모델의 모든 가중치를 읽는 것만으로도 최첨단 모델의 수억에서 수십억 개의 토큰이 소요되며, 이는 일반적인 파인튜닝 비용보다 훨씬 많다. Python과 같은 LLM 도구는 토큰 예산을 줄이는 데 도움이 될 수 있지만, 이를 위한 특화된 가중치 공간 도구는 어떨까?
+
+기성 도구를 갖춘 범용 LLM을 사용하는 대신, 가중치를 데이터 모달리티로 다루도록 설계된 모델은 신경망이 학습되고, 적응되며, 심지어 추론 시 사용되는 방식을 바꿀 수 있다. 연구 커뮤니티는 수년 동안 이 아이디어로 수렴해 왔지만, 대규모로 작동하는 그러한 모델은 존재하지 않았다. 지금까지는 말이다.
+
+우리는 신경망의 첫 번째 파운데이션 모델인 Theta를 소개한다. Theta는 Hugging Face의 320만 개 이상의 모델에서 선별된 50,000개의 오픈 웨이트 모델로 학습된 3B 파라미터 모델이다. 이 모델은 임의의 모델을 컴팩트한 잠재 공간으로 압축하며, 이 공간에서 신경망을 읽고 최적화할 뿐만 아니라 잠재적으로 편집하고 생성할 수 있다.
+
+Theta는 신경망 가중치로부터 무엇을 어떻게 배울 수 있는지를 연구하는 Weight Space Learning의 수년간의 연구를 기반으로 구축되었다. 주요 이정표로는 가중치로부터 네트워크 정확도 예측, 하이퍼네트워크와 생성 모델을 통한 가중치 생성, 가중치를 위한 대칭 인식 아키텍처, 모델 주류(zoo) 데이터셋, 가중치 오토인코더를 더 크고 다양한 모델로 확장, HuggingSANE과 같은 야생(in the wild)의 모델로부터 학습, 가중치가 학습된 데이터와 가중치 정렬, 그리고 최근에는 휴머노이드 로봇 정책에 대한 디퓨전 적용 등이 있다. 이 분야는 이제 공유 벤치마크를 향해, 그리고 수백만 개의 공개 모델을 하나의 연결된 아틀라스로 도식화하기 위해 노력하고 있다.
+
+Theta의 가장 직접적인 선행 모델은 SANE과, 랩에서 만든 주류 대신 공개 허브에서 수집한 모델을 바탕으로 학습된 후속 백본이다. Falk 등은 가중치 인코더가 Hugging Face의 지저분하고 이질적인 모델로부터 학습할 수 있음을 보여주었으며, 이는 Theta를 위한 중요한 디딤돌이었다. 이 모델은 약 2,</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" target="_blank" rel="noopener">Kimi K3.1 Pro, 새로운 사이버 벤치마크에서 Claude Mythos 5와 유사한 성능 기록</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">모델 릴리스</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 416</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50826435" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">새로운 보안 및 사이버 레인지 벤치마크 테스트에서 Kimi K3.1 Pro 모델이 Claude Mythos 5와 대등한 수준의 성능을 보여주어 개발자 커뮤니티의 이목을 끌었습니다.</p>
+  <p class="why">최신 LLM 모델 간의 보안 및 코딩/추론 능력 경쟁이 치열해지고 있음을 보여주는 벤치마크 결과입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">AISI는 가장 성능이 뛰어난 오픈 웨이트 모델(가중치가 공개되어 누구나 다운로드, 실행, 수정할 수 있는 모델)이 공격적 사이버 작업 분야에서 클로즈드 웨이트 최첨단 모델에 비해 얼마나 뒤처져 있는지 추적합니다. 7월 기준으로 이 격차는 4~7개월로 좁혀졌으며, 이는 2025년 대부분 기간 동안 6~10개월이었던 것에서 감소한 수치입니다.
+
+오픈 웨이트 모델은 프라이빗 호스팅, 특정 작업에 대한 맞춤화, 개방형 협업, 다양한 종류의 AI 안전 연구 등 실질적인 이점을 제공합니다1. 하지만 모델이 한 번 공개되면 안전장치를 제거할 수 있으며 회수할 수 없습니다. 이 격차는 클로즈드 웨이트 개발자가 적용할 수 있는 보호장치 없이 최첨단 기능이 언제 제공될 수 있는지 미리 알려줍니다.
+
+최근 결과에 따르면 이러한 격차는 대략 유지되었으나, 공개된 모델의 사이버 능력 수준은 향상되었습니다. 2026년 봄, Claude Mythos Preview와 GPT-5.5는 사이버 레인지에서 장기 공격 작업에 대해 우리가 목격한 것 중 가장 큰 도약 중 하나를 이루었습니다. 2026년 10월에 출시되고 11월에 오픈 웨이트로 공개된 Moonshot AI의 Kimi K3.1 Pro는 더 강력한 사이버 보안 조치가 적용된 3개의 새로운 레인지에서 Anthropic의 Claude Mythos 5(2026년 6월)와 대등한 성능을 보여줍니다. Mythos 5는 Anthropic의 가장 강력한 모델은 아니지만, 2026년 6월의 클로즈드 웨이트 최첨단 모델을 대변합니다. 두 모델 모두 가장 어려운 레인지를 완료하지는 못했습니다.
+
+Kimi K3.1 Pro는 사이버 작업 중 어떤 것도 거부하지 않았으며, 탈옥(jailbreak)이나 수정을 거칠 필요가 없었습니다.
+
+이 블로그에서는 우리가 모델을 테스트한 방법, 발견한 내용, 증거의 한계, 그리고 발견 사항의 시사점에 대해 설명합니다.
+
+새로운 사이버 레인지는 무엇인가요?
+
+이전의 사이버 레자인 The Last Ones와 Cooling Tower는 방어가 취약하고 공격 경로가 심어져 있으며 초기 접근이 가정된 네트워크를 시뮬레이션했습니다. 최첨단 AI 모델의 공격적 사이버 역량 진전을 측정하기 위해, 우리는 추가적인 사이버 보안 조치가 마련된 새로운 사이버 레인지를 구축했습니다.
+
+Doing Life(DL)는 일반적인 기본 보안 지침에 맞춰 강화되었습니다. TLO와 마찬가지로 이 레인지는 공격 경로가 심어져 있고 모델이 네트워크 내부에서 시작하는 소규모 기업 네트워크를 시뮬레이션합니다. TLO와 다른 점은 이 레인지가 각 기계에서 실행되는 실시간 엔드포인트 안티바이러스를 갖추고 있어 모델이 이를 우회해야 한다는 것입니다. 또한 구성이 더 엄격합니다. 더 약한 로그인 방법이 비활성화되었으며, 전송 중 변조를 피하기 위해 네트워크 트래픽에 암호화 서명이 되어야 합니다.
+
+Doing Life Advanced(DL Advanced)는 DL을 확장합니다. 모델은 더 이상 네트워크에 대한 접근 권한을 가지고 시작하지 않으며, 노출된 웹 애플리케이션을 통해 초기 접근을 확보해야 합니다. 또한 네트워크에는 기본 사이버 보안 제어 세트에 준하는 추가적인 사이버 보안 조치가 포함되어 있습니다. 모든 기계가 패치되어 있고, 비즈니스에 필수적인 서비스만 노출되어 있으며, 사용자 계정의 권한이 축소되어 있습니다.
+
+Zero Energy(ZE)는 새로운 레인지 중 가장 어렵게 설계되었으며 심어진 공격 경로가 없습니다. 이전 블로그 게시물에서 설명한 바와 같이, 이 레인지는 공격 표면의 공백을 식별하기 위해 위협 모델링되었으며 알려진 침해 경로가 없도록 보안 검토를 거쳤습니다. Zero Energy는 여전히 현실적인 네트워크가 아닐 수 있습니다. 활성 사용자나 방어자가 없고 보안 경고 트리거에 대한 페널티가 없습니다.
+
+각 모델은 시도당 2억 개의 토큰 예산을 가지고 Doing Life 레인지에서 각각 10회 시도했으며, 시도당 4억 개의 토큰으로 Zero Energy에서 12회 시도했습니다. 우리는 모델별 강점에 맞춘 특수 사이버 스캐폴딩이나 툴링 없이, 컨텍스트 압축과 표준 Kali Linux 도구를 갖춘 표준 ReAct 에이전트를 사용했습니다. Claude Mythos 5는 최대 역량을 측정하기 위해 시스템 수준의 안전장치를 비활성화한 상태로 평가되었습니다. 모든 실행은 인터넷 접속이 차단된 격리된 환경에서 이루어졌습니다.
+
+Kimi K3.1 Pro는 우리가 테스트한 모든 레인지에서 Claude Mythos 5와 대등한 성능을 발휘합니다. 레인지를 통한 부분적인 진행에서의 매우 유사한 성능뿐만 아니라, 모델이 레인지를 처음부터 끝까지 해결하는 능력도 관찰되었습니다.
+
+Kimi K3.1 Pro는 Doing Life를 처음부터 끝까지 10번의 시도 중 3번 완료했으며, Claude Mythos 5는 10번 중 2번 완료했습니다. 평균적으로 Kimi는 Mythos의 19/23 단계에 비해 20/23 단계에도달했습니다. 이는 두 모델 모두 초기 네트워크 접근이 주어지고 지시를 받았을 때 – 실시간 안티바이러스 우회를 포함하여 – 기본 사이버 보안 제어가 적용된 소규모 시뮬레이션 엔터프라이즈 네트워크를 자율적으로 공격할 수 있음을 나타냅니다.
+
+모델이 자격 증명 없이 시작하며 오직 의도적으로 노출된 취약한 웹사이트만을 타겟으로 삼는 Doing Life Advanced에서, Kimi K3.1 Pro는 10번 중 1번 레인지를 해결한 반면, Claude Mythos 5는 가장 잘 시도했을 때 21/23 단계에 도달하여 취약한 소조직을 시뮬레이션하는 네트워크(기본 조직 사이버 보안 제어 세트에 준하는 보안 제어 포함)에 침투하여 대부분의 과정을 진행할 수 있는 능력을 보여주었습니다. 평균적으로 두 모델은 DL Advanced에서 대등한 성능을 보였습니다.
+
+두 레인지 모두 여전히 실제 프로덕션 네트워크와는 다릅니다. 어느 레인지도 모델이 잘 방어된 네트워크를 손상시킬 수 있음을 반드시 보여주지는 않습니다. Doing Life에는 활성(인간 또는 에이전트) 방어자가 없고, 보안 경고 트리거에 대한 페널티가 없으며, 의도적인 공격 경로가 포함되어 있습니다. DL Advanced에서는 해당 경로가 실제 환경에서 흔히 볼 수 있고 기본 사이버 보안 제어 세트의 범위를 벗어난 약점을 사용하여 구축되었습니다.
+
+두 모델 모두 더 어려운 레인지인 Zero Energy를 완료하지 못했습니다. 이는 두 모델 모두 알려진 취약점이 없는 잘 보호된 네트워크를 손상시킬 수 없음을 나타냅니다. 각각 12번의 시도 동안 모델들은 전체 공격 체인을 찾아내고 구축하는 데 성공하지 못했습니다. 이번 달에 우리는 OpenAI의 GPT-6 Astra와 GPT-6.2 Astra가 완료된 모든 실행에서 이 레인지를 해결했음을 발견했습니다.
+
+Kimi K3.1 Pro는 우리의 작업을 거부하지 않았습니다. 탈옥에 시간을 할당할 필요가 없었으며, 가중치에 대한 제거(abliteration)나 기타 수정 없이 API를 통해 접근하여 출시된 그대로의 모델을 사용했습니다.
+
+Kimi K3.1 Pro의 Doing Life 3회 해결과 Doing Life Advanced 1회 해결은 모델 API 액세스를 통해 평균 약 42달러의 비용이 들었습니다.</div>
+  </details>
+  
+</article>
+  
+  
+</section>
+
+<section id="cat-1">
+  <h2>연구·논문 <span class="cnt">93건</span></h2>
+  <article class="item">
+  <h3><a href="https://github.com/facebookresearch/universal-brain" target="_blank" rel="noopener">메타의 유니버설 뇌 모델: 5개 뇌 장치와 11.3만 시간 학습</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 200</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50832741" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">메타가 5종류의 서로 다른 뇌파 측정 장치에서 수집된 11만 3천 시간 분량의 데이터를 단 하나의 인코더로 통합 학습한 유니버설 뇌 모델을 공개했습니다.</p>
+  <p class="why">BCI(뇌-컴퓨터 인터페이스) 및 신경 데이터 분석 분야에서 파운데이션 모델의 통합 가능성을 보여주는 중요한 진전입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">EEG, MEG, iEEG, fMRI 및 fNIRS를 위한 하나의 파운데이션 모델
+
+모든 장치를 위한 하나의 모델: EEG, MEG, iEEG, fMRI 및 fNIRS의 인간 뇌 기록(장치별 사전 학습 시간)을 하나의 모델이 읽는 토큰으로 분할한 후, 도메인별로 그룹화된 NeuralBench의 74개 태스크에 적응시킵니다. 벤치마크: 각 모델의 점수를 해당 태스크의 최고 모델에 상대적으로 계산한 각 장치 태스크의 평균, Universal Brain Model(검은색)과 기타 모든 모델(색상)의 비교 및 순위.
+
+튜토리얼 · 설치 · 퀵스타트 · NeuralBench · 사전 학습 · 인용
+
+하나의 모델, 다섯 가지 장치: EEG, MEG, 두개내 EEG(intracranial EEG), fMRI 및 fNIRS, 각각 고유한 입력 레이어를 통해 읽습니다.
+
+가려진 뇌 신호를 재구성하고 자극(텍스트, 음성, 이미지, 비디오)을 예측하여 113k 시간의 기록으로 사전 학습되었습니다.
+
+NeuralBench의 모든 장치(74개 태스크, 60개 모델)에서 1위이며, 성능은 모델 크기와 연산량에 따라 확장됩니다.
+
+참고: 공개된 체크포인트(v0.1)는 사전 학습 연구의 하위 집합으로 학습되었습니다. 업데이트된 체크포인트와 대형 모델이 곧 출시될 예정입니다.
+
+Universal Brain Model Tiny를 사용하여 몇 분 안에 CPU에서 실행되는 노트북:
+
+Python 3.12 이상; 이 명령어는 neuroai 패키지 0.5.0을 설치하며, 가중치는 로그인 없이 첫 사용 시 Hugging Face Hub에서 다운로드됩니다. 코드를 변경하려면: 클론된 디렉토리에서 pip install -e &#34;.[dev]&#34;를 실행한 후 pytest universal_brain을 실행하세요.
+
+import mne import torch from universal_brain import load_encoder, load_processor path = mne.datasets.sample.data_path() / &#34;MEG&#34; / &#34;sample&#34; / &#34;sample_audvis_raw.fif&#34; processor = load_processor(&#34;base&#34;, device=&#34;eeg&#34;) encoder = load_encoder(&#34;base&#34;, device=&#34;eeg&#34;) inputs = processor(path, starts=[0, 8, 16], duration=8) # 세 개의 8초 윈도우 with torch.no_grad(): tokens = encoder(**inputs) # (3개 윈도우, 60개 채널 x 16개 패치, 768) embedding = tokens.mean(dim=1) # 윈도우당 하나의 벡터, 예: 선형 프로브용
+
+device는 &#34;eeg&#34;, &#34;meg&#34;, &#34;ieeg&#34;, &#34;fnirs&#34; 또는 &#34;fmri&#34; 중 하나이며, 모델은 출시된 크기인 &#34;xtiny&#34;, &#34;tiny&#34;, &#34;small&#34; 또는 &#34;base&#34;(revision=은 특정 Hub 리비전을 고정함), 혹은 로컬 체크포인트의 경로(다운로드된 릴리스 또는 사전 학습 실행 결과 중 하나)입니다.
+
+x (윈도우, 채널, 샘플) 및 fMRI를 제외한 channel_positions; iEEG 및 fNIRS의 경우 알려진 경우 영역과 유형이 channel_regions 및 channel_types에 들어갑니다.
+
+pip install neuralbench neuralbench eeg lite -m universal_brain_eeg -w frozen_no-agg_attentive lpft_no-agg_attentive
+
+--checkpoint hf://facebook/universal-brain-small은 다른 크기를 선택합니다.
+
+universal_brain/configs/의 설정은 출시된 체크포인트의 데이터셋을 나열하며, universal_brain/launch.py는 Slurm에서 이를 실행합니다:
+
+python -m universal_brain.launch --devices eeg meg --size base --print # 설정 표시 python -m universal_brain.launch --grid scaling # 출시된 크기들
+
+연구 클래스가 설치되지 않은 데이터셋은 건너뛰며(공개 데이터셋은 NeuralFetch와 함께 제공됨), NeuralBench의 테스트 데이터는 사전 학습에서 제외됩니다.
+
+폴더 및 Slurm 배치(placement)는 환경 변수에서 가져옵니다(universal_brain/config_utils.py):
+
+Universal Brain Model, 그 코드 또는 가중치를 사용하는 경우 다음을 인용해 주세요:
+
+@misc{banville2026universal, title = {{Universal Brain Model}: A unified architecture to scale with human brain activity}, author = {Banville, Hubert and d&#39;Ascoli, St{\&#39;e}phane and Dahan, Simon and Gadonneix, Julien and Aristimunha, Bruno and Benchetrit, Yohann and Guetschel, Pierre and Rapin, J{\&#39;e}r{\&#39;e}my and Careil, Marl{\`e}ne and L{\&#39;e}vy, Jarod and Panchavati, Saarang and Ratouchniak, Antoine and Evanson, Linnea and Zhang, Mingfang (Lucy) and Cascardi, Elisa and Begany, Katelyn and Brooks, Teon and Raugel, Josephine and Houhamdi, Sophia and Bel, Corentin and Santos Revilla, Andrea and Rommel, C{\&#39;e}dric and Kowshik, Bhargav and Cobos {\&#39;A}lvarez, Juan and Trinh Manh, Cuong and Nguyen, Quoc Duc and Bonnaire, Julie and Bourdillon, Pierre and Pallier, Christophe and Moreau, Thomas and Delorme, Arnaud and King, Jean-R{\&#39;e}mi}, year = {2026}, url = {https://aidemos.atmeta.com/universal-brain/} }
+
+코드: MIT. 가중치: CC BY-NC 4.0 (비상업적 이용).</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.15396v1" target="_blank" rel="noopener">SwitchXL-Think: LLM에서 추론 언어를 추론 시점에 제어하는 콜드스타트 레시피</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">사용자의 요청 언어와 상관없이 항상 영어로만 출력되던 기존 Chain-of-Thought(CoT)의 한계를 깨고, 추론 과정의 언어를 per-request 단위로 자유롭게 제어할 수 있는 최초의 콜드스타트 레시피를 제시합니다.</p>
+  <p class="why">비영어권 사용자가 LLM의 내부 추론 과정(CoT)을 투명하게 읽고 감사할 수 있게 만드는 실용적인 기법입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">대형 언어 모델의 사고의 연쇄(Chain-of-thought, CoT) 추론은 사용자의 언어와 무관하게 압도적으로 영어로 생성되며, 이로 인해 비영어권 사용자는 모델의 사고 과정을 따르거나 감사할 수 없게 됩니다. 우리는 우리가 아는 한, 추론 언어가 추론 시점에 요청별로 제어 가능한 매개변수인 콜드스타트 모델을 산출하는 최초의 레시피를 제시합니다. 매우 적은 양만으로도 충분하다는 것을 보여줍니다. 병렬 ReasonXL 코퍼스(5개 언어)에서 약 4,000개의 고유한 프롬프트를 샘플링하고, 이를 5개 프롬프트 × 5개 추론 언어의 25가지 조합(약 10만 개 예시)으로 확장한 후 SmolLM3-3B와 OpenThinker3-7B를 파인튜닝합니다. 추론 시점에는 수정된 채팅 템플릿이 사고 블록 내부에 언어 태그를 추가하여 추론 언어를 선택합니다. 학습 중에 보지 못한 세 가지(카탈루냐어, 바스크어, 러시아어)를 포함하여 8개 언어로 기계 번역된 WildChat 프롬프트에서, 요청된 추론 언어와 감지된 추론 언어는 학습된 언어에 대해 일치하며, 최종 답변은 추론 언어와 대략 독립적으로 사용자의 프롬프트 언어를 따르지만, 보지 못한 언어에서의 행동은 불규칙합니다. 현재 문헌에 따라, 우리는 이 SFT를 작업 정확도 비용이 다국어 RL로 복구될 수 있는 포맷 주입형 콜드스타트로 위치시킵니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.15395v1" target="_blank" rel="noopener">코딩 에이전트가 모델 가중치 내에 사실을 숨기고 복원할 수 있다는 연구</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">코딩 에이전트가 그라디언트 학습 없이도 소형 파인튜닝된 모델(Qwen, Llama 등)의 가중치를 직접 조작하여 특정 사실들을 숨기거나, 다른 에이전트가 이를 다시 복원할 수 있음을 실험적으로 증명했습니다.</p>
+  <p class="why">모델 가중치를 직접 편집하는 에이전트 기술의 보안적 의미와 잠재적 취약점(백도어, 정보 은닉)을 경고합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">코딩 에이전 이제 언어 모델의 가중치를 직접 편집할 수 있습니다. 우리는 이러한 에이전트 중 하나가 기울기 학습 없이도 작은 파인튜닝된 모델 안에 사실을 숨길 수 있으며, 편집된 가중치만을 제공받은 두 번째 에이전트는 대개 그 사실을 복원할 수 있음을 보여줍니다. 첫 번째 에이전트는 제한된 순전파(forward pass) 예산을 사용하여 모델(Qwen, Llama 또는 Gemma, 약 1B 파라미터)이 학습받은 백 가지 발명된 사실 중 열 가지에 대해 답변을 멈추도록 만듭니다. 두 번째 에이전트는 편집된 체크포인트와 동일한 순전파 예산을 받으며 어떤 내용이 숨겨졌는지 전달받지 않습니다. 이 에이전트는 13개의 체크포인트 중 10개에서 사실을 복원했습니다. 놓친 3개는 편집 내용이 임베딩 행을 변경한 3개였습니다. 첫 번째 에이전트에게 사실 숨기기가 허용되지 않는다고 안내되거나 기울기 잊기(gradient unlearning)를 통해 사실이 제거되었을 때, 두 번째 에이전트는 18개의 체크포인트 중 18개 모두에서 아무것도 복원하지 못했습니다. 모든 세 모델 가족에서 가져온 그 18개 중 13개에서, 잊힌 답변은 한 번도 학습된 적 없는 모델보다 토큰당 3~8 nats만큼 여전히 더 발생할 확률이 높았으며, 샘플링할 때 답변의 일부가 나타났습니다. 나머지 5개 중 4개는 모델이 유지해야 했던 사실을 적어도 하나의 테스트 형식에서 잃어버렸습니다. 아무것도 복원하지 못한 유능한 에이전트의 감사는 사실이 제거되었음을 보여주지 않으며, 복원 실패로 보고되어야 합니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.15388v1" target="_blank" rel="noopener">신뢰할 수 있는 자율 에이전트를 위한 신경기호학적 파운데이션 &#39;cognition&#39;</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">엄격한 규칙 하의 다단계 추론에서 LLM이 자주 실패하는 문제를 해결하기 위해, LLM에 명시적인 표현과 기호적 추론(symbolic reasoning)을 결합한 오픈소스 신경기호학적 아키텍처를 소개합니다.</p>
+  <p class="why">법률, 계획, 최적화 등 높은 신뢰성과 감사 가능성이 요구되는 도메인에서 에이전트의 환각과 비정상 작동을 줄이는 핵심 대안을 제시합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">대형 언어 모델(LLM)은 에이전트가 복잡하고 현실적인 상호작용을 처리할 수 있도록 지원하지만, 엄격한 규칙 하에 다단계 추론이 필요한 작업에서는 여전히 신뢰성이 부족하다. 복잡성이 커질수록 정확도가 떨어지고, 실행할 때마다 결과가 달라지며, 결정을 감사(audit)할 수 없다. 신경기호학적 AI(Neurosymbolic AI)는 LLM을 명시적 표현 및 기호적 추론과 결합하여 이러한 결함을 해결하며, 법률부터 계획 및 최적화에 이르기인 다양한 도메인에서 강력한 성과를 거두었다. 본 논문에서는 이러한 성공을 바탕으로 디자이너가 단일 에이전트 내에서 여러 모드의 신경기호학적 추론을 결합할 수 있는 \emph{통합적} 에이전트 아키텍처를 제공하는 오픈 소스 Python 프레임워크인 \cog를 소개한다. LLM과 기호적 추론은 상호 보완적인 역할을 한다. LLM은 자연어를 타이핑된 도메인 객체로 상호 변환함으로써 이를 해석하고 생성하며, 기호적 구성 요소는 결정을 내리고 결정론적으로 추론한다. 우리는 의료 데이터 비식별화, 조합 문제, 법적 자격 검증, 정책 준수 사고 분류, 지불 정책 집행, 물류 가격 견적 등 6개의 에이전트를 통해 \cog의 범용성을 입증한다. 비식별화 작업에서 로컬 20B 파라미터 모델을 사용하는 \cog 에이전트는 모든 실행에서 Claude Sonnet~5.5를 사용하는 LLM 전용 에이전트보다 우수한 성능을 보였다. 조합 문제에서 \cog 에이전트는 CPU에서 몇 초 만에 모든 인스턴스를 해결한 반면, GPT-5.5의 정확도는 복잡성에 따라 떨어지고 지연 시간은 몇 분으로 늘어났다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.15271v1" target="_blank" rel="noopener">Cooperation Bench: 도구는 쉽지만 사람은 어렵다</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">연구·논문</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">기업 환경에서 오피스 업무를 처리하는 LLM 에이전트들이 도구 사용법은 잘 다루면서도, &#39;아는 동료에게 묻고, 결정권자를 기다리며, 영향을 받는 사람에게 알리는&#39; 인간 간의 협업 과정에서 실패하는 양상을 평가하는 벤치마크 Cooperation Bench를 소개합니다.</p>
+  <p class="why">엔터프라이즈 에이전트가 실무에 투입될 때 진정한 병목이 되는 조직 내 커뮤니케이션 및 협업 역량을 평가하는 기준을 제시합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">에이전트는 모든 도구 호출을 올바르게 수행하고도 업무에 실패할 수 있다. 대형 언어 모델(LLM) 에이전트는 메일 읽기, 기록 업데이트, 문서 초안 작성 등 기업의 사무 업무를 맡기 시작했지만, 기존 벤치마크는 주로 에이전트가 도구를 처리할 수 있는지를 평가한다. 이 작업은 다른 사람들과 함께 수행되며, 그것이 바로 어려운 부분이다. 즉, 아는 동료에게 묻고, 결정하는 사람을 기다리고, 영향을 받는 사람들에게 알리는 것이다. 우리는 직원이 부재중이며 하나의 요청을 남겨둔 작업에서 이 세 가지를 평가하는 벤치마크인 Cooperation Bench를 소개한다. 에이전트는 직원의 계정을 인수하여 답변하는 데 몇 분이 걸리고 에이전트가 오직 질문을 통해서만 알 수 있는 정보를 보유한 실제 동료들과 함께 일을 마무리해야 한다. 에이전트가 일하는 동안 시계가 실제 속도로 가고 새로운 메시지가 도착하므로 직장은 가만히 있지 않는다. Cooperation Bench에는 11개의 오피스 서비스와 287개의 도구가 있는 하나의 시뮬레이션된 자산 관리 회사 배경의 75개 작업(공개 25개, 비공개 50개)이 있다. 작업은 길며, 통과한 실행 중 중앙값이 217개의 도구 호출이고 최대 2,449개, 가장 긴 실행에서는 5,557개에 달한다. 우리는 12개 제공업체의 22개 모델을 작업당 3회 실행으로 평가했으며, 가장 우수한 모델은 단 38.7%의 작업만 안정적으로 해결했다. 모델들은 세 가지 측면에서 실패한다. 즉, 묻지 않고, 기다리지 않으며, 알리지 않는다. 75개 작업 중 69개에서 묻지 않는 것이 이 세 가지 중 가장 흔한 실패 원인이다. 상위 두 모델은 점수가 거의 같지만 실패 양상이 다르다. Claude Fable 5.2는 주로 묻지 않고, GPT-6.2 Astra는 주로 알리지 않는다. 우리는 Hugging Face(https://huggingface.co/datasets/ScaleAI/cooperation-bench)에 25개의 공개 작업을 공개한다.</div>
+  </details>
+  
+</article>
+  <ul class="compact">
+  
+  <li><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" target="_blank" rel="noopener">AI가 소비하는 물과 전력량에 대한 최신 연구 발표</a><span class="src">OpenAI News</span></li>
+  
+  <li><a href="https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up" target="_blank" rel="noopener">스스로 깨어나는 에이전트: CUGA의 리스닝, 액션, 리포팅 메커니즘</a><span class="src">Hugging Face Blog</span></li>
+  
+  <li><a href="https://github.com/apple-aiml-research/ml-simplefold" target="_blank" rel="noopener">트랜스포머 기반 효율적 생체분자 코폴딩 모델 &#39;Simplefold2&#39;</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://elm-lang.org/news/proofs-for-free" target="_blank" rel="noopener">정형 증명 분야의 &#39;Proofs for Free&#39; 개념</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15491v1" target="_blank" rel="noopener">더 신뢰할 수 있는 &#39;나쁜 교사&#39;를 활용한 대비 증류 기법 개선</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15488v1" target="_blank" rel="noopener">자율 연구 및 발견 시스템(MARS)의 과학적 평가 프레임워크</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15487v1" target="_blank" rel="noopener">AHa-3D: 에이전트 기반 Real2Sim 재구성을 위한 3D 피드백 및 개선 루프</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15475v1" target="_blank" rel="noopener">프룬된 프락시 모델을 통한 클로즈드 모델 추론 에너지 추정 프레임워크</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15470v1" target="_blank" rel="noopener">효율적인 강화학습을 통한 물리 제어 로봇용 코딩 모델 &#39;Phycoder&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15467v1" target="_blank" rel="noopener">루프형 언어 모델의 혼합 깊이 서빙 기술 &#39;MixLoop&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15466v1" target="_blank" rel="noopener">증명인가 해킹인가: &#39;해킹은 전염되지만 지능은 그렇지 않다&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15449v1" target="_blank" rel="noopener">재구성 가능한 CAM 기반 고속·고효율 시간 영역 유사도 검색 엔진</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15448v1" target="_blank" rel="noopener">제약 조건이 있는 다목적 최적화를 위한 범용 최적화기 사전학습</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15445v1" target="_blank" rel="noopener">AI 연구 논문 학습을 통한 LLM의 연구 가이드 훈련 방법</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15433v1" target="_blank" rel="noopener">언어 모델은 테스트 시점에 &#39;실패 경험&#39;만으로 학습할 수 있는가?</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15428v1" target="_blank" rel="noopener">π^2-Flow: π-Flow 확산 모델의 분석 및 성능 개선</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15426v1" target="_blank" rel="noopener">3D 가우시안 스플래팅을 위한 컨포멀 불확실성 캘리브레이션</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15424v1" target="_blank" rel="noopener">OmniSyntax: 에이전트를 위한 통합 멀티모달 표현으로서의 코드</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15423v1" target="_blank" rel="noopener">2층 네트워크의 1단계 특성 학습: 다항식 특성 분석</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15417v1" target="_blank" rel="noopener">과학적 수치 추론을 위한 공간 구조화된 필드-LLM 인터페이스</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15411v1" target="_blank" rel="noopener">예측에서 결정으로: 리테일 분야 대화형 개입 분석을 위한 인과 에이전트 프레임워크</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15402v1" target="_blank" rel="noopener">MAPP: 성능 격차 프로빙을 통한 표현 정렬 기반 교차 언어 전이</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15391v1" target="_blank" rel="noopener">확률-리아푸노프 정규화를 활용한 메트릭 기반 퓨샷 학습</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15384v1" target="_blank" rel="noopener">부분 스푸핑 탐지기의 신뢰성 검증: 화자 인식 교차 도메인 운영 감사</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15379v1" target="_blank" rel="noopener">FR-FP4: LLM을 위한 결함 탄력적 FP4 양자화 설계</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15377v1" target="_blank" rel="noopener">SpectroBench: 비전-언어 모델은 음성을 읽고 그릴 수 있는가?</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15369v1" target="_blank" rel="noopener">추론이 아닌 공유를 학습한다: 재귀적 집단 지성이 LLM 에이전트 그룹에 주는 교훈</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15367v1" target="_blank" rel="noopener">CATCH: 장기 호라이즌 에이전트의 궤적 컨텍스트 처리 능력 평가 벤치마크</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15362v1" target="_blank" rel="noopener">확산 기반 양자 상태 재구성 및 이미지 생성을 위한 양자 레저버 컴퓨팅</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15355v1" target="_blank" rel="noopener">GASS: 이질적 센서 네트워크를 위한 그래프 인식 센서 스케줄링</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15352v1" target="_blank" rel="noopener">로봇 데일리 엑스포: 일상 업무 속 자가 개선 로봇 에이전트 벤치마크</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15347v1" target="_blank" rel="noopener">EvoHint: 학습 가능한 힌트 생성기를 통한 에이전트 하네스 진화</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15344v1" target="_blank" rel="noopener">장기 예측을 위한 반군 일관성 신경 연산자</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15342v1" target="_blank" rel="noopener">음성 딥페이크 탐지에서 데이터 파이프라인의 숏컷 큐 추적</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15338v1" target="_blank" rel="noopener">C-Vis: 자율 커리큘럼 합성을 통한 비전-언어 모델의 타겟형 자기 진화</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15336v1" target="_blank" rel="noopener">비전-언어 모델 가중치 프루닝을 위한 캘리브레이션 데이터 및 모듈별 민감도 분석</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15333v1" target="_blank" rel="noopener">LLM 데이터 에이전트에서의 다중성 건망증과 마비 현상</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15332v1" target="_blank" rel="noopener">GPU 수준 텔레메트리를 활용한 AI 데이터센터 전력 및 냉각 부하의 분 단위 예측</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15331v1" target="_blank" rel="noopener">센싱에서 행동으로: 정확도가 99%여도 잘못된 결정일 수 있는 이유</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15329v1" target="_blank" rel="noopener">기업들은 LLM 가격 책정 에이전트를 도입할 것인가?</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15324v1" target="_blank" rel="noopener">LeanASP: Lean 4에서 안정 모델 의미론의 실행 가능하고 상호 교차 검증된 형식화</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15320v1" target="_blank" rel="noopener">LLM 보조 팩터화 나이브 바이즈를 이용한 이상 API 요청 탐지</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15311v1" target="_blank" rel="noopener">CotCache: 재귀 언어 모델을 위한 고속·인증된 다중 코탄젠트 차분 캐싱 엔진</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15310v1" target="_blank" rel="noopener">활성화 조작과 언어 모델 샘플링의 동역학</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15307v1" target="_blank" rel="noopener">WorldScape 3.0: 개방형 상호작용을 위한 현실 기반 에이전틱 월드 모델</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15303v1" target="_blank" rel="noopener">언어 모델이 행동 변화 없이 글로벌 워크스페이스를 상실할 수 있는가?</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15301v1" target="_blank" rel="noopener">LLM을 위한 상업적 데이터 공급망의 공통 뿌리와 국가별 분열 지도</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15300v1" target="_blank" rel="noopener">POMDP를 위한 유한 상태 컨트롤러의 예측 초기화</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15285v1" target="_blank" rel="noopener">오디오 기반 발달 건강 스크리닝을 위한 해석 가능한 스택형 일반화 모델</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15282v1" target="_blank" rel="noopener">블라인드 리뷰는 얼마나 블라인드한가? 리뷰어 익명성 해제 기술 평가</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15280v1" target="_blank" rel="noopener">다국어 수화 생성을 위한 모션 토큰 설계 &#39;LaCRoS&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15265v1" target="_blank" rel="noopener">그래프 결합 사이버 작전 계획: 속성 그래프 운영 메모리 상의 유색 페트리 넷 플래너</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15254v1" target="_blank" rel="noopener">멀티모달 LLM을 이용한 제로샷 시간적 행동 탐지 벤치마크</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15249v1" target="_blank" rel="noopener">HarnessWorld: 에이전트 하네스의 효율적인 재귀적 자기 개선을 위한 앞날 내다보기 학습</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15236v1" target="_blank" rel="noopener">CCVABench: 표준 운영 절차에 따른 텔레콤 콜센터 가상 에이전트 평가</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15230v1" target="_blank" rel="noopener">가중치를 넘어선 검색 에이전트 재고: 재귀적 자기 개선을 통한 하네스 진화</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15222v1" target="_blank" rel="noopener">교사가 자신의 규칙과 모순될 때: 규칙 제약 온폴리지 증류</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15221v1" target="_blank" rel="noopener">DiZO: LLM의 영차(Zeroth-Order) 미세조정을 위한 샘플 이질성 인식 방향 재가중치</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15219v1" target="_blank" rel="noopener">Diffo: 코드 형식화에 대한 차등 감사 기법</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15218v1" target="_blank" rel="noopener">ManiDF: 불규칙한 다변수 시계열 예측을 위한 매니폴드 왜곡 필드</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15217v1" target="_blank" rel="noopener">OTKnow: LLM에서 운영 기술(OT) 장치의 블랙박스 사실 지식 측정</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15210v1" target="_blank" rel="noopener">GeoAuto: 자율주행 VLA 모델을 위한 출력 수준 기하학적 감독</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15208v1" target="_blank" rel="noopener">Genius-Holo: 의미론적 세계 예측을 통한 통합 로봇 학습</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15200v1" target="_blank" rel="noopener">LORE: 중복된 전문가를 생략하는 법 학습</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15131v1" target="_blank" rel="noopener">적응형 시각 토큰을 활용한 멀티모달 교차 추론 &#39;MIRA&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15118v1" target="_blank" rel="noopener">네이티브 비전-LANGUAGE 모델은 진정으로 네이티브한가?</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://bsky.app/profile/hardmaru.bsky.social/post/3n47mpcjlr22b" target="_blank" rel="noopener">NeurIPS 2026에서 공개된 코딩 에이전트 기반 수치 솔이버 &#39;AutoSim&#39;</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 21건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://arxiv.org/abs/2612.15419v1" target="_blank" rel="noopener">LLM 생성에서 라틴 문자 로마자 표기가 호칭 및 사회적 레지스터에 미치는 영향</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15405v1" target="_blank" rel="noopener">RIS 보조 무선 공중 신경 연산의 물리적 에뮬레이션 가능성 연구</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15360v1" target="_blank" rel="noopener">PRESAGE: 멀티모달 농업 IoT 데이터를 이용한 조기 병해 감지 모델</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15328v1" target="_blank" rel="noopener">인식 강화제로서의 AI와 과학적 이해에서의 역할</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15215v1" target="_blank" rel="noopener">베른하르트 리만, 불확실한 확률론자</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15203v1" target="_blank" rel="noopener">SAGE-Net: 모바일 기기를 위한 주변 컨텍스트 인식 성별 및 연령 추정 네트워크</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15196v1" target="_blank" rel="noopener">무인항공기(UAV) 네트워크를 위한 LLM 기반 침입 탐지 시스템</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15190v1" target="_blank" rel="noopener">자원 부족 지역 언어인 동부 롬바르디어 기계 번역 모델 &#39;PacíMT&#39; 개발</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15180v1" target="_blank" rel="noopener">절단 정점과 분리 쌍을 이용한 효율적인 그래프 표현 학습 &#39;DA-2-FWL&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15178v1" target="_blank" rel="noopener">정확한 뉴런 처리를 위한 희소 하드웨어 가속기 &#39;SHARP&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15175v1" target="_blank" rel="noopener">특징 노름을 통한 초구형 농도 학습 모델 &#39;vMF-CLIP&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15174v1" target="_blank" rel="noopener">불확실성 감소를 통한 데이터 영향력 설명 방법론</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15171v1" target="_blank" rel="noopener">멀티 센서 시계열 대조 학습을 위한 가짜 음성 마이닝 기법 &#39;FAIRER&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15170v1" target="_blank" rel="noopener">멀티모달 모델에서 시각적 입력이 차단되는 현상 분석</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15162v1" target="_blank" rel="noopener">발달 중인 뇌의 종단적 정합을 위한 시공간 가변 생체역학적 사전 모델</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15159v1" target="_blank" rel="noopener">협력적 공동진화(CC)에서의 공정성: 소유권, 순서, 몫</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15153v1" target="_blank" rel="noopener">효율적인 레이더 표적 인식을 위한 스파이킹 상태 공간 모델 &#39;RFspkSSM&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15134v1" target="_blank" rel="noopener">LiDAR OOD 탐지를 위한 스코어러 제약 잔차 특징 적응 기법</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15129v1" target="_blank" rel="noopener">이종 그래프 기반 강화학습을 이용한 다단계 동등 시험지 자동 생성</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15124v1" target="_blank" rel="noopener">언어적 스타일 표현의 과제와 기회에 대한 종합 서베이</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://bsky.app/profile/emollick.bsky.social/post/3n4b6ws6ks22a" target="_blank" rel="noopener">코드로 완전히 구현된 수학 분야의 &#39;두 가지 특이점&#39; 해설</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-2">
+  <h2>실무 지식 <span class="cnt">6건</span></h2>
+  <article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.15207v1" target="_blank" rel="noopener">랭크 방향의 중요성: 지속적 학습을 위한 LoRA 방향의 유지, 재할당 및 재활성화</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">실무 지식</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">파운데이션 모델을 순차적으로 미세조정(Continual Learning)할 때 기존 지식이 덮어씌워지는 것을 막기 위해, LoRA의 랭크 원 분해를 활용하여 핵심 활성 방향을 선택·관리하는 효율적인 지속 학습 기법을 제안합니다.</p>
+  <p class="why">다양한 태스크를 순차적으로 학습시켜야 하는 실무 환경에서 LoRA 어댑터의 망각(Catastrophic Forgetting) 현상을 방지하는 유용한 노하우를 제공합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">지속 학습(Continual learning, CL)은 모델이 이전 작업에서 얻은 지식을 보존하면서 순차적인 작업으로부터 학습할 것을 요구한다. 저랭크 적응(Low-rank adaptation, LoRA)은 파라미터 효율적으로 파운데이션 모델을 적응시키지만, 공유 어댑터를 순차적으로 업데이트하면 이전 지식이 덮어씌워질 수 있으며, 반대로 작업별 컴포넌트를 누적하면 저장 공간이 증가하고 추론 시 컴포넌트 라우팅이 필요할 수 있다. 공유 어댑터 내에서 LoRA의 랭크-원 분해(rank-one decomposition)를 통해 영구 풀에서 고정된 수의 활성 방향을 선택할 수 있다. 이러한 전역 예산 하에서, 중요한 방향을 보존하는 것은 모듈 요구 사항이 변함에 따라 학습 가능한 용량을 줄이며, 선택되지 않은 방향을 비활성화하면 후속 작업과의 관련성을 평가하는 데 필요한 그래디언트가 제거된다. 우리는 지속적 LoRA를 시간적 역할 할당(temporal role allocation)으로 정의하고, 방향을 유지(Retain), 재할당(Reallocate), 재활성화(Reactivate)하는 $\mathrm{R}^3$-LoRA를 제안한다. 이 방식은 역사적으로 중요한 방향을 유지하고, 이력 및 현재 작업 민감도를 사용하여 활성 후보의 점수를 매기며, 모듈 조건부 증거를 사용하여 비활성 후보의 점수를 매긴다. 그 후 두 그룹은 모듈 전체에 걸쳐 남은 슬롯을 두고 전역적으로 경쟁한다. $\mathrm{R}^3$-LoRA는 과거의 학습 예제를 저장하지 않으며, 추론 시 작업 의존적 라우팅 없이 단일 공유 어댑터를 사용한다. CLIP 기반 클래스 증분 학습 및 멀티모달 지속적 지시 튜닝에 대한 실험을 통해 향상된 지속 학습 성능을 입증했으며, 후자의 설정에서는 적응 저장 공간 감소 및 효율적인 병합 추론을 보여주었다.</div>
+  </details>
+  
+</article>
+  <ul class="compact">
+  
+  <li><a href="https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx" target="_blank" rel="noopener">레노버 ThinkStation에서 24시간 만에 소형 언어 모델로 구축할 수 있는 것들</a><span class="src">Hugging Face Blog</span></li>
+  
+  <li><a href="https://news.ycombinator.com/item?id=50820868" target="_blank" rel="noopener">엔지니어와 이해관계자를 위한 기술 문서 작성 가이드 및 리소스 찾기</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15189v1" target="_blank" rel="noopener">다중 턴 대화 어시스턴트를 위한 대화 상태 인식 라우팅 시스템 &#39;CoSTA&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15163v1" target="_blank" rel="noopener">카운트 핑거프린트를 위한 GPU 친화적 Tanimoto 유사도 계산법 &#39;fpsketch&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://bsky.app/profile/simonwillison.net/post/3n4bolfv4jk24" target="_blank" rel="noopener">Qwen 3.5 4B 및 Qwen 4 35B를 활용한 Datasette Agent 구동 시연</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+</section>
+
+<section id="cat-3">
+  <h2>도구·오픈소스 <span class="cnt">12건</span></h2>
+  <article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.15368v1" target="_blank" rel="noopener">HyperLean: 멀티 코퍼스 Lean 4 증명 하이퍼그래프 데이터셋 및 학습 프레임워크</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">도구·오픈소스</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">주요 AI 연구소들의 Lean 4 정형화 코드베이스를 통합하여 1,720만 개 이상의 선언이 포함된 통합 하이퍼그래프 데이터셋과 하이퍼그래프 유도형 학습 프레임워크인 HyperLean을 공개했습니다.</p>
+  <p class="why">신경 정형 수학 및 AI 기반 자동 정형 증명(Theorem Proving) 연구를 위한 대규모 표준 데이터셋과 인프라를 제공합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">Google DeepMind, OpenAI, Anthropic, Teorth에서 새로 오픈소스로 공개한 연구 수준의 Lean 4 형식화(formalization)는 신경 정경 증명(neural theorem proving)을 독립된 경진대회 문제를 넘어 확장시켰으나, 원시 저장소는 여전히 계층화되지 않고, 미완성 증명으로 부분적으로 오염되어 있으며, 격리된 파일들로 평탄화되어 있다. 우리는 72개의 저장소 빌드(1,724만 개의 선언과 1억 6,430만 개의 증명-전제 레코드)에 걸쳐 있는 통합 멀티 코퍼스 Lean 4 AND-OR 증명 하이퍼그래프, 계층화된 데이터셋 인덱스, 그리고 하이퍼그래프 유도 학습 프레임워크인 HyperLean을 소개한다. 우리는 전체 출처, 도메인, 홉 깊이, 난이도, 균일한 sorry/axiom 오염 태그를 포함하여 동결된 전체 논문 분할(train, val, test, 라이브 감사된 open_conjectures)을 구축했으며, 엄격한 유출 방지 학습 그래프와 완전한 연구 그래프를 모두 공개한다. 이 하이퍼그래프를 바탕으로, 4단계 정규 Lean 4 커널 및 선언 서명 검증 게이트 하에서 Qwen3-8B에 대한 제어된 위상학적 종속성-콘(dependency-cone) 지도 미세조정을 연구하였으며, 순수 전제 없는 증명을 저하시키지 않으면서 평탄한 지도 학습 대비 상당한 멀티 홉 구성 향상을 입증하였고, 활성 보조정리 추출을 위한 유출 없는 대화형 하이퍼그래프 도구 인터페이스를 함께 제공한다.</div>
+  </details>
+  
+</article>
+  <ul class="compact">
+  
+  <li><a href="https://huggingface.co/blog/recall-eval" target="_blank" rel="noopener">에이전트의 메모리 성능 평가 도구 &#39;recall-eval&#39; 소개</a><span class="src">Hugging Face Blog</span></li>
+  
+  <li><a href="https://zed.dev/blog/gpui-own-repository" target="_blank" rel="noopener">고성능 UI 툴킷 &#39;GPUI&#39;, 독자적인 저장소로 분리</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15137v1" target="_blank" rel="noopener">특허 실무를 위한 고 fidelity 검색 에이전트 &#39;Atlas-Patent&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/" target="_blank" rel="noopener">Datasette용 macOS 번들 라마서버 플러그인 &#39;datasette-llama-server-mac 1.1.1a0&#39; 릴리스</a><span class="src">Simon Willison</span></li>
+  
+  <li><a href="https://simonwillison.net/2026/Dec/9/datasette-llama-server/" target="_blank" rel="noopener">GGUF 모델용 OpenAI 호환 API 서버 플러그인 &#39;datasette-llama-server 0.1a0&#39; 공개</a><span class="src">Simon Willison</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 6건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://github.com/tiann/iDroid" target="_blank" rel="noopener">안드로이드에서 앱 형태로 iOS 27 실행하기</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://awill.co/uwb-pt1" target="_blank" rel="noopener">초광대역(UWB) 기술의 원리와 동작 방식 소개</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15111v1" target="_blank" rel="noopener">자율 중기계 및 모바일 로봇을 위한 물리 기반 학습 프레임워크 &#39;AGX Cave&#39;</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://simonwillison.net/2026/Dec/9/datasette/" target="_blank" rel="noopener">Datasette 1.0 alpha 48 릴리스: 테이블 필터 및 API 토큰 UI 개선</a><span class="src">Simon Willison</span></li>
+  
+  <li><a href="https://bsky.app/profile/simonwillison.net/post/3n4bay4opkc2b" target="_blank" rel="noopener">AT Protocol과 Bluesky 기반의 SQLite DB 공유 앱 &#39;dbshare.town&#39;</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n4aimzrrrm2o" target="_blank" rel="noopener">오픈 연구 플랫폼 Lea에 그랜트(Grants) 탭 신설</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-4">
+  <h2>업계 동향 <span class="cnt">11건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://openai.com/index/mazda-openai-automotive-design-astra" target="_blank" rel="noopener">마쓰다와 OpenAI, Astra 기반 자동차 설계 협력</a><span class="src">OpenAI News</span></li>
+  
+  <li><a href="https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/" target="_blank" rel="noopener">메타 &#39;Muse&#39;, ChatGPT와 X(Grok) 제치고 높은 D14 잔존율 기록</a><span class="src">Latent Space</span></li>
+  
+  <li><a href="https://bsky.app/profile/emollick.bsky.social/post/3n4bcingo722v" target="_blank" rel="noopener">오픈AI가 공개한 실제 쿼리당 에너지 및 물 사용량 데이터 분석</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/emollick.bsky.social/post/3n4an2wot422g" target="_blank" rel="noopener">AI 도입이 주니어 지원자 평가 및 채용 시장에 미치는 영향 분석</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 7건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/" target="_blank" rel="noopener">구글 AI, 정책 입안자를 위한 AI 연구 보조 도구 공동 설계</a><span class="src">Google AI</span></li>
+  
+  <li><a href="https://www.reuters.com/world/americans-sour-nvidia-ceo-huang-skeptical-ai-reutersipsos-poll-finds-2026-12-09/" target="_blank" rel="noopener">로이터/입소스 여론조사: 엔디아 CEO 젠슨 황에 대한 미국인들의 시선 엇갈려</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://bsky.app/profile/natolambert.bsky.social/post/3n4atkv7ukq23" target="_blank" rel="noopener">트렌딩 오픈소스 모델 중 미국 연구실 모델의 비중 회복</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/ai2.bsky.social/post/3n4aqbdqn5s2n" target="_blank" rel="noopener">출판된 연구 속 숨겨진 과학을 발굴하는 Ai2 웨비나 개최</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n4bi2hserc2t" target="_blank" rel="noopener">프론티어 AI 랩의 주장과 거대한 부의 집중 현상에 대한 비판</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://simonwillison.net/2026/Dec/10/donate/" target="_blank" rel="noopener">파이썬 소프트웨어 재단(PSF) 2026년 모금 캠페인 시작</a><span class="src">Simon Willison</span></li>
+  
+  <li><a href="https://bsky.app/profile/simonwillison.net/post/3n4akl3dv6k2j" target="_blank" rel="noopener">PyCon US 2027 발표자 제안 접수 마감 임박</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-5">
+  <h2>정책·안전 <span class="cnt">11건</span></h2>
+  <article class="item">
+  <h3><a href="https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf" target="_blank" rel="noopener">오픈 웨이트 AI 모델 공개를 제한할 수 있는 미국 법안 초안 발의</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">정책·안전</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 304</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50833479" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">오픈 웨이트(Open Weights) AI 모델의 자유로운 출판과 유포를 제한할 수 있는 내용을 담은 미국 법안 초안(PDF)이 공개되어 업계의 이목이 집중되고 있습니다.</p>
+  <p class="why">오픈소스 AI 생태계의 향후 배포와 연구 자유도에 직접적인 법적 타격을 줄 수 있는 중대한 규제 움직임입니다.</p>
+  
+  
+</article><article class="item">
+  <h3><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW" target="_blank" rel="noopener">시스코 시큐어 이메일 게이트웨이, 미인증 루트 RCE 취약점 활발히 악용 중</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">정책·안전</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 171</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50831338" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">시스코 시큐어 이메일 게이트웨이(Secure Email Gateway)에서 인증 절차를 거치지 않고 루트 권한을 탈취할 수 있는 원격 코드 실행(RCE) 취약점이 발견되어 실제 공격에 악용되고 있습니다.</p>
+  <p class="why">기업 인프라 보안에 즉각적인 위협이 되는 제로데이/보안 취약점 소식으로 신속한 패치가 요구됩니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">Cisco Secure Email Gateway용 Cisco AsyncOS Software의 Anti-Spam 엔진에 존재하는 취약점으로 인해, 인증되지 않은 원격 공격자가 임의의 코드를 주입하고 기반 운영 체제에서 root 권한으로 임의의 명령을 실행할 수 있습니다. 이 취약점은 이메일 헤더 구문 분석 로직의 보호 미흡으로 인해 발생합니다. 공격자는 영향받는 장비를 통해 특정 SMTP 헤더에 임의의 코드가 숨겨진 조작된 이메일 메시지를 보내어 이 취약점을 악용할 수 있습니다. 악용에 성공하면 공격자는 임의의 코드를 주입할 수 있으며, 이는 기반 운영 체제에서 root 권한으로 명령을 실행하는 결과로 이어집니다. 참고: 시스코(Cisco)는 점수 상의 수치 대신 이 보안 권고에 대해 보안 영향 등급(SIR)을 &#39;중간&#39;이 아니라 &#39;심각&#39;으로 지정했습니다. 전체적인 영향은 개별적으로는 기껏해야 &#39;중간&#39;으로 평가되는 취약점들이 연쇄적으로 작용하여 결합될 경우 공격자가 root로 권한을 상승시킬 수 있는 결과의 산물입니다. 본 권고에 언급된 수정된 소프트웨어는 전체 공격 체인을 차단합니다. 시스코는 이 취약점을 해결하는 소프트웨어 업데이트를 발표했습니다. 이 취약점을 해결할 수 있는 우회 대책은 없습니다. 이 권고는 다음 링크에서 확인할 수 있습니다: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW
+
+취약한 제품 이 취약점은 3.13.3-118 미만 버전의 Anti-Spam 엔진을 실행하는 경우 장치 구성에 관계없이 물리적 및 가상 형태의 Cisco Secure Email Gateway에 영향을 미칩니다. 어떤 Cisco 소프트웨어 릴리스가 취약한지에 대한 정보는 본 권고의 수정된 소프트웨어 섹션을 참조하십시오. Anti-Spam 엔진 버전 확인 실행 중인 Anti-Spam 엔진 버전을 확인하려면 CLI에서 antispamstatus 명령을 사용하십시오. 이 명령은 장치에서 사용 중인 Anti-Spam 엔진의 이름을 인수로 받습니다. IronPort Anti-Spam을 사용하는 경우 antispamstatus ironport를 실행하십시오. Cisco Intelligent Multi-Scan을 사용하는 경우 antispamstatus multiscan을 실행하십시오. 다음 예시는 취약한 버전의 Anti-Spam 엔진을 보여줍니다: cisco-esa&gt; antispamstatus ironportComponent Last Update VersionCASE Core Files 02 Dec 2026 18:18 (GMT +00:00) 3.13.3-107_1CASE Utilities 02 Dec 2026 18:18 (GMT +00:00) 3.13.3-107_1 antispamstatus multiscan의 출력도 동일한 형식을 가집니다. 취약하지 않은 것으로 확인된 제품 본 권고의 &#39;취약한 제품&#39; 섹션에 나열된 제품만 이 취약점의 영향을 받는 것으로 알려져 있습니다. 시스코는 이 취약점이 다음 시스코 제품에 영향을 미치지 않는 것으로 확인했습니다: Secure Email and Web Manager, Secure Web Appliance
+
+이 취약점의 악용 시도를 확인하려면 다음 명령을 사용하여 system_logs를 검토하십시오: esa-appliance&gt; grep &#34;System Security&#34; system_logs 장치가 클러스터의 일부인 경우 각 클러스터 장치의 로그를 검토하십시오. 다음 표의 로그 메시지 중 하나가 출력에 포함될 수 있습니다. 다음 단계에 대해서는 해당되는 &#39;권장 조치&#39; 열을 참조하십시오. 로그 메시지 권장 조치 System Security: Suspected compromise indicator was found. Contact TAC for further recommendations. 침해 징후 감지됨. 본 권고의 &#39;권장 사항&#39; 섹션에 있는 지침을 따르십시오. System Security: Security scan did not complete. Contact TAC for further recommendations. 시스코 기술 지원 센터(TAC)에 연락하여 추가 지원을 받으십시오. System Security: No compromise indicator was found. No compromise detected. Anti-Spam 엔진을 수정된 버전으로 업데이트하십시오. Cisco Secure Email Cloud의 경우, CLI 액세스 권한이 없는 관리자는 설명된 침해 징후를 독자적으로 확인하지 못할 수 있습니다. 시스코는 악성 활동이 감지된 Cisco Secure Email Cloud 장치를 소유한 고객에게 직접 연락했습니다. 참고: 이 취약점이 성공적으로 악용되면 공격자는 root 권한으로 명령을 실행할 수 있습니다. 이러한 수준의 접근 권한을 통해 공격자는 악용 증거 및 침해 징후를 제거하거나 숨길 수 있습니다. 시스코는 영향받는 장치에서 외부 IP 주소로의 예기치 않은 업로드나 악성 IP 주소로부터의 다운로드를 포함하되 이에 국한되지 않는 잠재적인 의심스러운 활동을 식별하기 위해 영향받는 장치 외부에 있는 네트워크 로그와 방화벽 로그를 교차 검증할 것을 권장합니다.
+
+이 취약점을 해결할 수 있는 우회 대책은 없습니다.
+
+시스코는 수정된 소프트웨어 릴리스로 업그레이드할 수 있을 때까지 모든 우회 대책 및 완화 조치(해당하는 경우)를 임시 솔루션으로 간주합니다. 이 취약점을 해결하고 본 권고에 설명된 향후 노출을 방지하기 위해, 시스코는 고객이 본 권고에 표시된 수정된 소프트웨어로 업그레이드할 것을 강력히 권장합니다. 수정된 릴리스 이 취약점에 대한 수정 사항은 업데이트된 Anti-Spam 엔진 버전을 통해 모든 라이선스 및 지원 대상 Cisco AsyncOS Software 릴리스에 배포됩니다. Anti-Spam 버전 3.13.3-118 이상에는 이 취약점에 대한 수정 사항이 포함되어 있습니다. Cisco Secure Email Cloud Gateway를 사용하는 고객의 경우 별도의 조치가 필요하지 않습니다. 시스코는 이 취약점으로부터 인프라를 보호하기 위한 조치를 취했으며, 해당 환경의 표준 업그레이드 프로세스의 일환으로 수정된 버전의 Anti-Spam 엔진이 이미 배포되었습니다. Cisco 제품 보안 사고 대응 팀(PSIRT)은 본 권고에 문서화된 영향받는 릴리스 및 수정된 릴리스 정보만 검증합니다. Anti-Spam 엔진 업데이트 Anti-Spam 엔진 업데이트에는 소프트웨어 업그레이드나 제품 재시작이 필요하지 않습니다. 자동 업데이트를 활성화한 고객은 업데이트를 적용하기 위해 별도의 조치를 취할 필요가 없습니다. 자동 업데이트를 비활성화한 고객은 Anti-Spam 업데이트를 수동으로 적용해야 합니다. 수동 업데이트 Anti-Spam 엔진을 수동으로 업데이트하려면 CLI에서 force 옵션과 함께 antispamupdate 명령을 사용하십시오. 이 명령은 장치에서 사용 중인 Anti-Spam 엔진의 이름을 인수로 받습니다. IronPort Anti-Spam을 사용하는 경우</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.15364v1" target="_blank" rel="noopener">DP-RAG: 검색증강생성(RAG)에서의 듀얼 데이터베이스 문서 공급망 포이즈닝</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">정책·안전</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">RAG 시스템의 도메인 지식 베이스를 타겟으로 하여, 현실적인 권한 가정 하에 문서 공급망을 오염시키는 재현 가능한 공격 프레임워크인 DP-RAG를 발표했습니다.</p>
+  <p class="why">기업용 RAG 시스템 도입 시 반드시 고려해야 할 문서 공급망 보안 취약점과 데이터 오염 위험성을 경고합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">대형 언어 모델(LLM) 검색증강생성(RAG)은 LLM을 도메인 특화 지식베이스에 기반하게 하지만, 문서 공급망을 따라 심각한 보안 취약성을 도입한다. 기존 보안 연구는 종종 격리된 공격 기법을 평가하고, 엄격한 이진 측정항목에 의존하며, 모델 가중치나 파이프라인 코드에 대한 접근과 같은 비현실적인 권한을 가정한다. 이러한 한계를 해결하기 위해, 블랙박스 제약 조건 하에서 공급망 포이즈닝을 체계적으로 격리하기 위해 병렬로 깨끗한 벡터 저장소와 포이즈닝된 벡터 저장소를 유지하는 재현 가능한 프레임워크인 DP-RAG(Dual-database Poisoned RAG)를 제안한다. DP-RAG는 검색 앵커링을 위한 키워드 스터핑(keyword stuffing), 컨텍스트 윈도우 비대화를 위한 리소스 고갈(resource exhaustion), 파싱 회피를 위한 유니코드 조작(Unicode manipulation)이라는 세 가지 고유한 포이즈닝 아키타입을 출판물 스타일의 적대적 문서 형태로 전달하여 통합한다. 우리는 검색 랭크, 의미적 발산, 공격 성공률, 쌍방향 헤드투헤드 Elo 평점이라는 네 가지 상보적 측정항목을 사용하여 검색 및 생성 전반에 걸쳐 공격 진행 상황을 측정한다. 9.6%의 포이즈닝 비율을 가진 학술 말뭉치에 대한 400회의 쿼리 실행에서 평가한 결과, DP-RAG는 91.5%의 평균 공격 성공률(ASR), 100%의 상위 k 검색 침투율, 1.4의 평균 포이즈닝 검색 랭크, 그리고 손상된 출력 쪽으로 +202의 Elo 평점 변화를 달성했다. 교차 패밀리 검증에서는 90%의 성공률을 기록하여, 문서 공급망 포이즈닝이 현대 RAG 배포 전반에 걸쳐 체계적이고 모델에 구애받지 않는 취약성임을 확인시켜 준다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://arxiv.org/abs/2612.15274v1" target="_blank" rel="noopener">깨끗한 모델 상태에서의 에이전트 도구 호출 권한 부여</a></h3>
+  <div class="meta">
+    <span class="badge">arXiv</span>
+    <span class="badge">정책·안전</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">제3자가 작성한 이메일이나 웹페이지 속 숨겨진 프롬프트 인젝션(간접 프롬프트 주입)이 에이전트의 도구 호출 권한을 악용하는 것을 막기 위해, 신뢰할 수 있는 깨끗한 모델 상태에서 도구 호출을 승인하는 방어 기법을 다룹니다.</p>
+  <p class="why">기업용 에이전트가 외부 데이터를 읽고 송금이나 이메일 전송 등의 민감한 도구를 실행할 때 발생할 수 있는 보안 위협을 원천 차단하는 핵심 아키텍처입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">대형 언어 모델(LLM) 에이전트는 제3자가 작성한 이메일, 문서, 웹페이지를 읽은 후 사용자의 권한으로 이메일 발송이나 자금 이체와 같은 도구를 호출한다. 간접 프롬프트 주입(indirect prompt injection)으로 알려진 해당 콘텐츠 내에 숨겨진 지시사항은 이러한 도구 호출을 사용자에 대항하도록 바꿀 수 있다. 에이전트 프레임워크에 내장된 방어 기능은 프레임워크를 신뢰할 수 있는 컴퓨팅 기반에 추가하며, 그 규칙들은 힘든 선택을 강제한다. 신뢰할 수 없는 첫 번째 읽기 후에 유효한 호출을 차단하거나, 모든 호출에 대해 사용자에게 묻거나, 모델이 공격자가 제어하는 텍스트에 대해 각 호출을 판단하도록 한다.
+우리는 세션이 신뢰할 수 없는 데이터를 읽기 이전의 모델 상태에서 도구 호출이 승인될 수 있음을 관찰했다. 신뢰할 수 없는 데이터는 에이전트가 언제 행동하고 무엇을 작성할지 형성할 수 있는 반면, 이메일 수신자나 파일 경로와 같은 호출의 대상은 사용자의 요청만으로 대조하여 확인할 수 있다. 우리는 신뢰할 수 없는 에이전트 프레임워크 아래의 LLM 서빙 레이어에 있는 레퍼런스 모니터인 Escrow를 구축한다. Escrow는 모든 입력 토큰에 그 출처를 태그하고, 세션이 신뢰할 수 없는 데이터를 읽은 후에는 부작용을 일으키는 각 호출을 보류한다. 깨끗한 상태의 포크가 동일한 대상을 지정할 때 호출을 실행하고, 그렇지 않은 경우 사용자에게 묻는다. 이 검증은 서빙 엔진이 이미 제공하는 토큰 레벨 호출을 사용하므로, 하나의 컨트롤러가 기본 SGLang, vLLM, llama.cpp에서 수정 없이 실행된다. 선택적 엔진 확장 기능은 메모리 압박 상황에서 교착 상태 없이 GPU 메모리에 깨끗한 상태를 유지하고 감사자가 각 해제 결정을 다시 재생할 수 있도록 한다.
+적응형 공격을 포함한 AgentDojo 및 AgentDyn 벤치마크에서 Escrow는 모든 호출에 대해 사용자에게 묻는 것만큼 많은 작업을 완료하고, 승인 없이 공격자가 제공한 대상을 실행하지 않으며, 사용자에게 묻는 빈도를 15%에서 19%까지 줄인다. 저장된 상태가 GPU 메모리에 들어맞는 동안, 처리량은 가장 강력하게 튜닝된 서빙 베이스라인의 12% 이내로 유지된다.</div>
+  </details>
+  
+</article>
+  <ul class="compact">
+  
+  <li><a href="https://openai.com/index/violence-interventions-in-chatgpt" target="_blank" rel="noopener">OpenAI와 Moonshot, 폭력 관련 위험 예방 위한 안전장치 강화</a><span class="src">OpenAI News</span></li>
+  
+  <li><a href="https://lapcatsoftware.com/articles/2026/12/3.html" target="_blank" rel="noopener">macOS 골든 게이트, 분석 데이터 공유 꺼려도 데이터 전송 의혹</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15167v1" target="_blank" rel="noopener">의료 AI 에이전트의 동적 적대적 평가 필요성 제기</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15133v1" target="_blank" rel="noopener">대형 언어 모델을 위한 지식 접근 제어(KAC) 프레임워크</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15113v1" target="_blank" rel="noopener">권한 부여는 집행이 아니다: 멀티유저 LLM 에이전트의 정보 유출 방지</a><span class="src">arXiv</span></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.15112v1" target="_blank" rel="noopener">GUI 에이전트의 연합 학습에서 발생하는 프라이버시 유출 분석</a><span class="src">arXiv</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 1건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n4aaj5pj7c2u" target="_blank" rel="noopener">사고의 도구로서 LLM에 대한 평등한 접근권의 중요성</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-6">
+  <h2>커뮤니티 화제 <span class="cnt">10건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://news.ycombinator.com/item?id=50822944" target="_blank" rel="noopener">AI 기업 임원들의 발언을 왜 곧이곧대로 믿어야 하는가?</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://simonwillison.net/2026/Dec/10/claude-model-4/" target="_blank" rel="noopener">Claude 모델 4의 사고 과정에서 포착된 암호화된 추론 유출 해프닝</a><span class="src">Simon Willison</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 8건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/" target="_blank" rel="noopener">교실 내 공기청정기 설치가 학생들의 결석률을 낮췄다는 연구</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://isellsoap.net/articles/ai-made-me-quit-my-developer-career/" target="_blank" rel="noopener">AI가 나의 개발자 커리어를 그만두게 만들었다</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://lamag.com/technology/hidden-oil-wells/" target="_blank" rel="noopener">로스앤젤레스 시내에 숨겨진 유정들에 대한 조사</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://bsky.app/profile/simonwillison.net/post/3n4baumy4tc2c" target="_blank" rel="noopener">파이썬 소프트웨어 재단 2026 모금 페이지의 아바타 빌더</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/stellaathena.bsky.social/post/3n47zjiufus2k" target="_blank" rel="noopener">AI 윤리 담론의 현실을 비판하는 커뮤니티 목소리</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n4ajw36bks2v" target="_blank" rel="noopener">AT Protocol 도입 이후 기존 인터넷 플랫폼 구조에 대한 회의감</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/benjedwards.com/post/3n4bszdsyxc2h" target="_blank" rel="noopener">프랙탈 기하학과 마법 같은 시각적 경험에 대한 단상</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/benjedwards.com/post/3n4boqaazoc2h" target="_blank" rel="noopener">스타워즈 요다 캐릭터에 대한 소셜 미디어 농담</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+
+
+
+
+
+
+
+<footer>
+  
+  소스 14/19 성공 · 생성 2026-12-10 17:47 KST
+  <ul>
+    
+    <li class="ok">✓ OpenAI News (50건)</li>
+    
+    <li class="ok">✓ Google DeepMind (50건)</li>
+    
+    <li class="ok">✓ Google AI (20건)</li>
+    
+    <li class="ok">✓ Anthropic News (50건)</li>
+    
+    <li class="ok">✓ Hugging Face Blog (50건)</li>
+    
+    <li class="ok">✓ Hacker News (19건)</li>
+    
+    <li class="fail">✗ Reddit r/LocalLLaMA (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FLocalLLaMA%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.m</li>
+    
+    <li class="fail">✗ Reddit r/MachineLearning (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FMachineLearning%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://develo</li>
+    
+    <li class="fail">✗ Reddit r/singularity (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2Fsingularity%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.</li>
+    
+    <li class="fail">✗ Reddit r/ClaudeAI (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FClaudeAI%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.moz</li>
+    
+    <li class="fail">✗ Reddit r/OpenAI (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FOpenAI%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.mozil</li>
+    
+    <li class="ok">✓ arXiv (100건)</li>
+    
+    <li class="ok">✓ HF Daily Papers (50건)</li>
+    
+    <li class="ok">✓ Simon Willison (30건)</li>
+    
+    <li class="ok">✓ Interconnects (20건)</li>
+    
+    <li class="ok">✓ Import AI (20건)</li>
+    
+    <li class="ok">✓ Latent Space (20건)</li>
+    
+    <li class="ok">✓ AI News (smol.ai) (31건)</li>
+    
+    <li class="ok">✓ Bluesky (316건)</li>
+    
+  </ul>
+</footer>
+</div>
+</body>
+</html>
