@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 프론티어 브리핑 — 2026-12-13 (일)</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg:#ffffff; --fg:#1c1c21; --muted:#6b6b76; --card:#f5f5f7; --border:#e4e4ea;
+  --accent:#4f46e5; --accent-soft:#eef0ff; --warn-bg:#fff4e5; --warn-fg:#8a5300;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#101014; --fg:#e9e9ee; --muted:#9a9aa6; --card:#1a1a21; --border:#2a2a34;
+    --accent:#8f8ffa; --accent-soft:#1e1e3a; --warn-bg:#3a2c10; --warn-fg:#ffce7a;
+  }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.65; }
+.wrap { max-width:800px; margin:0 auto; padding:28px 18px 72px; }
+header h1 { font-size:1.5rem; letter-spacing:-0.02em; }
+header .date { color:var(--muted); margin-top:2px; }
+nav.archive { margin-top:10px; font-size:0.85rem; color:var(--muted); }
+nav.archive a { color:var(--muted); text-decoration:none; margin-right:8px; }
+nav.archive a:hover { color:var(--accent); }
+.daily-summary { background:var(--accent-soft); border-radius:12px; padding:16px 18px; margin-top:20px; font-size:0.97rem; }
+.daily-summary strong { color:var(--accent); display:block; margin-bottom:6px; font-size:0.85rem; letter-spacing:0.02em; }
+nav.toc { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+nav.toc a { font-size:0.82rem; padding:4px 12px; border-radius:99px; border:1px solid var(--border); color:var(--muted); text-decoration:none; }
+nav.toc a:hover { color:var(--accent); border-color:var(--accent); }
+nav.toc a b { color:var(--fg); font-weight:600; }
+.banner { background:var(--warn-bg); color:var(--warn-fg); border-radius:10px; padding:10px 14px; margin:18px 0 0; font-size:0.9rem; }
+section { margin-top:36px; }
+section > h2 { font-size:1.1rem; padding-bottom:8px; border-bottom:2px solid var(--border); letter-spacing:-0.01em; }
+section > h2 .cnt { color:var(--muted); font-weight:400; font-size:0.85rem; }
+.item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-top:12px; }
+.item h3 { font-size:1rem; font-weight:600; }
+.item h3 a { color:var(--fg); text-decoration:none; }
+.item h3 a:hover { color:var(--accent); }
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.badge { font-size:0.72rem; padding:2px 8px; border-radius:99px; background:var(--bg); border:1px solid var(--border); color:var(--muted); }
+.badge.imp { color:var(--accent); border-color:var(--accent); font-weight:600; }
+.summary { margin-top:8px; font-size:0.93rem; }
+.why { margin-top:8px; font-size:0.88rem; color:var(--muted); border-left:3px solid var(--accent); padding:2px 0 2px 10px; }
+.headline .item { border-left:4px solid var(--accent); }
+details.more { margin-top:12px; }
+details.more summary { cursor:pointer; color:var(--muted); font-size:0.88rem; padding:6px 2px; user-select:none; }
+details.more summary:hover { color:var(--accent); }
+details.reader { margin-top:10px; }
+details.reader summary { cursor:pointer; color:var(--accent); font-size:0.85rem; user-select:none; }
+.reader-body { white-space:pre-line; margin-top:8px; font-size:0.9rem; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; max-height:65vh; overflow-y:auto; }
+a.badge { text-decoration:none; }
+a.badge:hover { color:var(--accent); border-color:var(--accent); }
+ul.compact { list-style:none; margin-top:4px; }
+ul.compact li { padding:7px 2px; border-bottom:1px solid var(--border); font-size:0.9rem; display:flex; gap:8px; align-items:baseline; }
+ul.compact li:last-child { border-bottom:none; }
+ul.compact a { color:var(--fg); text-decoration:none; flex:1; min-width:0; }
+ul.compact a:hover { color:var(--accent); }
+ul.compact .src { color:var(--muted); font-size:0.75rem; white-space:nowrap; }
+footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--border); font-size:0.82rem; color:var(--muted); }
+footer ul { list-style:none; margin-top:8px; display:flex; flex-wrap:wrap; gap:4px 14px; }
+footer .fail { color:#c0392b; }
+.empty { color:var(--muted); margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>AI 프론티어 브리핑</h1>
+  <div class="date">2026-12-13 (일) · 오늘 24건</div>
+  <nav class="archive">
+    <a href="../index.html">최신</a>
+    <a href="2026-12-13.html">12-13</a>
+    <a href="2026-12-12.html">12-12</a>
+    <a href="2026-12-11.html">12-11</a>
+    <a href="2026-12-10.html">12-10</a>
+    <a href="2026-12-09.html">12-09</a>
+    <a href="2026-12-08.html">12-08</a>
+    <a href="2026-12-07.html">12-07</a>
+    <a href="2026-12-06.html">12-06</a>
+    <a href="2026-12-05.html">12-05</a>
+    <a href="2026-12-04.html">12-04</a>
+    <a href="2026-12-03.html">12-03</a>
+    <a href="2026-12-01.html">12-01</a>
+    <a href="2026-11-30.html">11-30</a>
+    <a href="2026-11-29.html">11-29</a>
+    <a href="index.html">전체 ›</a>
+  </nav>
+  
+  <div class="daily-summary"><strong>오늘의 요약</strong>오늘 AI 생태계는 모델의 성능 발전과 실무에서의 활용성을 동시에 점검하는 중요한 전환점을 맞이했습니다. 차세대 모델의 3D 생성 및 블렌더 워크스루 능력 격차가 화제가 된 한편, AI 에이전트의 조잡한 UI 산출물을 방지하기 위한 &#39;No Slop UI&#39; 같은 실무적 가이드가 개발자들의 주목을 받았습니다. 아울러 오픈AI의 매출 성장세 둔화 보도와 오픈 모델의 장기적 안전성에 대한 논의가 이어지며 기술의 지속 가능성에 대한 깊은 성찰이 이루어졌습니다.</div>
+  
+  
+  <nav class="toc">
+    <a href="#headlines"><b>헤드라인</b></a>
+    <a href="#cat-1">연구·논문 <b>3</b></a>
+    <a href="#cat-3">도구·오픈소스 <b>8</b></a>
+    <a href="#cat-4">업계 동향 <b>2</b></a>
+    <a href="#cat-5">정책·안전 <b>1</b></a>
+    <a href="#cat-6">커뮤니티 화제 <b>6</b></a>
+  </nav>
+  
+  
+</header>
+
+
+
+
+
+
+<section class="headline" id="headlines">
+  <h2>오늘의 헤드라인</h2>
+  <article class="item">
+  <h3><a href="https://no-slop-ui.dev/" target="_blank" rel="noopener">AI 에이전트가 만든 조잡한 UI를 방지하는 &#39;No Slop UI&#39; 스킬 공개</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">실무 지식</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 165</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50865101" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">AI 에이전트나 비전문가 개발자가 흔히 만들어내는 조잡하고 엉성한 UI(슬롭)를 방지하기 위해 제작된 프롬프트 및 가이드 스킬입니다.</p>
+  <p class="why">AI 코딩 도구를 사용할 때 결과물의 UI 품질을 실질적으로 높여주는 유용한 실무 노하우를 제공합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">그래서 저는 그러한 수정 사항들을 Claude Code와 Codex를 위한 무료 스킬인 No Slop UI로 만들었습니다.
+
+기본적으로 저는 잔소리를 자동화한 셈입니다. 레오 스테흘릭(Leo Stehlik)
+
+어떤 릴리스가 차단되었으며, 담당자는 누구인가요?
+
+슬라이더를 드래그하여 동일한 8개의 릴리스를 비교해 보세요.
+
+이전. 하나의 릴리스가 차단되었다는 것을 알고 있습니다. 1280 × 800 해상도에서는 전체 카드 3개가 보입니다. 내가 필요한 것은 다섯 번째에 있습니다.
+
+이후. 마야 첸(Maya Chen)이 감사 로그 내보내기를 담당하고 있음을 알 수 있습니다. 데스크톱에서는 보안 팀이 필요로 하는 내용도 볼 수 있습니다. 휴대폰에서는 작동하는 데모의 행을 탭하여 확인할 수 있습니다.
+
+Claude에게 그냥 해달라고 요청하면 안 되나요?
+
+물론입니다. &#34;담당자를 릴리스 옆에 배치하세요. 필터는 유지하세요. 휴대폰에서 어떻게 보이는지 보여주세요.&#34;
+
+저는 프로젝트나 에이전트를 바꿀 때마다 그런 대화를 반복하는 것에 지쳤습니다. 그래서 제가 계속 요청하던 내용들을 에이전트가 읽을 수 있는 파일에 담았습니다.
+
+저는 첫 초안을 작성할 때도 이를 사용합니다. 초대 양식을 예로 들어보겠습니다. 보내기를 클릭하기 전에 누군가에게 내 워크스페이스를 편집할 권한을 부여하고 있는지 알고 싶습니다.
+
+아무것도 설치하지 않고 이 프롬프트를 시도해 보세요.
+
+어떤 릴리스가 차단되었고, 담당자는 누구이며, 무엇 때문에 지연되고 있나요? 현재 UI에서 이를 찾는 방법을 보여주세요. 필터를 포함하여 작동하는 부분은 유지하세요. 데스크톱에서 답변이 한눈에 보이도록 최소한의 변경을 가하세요. 휴대폰에서는 담당자와 상태를 함께 유지하고 세부 정보를 보려면 탭할 수 있게 하세요. 1280 × 800 및 390 × 820 해상도에서 동일한 데이터로 두 버전을 모두 보여주세요.
+
+동일한 모델에 교대근무 계획기를 두 번 주었습니다. 한 번은 No Slop UI를 사용했고, 다른 한 번은 Taste Skill을 사용했습니다. 대피가 필요한 교대근무를 찾아낼 수 있나요? 어느 것이 어느 것인지 알기 전에 레이아웃을 선택하세요.
+
+에이전트가 정확히 무엇을 받는지 확인하고 싶으신가요? 지침을 읽거나 검토 체크리스트를 빌려보세요.
+
+Node.js 22.20 이상이 필요합니다. 프로젝트 디렉토리에서 실행하세요.
+
+npx skills@1.10.1 add https://github.com/LeoStehlik/no-slop-ui --skill no-slop-ui
+
+openclaw skills install @leostehlik/no-slop-ui
+
+저는 WrenLore를 사용하여 프로젝트 노트를 에이전트와 공유합니다. 편집기에서는 작성 중인 페이지가 대부분의 공간을 차지하기를 바랍니다. 채굴 대시보드에서는 숫자를 바로 볼 수 있기를 원합니다.</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://bsky.app/profile/emollick.bsky.social/post/3n4iof36hp22n" target="_blank" rel="noopener">GPT-6과 GPT-6.3의 3D 생성 및 블렌더 워크스루 능력 격차</a></h3>
+  <div class="meta">
+    <span class="badge">Bluesky</span>
+    <span class="badge">모델 릴리스</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    <span class="badge">♥ 60</span>
+    
+  </div>
+  <p class="summary">불과 몇 달 만에 발표된 GPT-6.3이 이전 모델인 GPT-6에 비해 3D 모델링 및 블렌더 시뮬레이션 작업에서 얼마나 극적으로 향상되었는지를 보여줍니다.</p>
+  <p class="why">차세대 대형언어모델의 3D 공간 이해 및 에이전트 시뮬레이션 역량의 발전 속도를 가늠할 수 있습니다.</p>
+  
+  
+</article><article class="item">
+  <h3><a href="https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98" target="_blank" rel="noopener">오픈AI, 주요 매출 성장세 둔화 직면 보도</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">업계 동향</span>
+    <span class="badge imp">중요도 3</span>
+    <span class="badge">▲ 161</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=50869544" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">최근 오픈AI의 가파른 매출 성장세가 주춤하고 있다는 보도가 나오며 업계의 이목을 끌었습니다.</p>
+  <p class="why">생성형 AI 시장의 경제성과 비즈니스 지속 가능성을 가늠할 수 있는 중요한 시장 지표입니다.</p>
+  
+  
+</article><article class="item">
+  <h3><a href="https://bsky.app/profile/natolambert.bsky.social/post/3n4ilgjnriy2m" target="_blank" rel="noopener">네이선 램버트: 장기적인 안전한 오픈 모델을 위해 단기적 오픈 모델 연구가 필수적</a></h3>
+  <div class="meta">
+    <span class="badge">Bluesky</span>
+    <span class="badge">정책·안전</span>
+    <span class="badge imp">중요도 3</span>
+    
+    
+    <span class="badge">♥ 75</span>
+    
+  </div>
+  <p class="summary">오픈 모델에 대한 규제나 금지가 오히려 장기적으로 오픈 및 클로즈드 모델 모두의 안전을 해칠 것이라는 전문가의 의견입니다.</p>
+  <p class="why">AI 오픈소스 생태계 규제 방향성에 대한 업계 전문가의 통찰을 보여줍니다.</p>
+  
+  
+</article>
+</section>
+
+
+
+<section id="cat-1">
+  <h2>연구·논문 <span class="cnt">3건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://bsky.app/profile/emollick.bsky.social/post/3n4idcdhcns2n" target="_blank" rel="noopener">인간의 과학적 발견 시대가 저무는 시점에 등장한 AI 과학 발견 머신</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 2건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf" target="_blank" rel="noopener">abc 추측(abc conjecture) 논문 및 토론</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n4jiqkg22s23" target="_blank" rel="noopener">실험실의 심야 로봇-LLM 연동 테스트</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-3">
+  <h2>도구·오픈소스 <span class="cnt">8건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://safe-c-project.github.io/" target="_blank" rel="noopener">컴파일 타임에 검증되는 메모리 안전 C 및 C++</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://github.com/vegantransistor/BoschSmartHome/blob/main/P2/README.md" target="_blank" rel="noopener">전자기 결함 주입을 통한 스마트 홈 기기 펌웨어 추출</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://github.com/tuct/alpstuga-esphome" target="_blank" rel="noopener">I2C 버스를 직접 제어해 IKEA 잠긴 공기질 모니터 해킹하기</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/" target="_blank" rel="noopener">Datasette용 블루스카이 인증 플러그인 소개</a><span class="src">Simon Willison</span></li>
+  
+  <li><a href="https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/" target="_blank" rel="noopener">datasette-auth-atproto 0.1 버전 릴리스</a><span class="src">Simon Willison</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 3건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://github.com/McFredward/TableTop-Beamer" target="_blank" rel="noopener">테이블탑 보드게임용 프로젝션 맵핑 시스템</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://github.com/Pauli1Go/a12z-linux" target="_blank" rel="noopener">A12Z SoC 탑재 2020년형 아이패드 프로에서 데비안 리눅스 구동</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://github.com/jthwho/bmds" target="_blank" rel="noopener">BMDS – 베어 메탈 하드웨어 제어 프로젝트</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-4">
+  <h2>업계 동향 <span class="cnt">2건</span></h2>
+  
+  
+  
+  <details class="more">
+    <summary>그 외 2건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://bsky.app/profile/emollick.bsky.social/post/3n4imyllns22m" target="_blank" rel="noopener">AI가 창출하는 경제적 가치의 분배 문제에 대한 고찰</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n4iajqmhns2x" target="_blank" rel="noopener">AI가 가중시킨 학계의 저품질 대량 생산 문제</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-5">
+  <h2>정책·안전 <span class="cnt">1건</span></h2>
+  
+  
+  
+  <details class="more">
+    <summary>그 외 1건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n4icem5wn223" target="_blank" rel="noopener">&#39;범용 AI 시스템을 구축·사용하지 말아야 한다&#39;는 주장에 대한 단상</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-6">
+  <h2>커뮤니티 화제 <span class="cnt">6건</span></h2>
+  
+  
+  
+  <details class="more">
+    <summary>그 외 6건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://bsky.app/profile/simonwillison.net/post/3n4ijrrlntc2q" target="_blank" rel="noopener">챗GPT iOS 앱에서 Astra 6.3 Ultra로 생성한 극단적인 &#39;AI 슬롭&#39; 비디오</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n4ibckhyqk2x" target="_blank" rel="noopener">LLM을 향한 회의론을 NFT나 유익하지 않은 기술에 빗대는 시각에 대해</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://claude.ai/artifact/LFheRdvYsk5K48BocLPCSb#grid" target="_blank" rel="noopener">공상과학 도서 수상작 브라우저</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n4jm5j5dak2f" target="_blank" rel="noopener">인간이 만든 최고의 예술을 찾는 대중의 심리</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n4jjnjgeu22h" target="_blank" rel="noopener">lea.ac/ 사이트의 브라우저 언어 자동 번역 기능 추가</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/benjedwards.com/post/3n4jemmttds2o" target="_blank" rel="noopener">보이지 않는 전파가 전달하는 현대의 기술 세계</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+
+
+
+
+
+
+
+<footer>
+  
+  소스 13/19 성공 · 생성 2026-12-13 17:22 KST
+  <ul>
+    
+    <li class="ok">✓ OpenAI News (50건)</li>
+    
+    <li class="ok">✓ Google DeepMind (50건)</li>
+    
+    <li class="ok">✓ Google AI (20건)</li>
+    
+    <li class="ok">✓ Anthropic News (50건)</li>
+    
+    <li class="ok">✓ Hugging Face Blog (50건)</li>
+    
+    <li class="ok">✓ Hacker News (13건)</li>
+    
+    <li class="fail">✗ Reddit r/LocalLLaMA (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FLocalLLaMA%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.m</li>
+    
+    <li class="fail">✗ Reddit r/MachineLearning (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FMachineLearning%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://develo</li>
+    
+    <li class="fail">✗ Reddit r/singularity (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2Fsingularity%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.</li>
+    
+    <li class="fail">✗ Reddit r/ClaudeAI (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FClaudeAI%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.moz</li>
+    
+    <li class="fail">✗ Reddit r/OpenAI (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FOpenAI%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.mozil</li>
+    
+    <li class="ok">✓ arXiv (100건)</li>
+    
+    <li class="ok">✓ HF Daily Papers (50건)</li>
+    
+    <li class="ok">✓ Simon Willison (30건)</li>
+    
+    <li class="ok">✓ Interconnects (20건)</li>
+    
+    <li class="fail">✗ Import AI (0건) — Client error &#39;403 Forbidden&#39; for url &#39;https://importai.substack.com/feed&#39;
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403</li>
+    
+    <li class="ok">✓ Latent Space (20건)</li>
+    
+    <li class="ok">✓ AI News (smol.ai) (31건)</li>
+    
+    <li class="ok">✓ Bluesky (315건)</li>
+    
+  </ul>
+</footer>
+</div>
+</body>
+</html>
