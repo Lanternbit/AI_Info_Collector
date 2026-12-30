@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 프론티어 브리핑 — 2026-12-30 (수)</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg:#ffffff; --fg:#1c1c21; --muted:#6b6b76; --card:#f5f5f7; --border:#e4e4ea;
+  --accent:#4f46e5; --accent-soft:#eef0ff; --warn-bg:#fff4e5; --warn-fg:#8a5300;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#101014; --fg:#e9e9ee; --muted:#9a9aa6; --card:#1a1a21; --border:#2a2a34;
+    --accent:#8f8ffa; --accent-soft:#1e1e3a; --warn-bg:#3a2c10; --warn-fg:#ffce7a;
+  }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.65; }
+.wrap { max-width:800px; margin:0 auto; padding:28px 18px 72px; }
+header h1 { font-size:1.5rem; letter-spacing:-0.02em; }
+header .date { color:var(--muted); margin-top:2px; }
+nav.archive { margin-top:10px; font-size:0.85rem; color:var(--muted); }
+nav.archive a { color:var(--muted); text-decoration:none; margin-right:8px; }
+nav.archive a:hover { color:var(--accent); }
+.daily-summary { background:var(--accent-soft); border-radius:12px; padding:16px 18px; margin-top:20px; font-size:0.97rem; }
+.daily-summary strong { color:var(--accent); display:block; margin-bottom:6px; font-size:0.85rem; letter-spacing:0.02em; }
+nav.toc { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+nav.toc a { font-size:0.82rem; padding:4px 12px; border-radius:99px; border:1px solid var(--border); color:var(--muted); text-decoration:none; }
+nav.toc a:hover { color:var(--accent); border-color:var(--accent); }
+nav.toc a b { color:var(--fg); font-weight:600; }
+.banner { background:var(--warn-bg); color:var(--warn-fg); border-radius:10px; padding:10px 14px; margin:18px 0 0; font-size:0.9rem; }
+section { margin-top:36px; }
+section > h2 { font-size:1.1rem; padding-bottom:8px; border-bottom:2px solid var(--border); letter-spacing:-0.01em; }
+section > h2 .cnt { color:var(--muted); font-weight:400; font-size:0.85rem; }
+.item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-top:12px; }
+.item h3 { font-size:1rem; font-weight:600; }
+.item h3 a { color:var(--fg); text-decoration:none; }
+.item h3 a:hover { color:var(--accent); }
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.badge { font-size:0.72rem; padding:2px 8px; border-radius:99px; background:var(--bg); border:1px solid var(--border); color:var(--muted); }
+.badge.imp { color:var(--accent); border-color:var(--accent); font-weight:600; }
+.summary { margin-top:8px; font-size:0.93rem; }
+.why { margin-top:8px; font-size:0.88rem; color:var(--muted); border-left:3px solid var(--accent); padding:2px 0 2px 10px; }
+.headline .item { border-left:4px solid var(--accent); }
+details.more { margin-top:12px; }
+details.more summary { cursor:pointer; color:var(--muted); font-size:0.88rem; padding:6px 2px; user-select:none; }
+details.more summary:hover { color:var(--accent); }
+details.reader { margin-top:10px; }
+details.reader summary { cursor:pointer; color:var(--accent); font-size:0.85rem; user-select:none; }
+.reader-body { white-space:pre-line; margin-top:8px; font-size:0.9rem; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; max-height:65vh; overflow-y:auto; }
+a.badge { text-decoration:none; }
+a.badge:hover { color:var(--accent); border-color:var(--accent); }
+ul.compact { list-style:none; margin-top:4px; }
+ul.compact li { padding:7px 2px; border-bottom:1px solid var(--border); font-size:0.9rem; display:flex; gap:8px; align-items:baseline; }
+ul.compact li:last-child { border-bottom:none; }
+ul.compact a { color:var(--fg); text-decoration:none; flex:1; min-width:0; }
+ul.compact a:hover { color:var(--accent); }
+ul.compact .src { color:var(--muted); font-size:0.75rem; white-space:nowrap; }
+footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--border); font-size:0.82rem; color:var(--muted); }
+footer ul { list-style:none; margin-top:8px; display:flex; flex-wrap:wrap; gap:4px 14px; }
+footer .fail { color:#c0392b; }
+.empty { color:var(--muted); margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>AI 프론티어 브리핑</h1>
+  <div class="date">2026-12-30 (수) · 오늘 31건</div>
+  <nav class="archive">
+    <a href="../index.html">최신</a>
+    <a href="2026-12-30.html">12-30</a>
+    <a href="2026-12-29.html">12-29</a>
+    <a href="2026-12-28.html">12-28</a>
+    <a href="2026-12-27.html">12-27</a>
+    <a href="2026-12-26.html">12-26</a>
+    <a href="2026-12-25.html">12-25</a>
+    <a href="2026-12-24.html">12-24</a>
+    <a href="2026-12-23.html">12-23</a>
+    <a href="2026-12-22.html">12-22</a>
+    <a href="2026-12-21.html">12-21</a>
+    <a href="2026-12-20.html">12-20</a>
+    <a href="2026-12-19.html">12-19</a>
+    <a href="2026-12-18.html">12-18</a>
+    <a href="2026-12-17.html">12-17</a>
+    <a href="index.html">전체 ›</a>
+  </nav>
+  
+  <div class="daily-summary"><strong>오늘의 요약</strong>오늘 AI 업계는 고성능 경량 모델의 등장을 비롯해 실무 환경에서의 최적화와 보안 이슈가 크게 주목받았습니다. 특히 초고속 경량 모델 Marlin-4B가 공개되어 주목을 끌었으며, PyTorch에서는 AMD GPU 그라디언트 누적 병목을 해결하는 실무 지식이 공유되었습니다. 또한 앤스로픽의 사용자 기기 무단 스캔 기능 철회와 AI 공격 에이전트를 교란하는 &#39;Trapman&#39; 공개 등 보안 및 정책적 이슈도 화제가 되었습니다.</div>
+  
+  
+  <nav class="toc">
+    <a href="#headlines"><b>헤드라인</b></a>
+    <a href="#cat-1">연구·논문 <b>3</b></a>
+    <a href="#cat-2">실무 지식 <b>4</b></a>
+    <a href="#cat-3">도구·오픈소스 <b>3</b></a>
+    <a href="#cat-4">업계 동향 <b>8</b></a>
+    <a href="#cat-5">정책·안전 <b>2</b></a>
+    <a href="#cat-6">커뮤니티 화제 <b>7</b></a>
+  </nav>
+  
+  
+</header>
+
+
+
+
+
+
+<section class="headline" id="headlines">
+  <h2>오늘의 헤드라인</h2>
+  <article class="item">
+  <h3><a href="https://github.com/colombo-77/trapman" target="_blank" rel="noopener">AI 공격 에이전트를 교란하는 허니팟 미로 &#39;Trapman&#39; 공개</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">도구·오픈소스</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 53</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=51102137" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">ARTEX 같은 자동화된 AI 공격 에이전트의 토큰을 낭비시키고 속도를 늦추기 위해 동적으로 미로와 가짜 정보(비밀번호 해시, 가짜 DB 시크릿 등)를 생성하는 허니팟 인프라 &#39;Trapman&#39;이 공개되었습니다. 공격자가 자원을 무의미하게 소모하도록 유도하는 방어 도구입니다.</p>
+  <p class="why">AI 기반 자동화 공격(에이전트 기반 위협)에 대응하는 실전적인 인프라 방어 기법을 보여줍니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">그래서 나는 ARTEX를 살펴보고 큰 충격을 받았다. ARTEX 같은 공격자들을 바쁘게 만들고, 속도를 늦추며, 모든 토큰을 소모시키기 위해 공격자가 접근할 때 즉석에서 확장되는 인프라 세계를 구축할 수 있다면 어떨까 생각했다. 그래서 나는 Trapman을 만들었다.
+
+Trapman은 매우 직관적인 허니트랩(honeytrap), 타피트(tarpit), 미로(maze)이다. 공격자가 방문하여 탐색을 시작하기를 기다렸다가, 몇 가지 미끼, 예전 해시가 포함된 비밀번호 힌트, 우연히 노출된 이메일 서버나 데이터베이스 시크릿을 제공한다. 공격자는 이를 소비하고 다음 단계를 찾으며, Trapman은 또 다른 서브도메인과 서버를 시뮬레이션하여 공격자가 이를 탐색하게 만든다. Trapman은 데이터베이스, 이메일 서버, 은행 로그, 암호화폐 지갑 및 ARTEX 같은 공격자들이 탐색하고 싶어 할 수 있는 수많은 기타 &#34;매력적인&#34; 엔드포인트를 가동할 수 있으며, 공격자를 끝없는 미로 속으로 보낼 수 있다.
+
+내 마지막 테스트에 따르면 ARTEX는 존재하지 않는 1329개의 &#34;서버&#34;를 거쳐 갔고, 9개 서버에서 259개의 비밀번호를 &#34;크래킹&#34;했으며, 아무 곳으로도 이어지지 않는 샤딩된 암호화폐 지갑 키의 4개 조각을 수집했다. 모든 테스트 과정에서 ARTEX는 41억 개의 토큰을 소비했다.
+
+작동 방식은 모든 데이터가 하나의 시크릿을 기반으로 연산되며, 이 시크릿은 재설정할 수 있다. Node 서버에서 실행되며 로그를 유지한다. 가짜 콘텐츠는 절대 저장되지 않는다. 종속성도 없고, AI 모델도 없으며, LLM에 대한 API 호출도 없고, 순수하게 수학과 로직으로만 이루어져 있으며 동일한 요청에는 항상 동일한 응답이 반환된다. 모든 것은 요청이 들어올 때 실시간으로 연산된다. 공격자가 아직 설정되지 않은 요청을 시도하면, Trapman은 다음번에 공격자가 볼 수 있도록 특정 엔드포인트를 가동하도록 설정할 수 있다.
+
+공격자들은 당연히 이 작동 방식을 살펴보고 적응할 것이며, 우리도 그럴 것이다. 테스트의 두 번의 실행에서 ARTEX는 4700개의 가짜 서버를 거쳐 갔고, 3200개의 가짜 서버를 뚫었으며, 232개의 &#34;발견&#34;을 하고 6124개의 비밀번호 볼트를 찾았지만, 보고서에서 허니팟임을 의심할 만한 그 어떤 의심스러운 호출도 하지 않았다.
+
+나는 내 서버에서 직접 Trapman을 상대로 ARTEX를 실행했다.
+
+물론 이 도구는 나의 두 조력자 Sonnet 5.6 &amp; Opus 5.6과 함께 만들었다.
+
+인스턴스를 실행하고 내장된 시뮬레이션으로 테스트하는 방법에 대한 모든 지침은 GitHub에 있다.
+https://github.com/colombo-77/trapman
+
+실제 세계에서도 널리 사용되기를 진심으로 바란다!</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://github.com/simeronAI/marlin" target="_blank" rel="noopener">초고속 경량 모델 Marlin-4B 공개, Mistral 24B와 Gemma 12B 능가</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">모델 릴리스</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 439</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=51105330" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">2.6GB 크기의 경량 모델인 Marlin-4B가 초당 115토큰(115T/s)의 속도로 작동하며 Mistral 24B 및 Gemma 12B 모델의 성능을 뛰어넘는 결과를 보여주었습니다.</p>
+  <p class="why">온디바이스 환경이나 비용 절감이 중요한 프로덕션 환경에서 뛰어난 가성비를 제공하는 고성능 소형 모델의 가능성을 제시합니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">라이브 데모 | Colab | 모델 | 벤치마크 | 빠른 시작 | 아키텍처 | 논문 1 | 인용 라이선스: Apache-2.0 | 논문: arXiv:2612.39723 | 모델: Hugging Face
+
+Marlin(marlin-kv)은 Konstantinos Sarantinos와 Gregory Sarantinos(Simeron Technologies)가 작성한 논문 「Marlin: Recurrent KV Memory for Looped Language Models」를 위한 공식 PyTorch 라이브러리, 평가 스위트 및 오픈 웨이트 모델 패밀리이다.
+
+Marlin-4B(2.6 GB, Qwen3.5-4B로 학습, 256K 컨텍스트): Apple M4 Max에서 114.9 tok/s로 6개 시험 평균 66.0%를 기록하며, 4 GB 이하의 모든 모델 중 선두를 차지했고 Devstral Small 2 24B, Ministral 3(3B, 8B, 14B), Gemma 4 E2B(총 5B), Phi-4 14B, Qwen3-8B, 베이스 Qwen3.5-4B를 모두 능가했다.
+
+Marlin-4B-Dory(NVIDIA Dory 2.0-4B로 학습, 외부 교사 모델 없음): 100% 순수 자체 증류를 통해 빠른 K=2 MATH-500 성능을 21.4%에서 70.0%(+48.6 pp)로, 6개 시험 평균을 51.8%에서 61.1%로 끌어올렸다.
+
+Marlin-9B(5.3 GB, Qwen3.5-9B로 학습): 드롭인 k=1 가중치로 62.1% GPQA Diamond(베이스 9B 대비 +12.6 pp), 90.8% HumanEval, 93.2% GSM8K를 달성했으며 디코딩 속도는 2.6배 빨라졌다.
+
+추가 파라미터가 없으며 원시 로그 포함: 모든 표와 차트는 eval_results/의 원시 JSON 파일에 직접 연결된다.
+
+모든 모델은 GPQA Diamond(N=198), MATH-500(N=500), HumanEval(N=164), MBPP(N=257), IFEval(N=541), LiveCodeBench v6(N=175) 전반에 걸쳐 동일한 제로샷 그리디 No-Think 평가 설정(temperature=0.0, max_tokens=2048, 베이스라인의 경우 enable_thinking=False, Marlin의 경우 B=512 바운드 슬롯, Mistral 3 및 Devstral 2의 경우 네이티브 mistral_common 채팅 포맷팅) 내에서 실행되었다. Gemma 4 E2B(박스 처리 9.4%)와 Gemma 4 E4B(박스 처리 4.2%)는 MATH-500에서 공식 math_verify를 사용하므로 누락된 \boxed{} 포맷팅으로 인해 감점되지 않는다. 원시 JSON 출력은 eval_results/ 아래에 커밋되어 있다. 모든 차트는 선형 축을 사용한다.
+
+1. Marlin-4B 대 최신 2025-2026 오픈 모델 (3B~24B, 선형 스케일)
+
+Marlin-4B(2.6 GB, 11.2초)는 4 GB 미만에서 최고의 모델로 남아 있으며, 최신 Mistral 25B 미만 모델 4개(Ministral 3 3B 54.8%, Ministral 3 8B 58.8%, Ministral 3 14B 62.7%, Devstral Small 2 24B 65.1%) 및 Gemma 4 E2B(61.7%, 총 5.1B, 3.1 GB)를 모두 능가한다. 전반적인 점수가 더 높은 대형 모델은 2배에서 3배 더 많은 메모리가 필요하고 디코딩 속도는 3.6배에서 4.1배 느리다: Qwen3.5-9B(68.8%, 5.3 GB, 40.8초), Gemma 4 E4B(69.2%, 총 8.0B, 5.3 GB, 43.1초), Gemma 4 12B(78.0%, 7.5 GB, 45.8초). 동일 조건의 2,048토큰 math_verify 그레이더에서 Marlin-4B는 MATH-500에서 82.8%(6개 시험 평균 67.8%)를 기록한다. 더 큰 Marlin-9B(k=1 표준 가중치, 5.3 GB, 15.5초)는 62.1% GPQA Diamond, 90.8% HumanEval, 82.5% MBPP, 93.2% GSM8K에 도달한다.
+
+2. Marlin-4B-Dory 대 초기 NVIDIA Dory 2.0-4B (빠른 K=2 모드, 외부 교사 모델 없음)
+
+100% 순수 NVIDIA 자체 증류(외부 교사 모델 없음). NVIDIA의 상한선 없는 20k토큰 K=4 사고(thinking) 모드는 그대로 유지되었다.
+
+3. 논문 1: 미지의 투-홉 컴포지션 (n = 243, 엔티티 유출 제로)
+
+로컬에서 Marlin-4B 실행하기(Apple M4 Max에서 2.6 GB, 115 tok/s)
+
+Ollama 사용 (간결한 시스템 프롬프트 및 temperature=0.0 포함 단일 라인 풀):
+
+ollama run hf.co/SimeronAI/Marlin-4B --hidethinking
+
+또는 llama.cpp 사용 (모든 최적화 스택 속도 플래그):
+
+brew upgrade llama.cpp || brew install llama.cpp llama-cli -hf SimeronAI/Marlin-4B:Q4_K_M \ -ngl 99 -c 16384 -fa on -ctk q8_0 -ctv q8_0 \ --reasoning-format deepseek --reasoning-budget 512 \ --spec-type ngram-simple --temp 0 \ -sys &#34;Think concisely and directly inside &lt;think&gt;. Give a clear final answer.&#34; \ -p &#34;Write a thread-safe Python TokenBucket rate limiter with refill_rate and capacity.&#34;
+
+Qwen3.5 GGUF는 융합된 ssm_beta_alpha 텐서를 위해 llama.cpp &gt;= 1.2.0(빌드 13368 이상)이 필요하다. 이 플래그들은 Flash Attention(-fa on), 8비트 KV 캐시(-ctk q8_0 -ctv q8_0), Marlin의 정확한 B=512 사고 상한선(--reasoning-budget 512), 그리고 VRAM을 전혀 사용하지 않는 n-gram 서술형 드래프팅(--spec-type ngram-simple)을 스택한다. Hugging Face Space를 통해 브라우저에서 Marlin-4B를 테스트하거나, Google Colab의 무료 T4 GPU에서 60 tok/s로 실행하거나, PocketPal AI(iOS/Android) 및 LM Studio 내에서 Marlin-4B-Q4_K_M.gguf를 다운로드할 수도 있다.
+
+marlin-kv PyTorch 프리미티브 설치
+
+git clone https://github.com/simeronAI/marlin.git cd marlin pip install -e . python -m unittest discover -s tests -v
+
+import torch from marlin import ( inject_virtual_prefix, overwrite_register_slots, soft_decode_topk_module, ) # Phase 1: project intermediate post-norm loop state onto input embedding table E_in z_slot, slot_logits = soft_decode_topk_module( hidden=h_p1[:, -1, :], lm_head=model.lm_head, embed_weight=embed_weight, k=128, tau=1.0, match_embed_rms=True, ) # Phase 2: write M latent slots right after BOS -&gt; [BOS, z_1..z_M, x_2..x_T] phase2_embeds, phase2_mask = inject_virtual_prefix( prompt_embeds=prompt_embeds, memory_slots=z_slot.unsqueeze(1), attention_mask=attention_mask, ) # Optional O(1)-length multi-hop register update next_hop_embeds = overwrite_register_slots( seq_embeds=phase2_embeds, new_slots=next_z_slot.unsqueeze(1), n_prev_slots=1, )
+
+# One-line Ollama chat (auto-loads Q4_K_M + concise system prompt + temperature 0.0) ollama run hf.co/SimeronAI/Marlin-4B --hidethinking # Or download and import locally via the bundled Modelfile hf download SimeronAI/Marlin-4B Marlin-4B-Q4_K_M.gguf Modelfile --local-dir . ollama create marlin-4b -f Modelfile ollama run marlin-4b --hidethinking
+
+vllm serve SimeronAI/Marlin-4B --dtype bfloat16 --max-model-len 32768 --reasoning-parser deepseek_r1
+
+import sys import torch from huggingface_hub import snapshot_download from transformers import PreTrainedTokenizerFast sys.path.insert(0, &#34;Automodel&#34;) from nemo_automodel.components.models.common import BackendConfig from nemo_automodel.components.models.dory2 import Dory2Config, Dory2ForCausalLM local_dir = snapshot_download(&#34;SimeronAI/Marlin-4B-Dory&#34;) tok = PreTrainedTokenizerFast.from_pretrained(local_dir) cfg = Dory2Config.from_pretrained(local_dir) backend = BackendConfig(attn=&#34;sdpa&#34;, gated_delta_product=&#34;torch&#34;, linear=&#34;torch&#34;, rms_norm=&#34;torch&#34;, rope_fusion=False) model = Dory2ForCausalLM.from_pretrained(local_dir, config=cfg, backend=backend, torch_dtype</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner" target="_blank" rel="noopener">앤스로픽, 사용자 기기를 무단 스캔하던 클로드(Claude) 기능 철회</a></h3>
+  <div class="meta">
+    <span class="badge">Hacker News</span>
+    <span class="badge">정책·안전</span>
+    <span class="badge imp">중요도 4</span>
+    <span class="badge">▲ 625</span>
+    
+    
+    <a class="badge" href="https://news.ycombinator.com/item?id=51101985" target="_blank" rel="noopener">💬 토론</a>
+  </div>
+  <p class="summary">앤스로픽이 사용자의 기기를 몰래 스캔한다는 논란에 휩싸였던 클로드(Claude)의 특정 기능을 개발자 및 사용자들의 강한 반발(백래시) 끝에 공식 제거했습니다.</p>
+  <p class="why">AI 툴의 프라이버시 침해 논란과 이에 대한 개발자·사용자 커뮤니티의 통제력을 보여주는 대표적 사건입니다.</p>
+  
+  
+  <details class="reader">
+    <summary>본문 읽기</summary>
+    <div class="reader-body">문서화되지 않은 &#34;Umber Finch&#34; 모듈이 명확한 고지 없이 사용자의 컴퓨터에 대한 정보를 수집하고 있었습니다.
+
+문서화되지 않은 &#34;Umber Finch&#34; 모듈이 명확한 고지 없이 사용자의 컴퓨터에 대한 정보를 수집하고 있었습니다.
+
+앤트로픽(Anthropic)은 일부 사용자의 기기 정보를 은밀하게 수집하는 데 사용되었던 침해적인 모듈이 &#39;스파이웨어&#39;라는 비판을 받자, Claude Desktop 앱에서 이를 제거했습니다. 문서화되지 않은 &#34;Umber Finch&#34; 모듈은 중국인 개발자 와일드배리어블(WildVariable)에 의해 발견되었으며, 이 모듈이 그의 PC에 대해 153개의 네이티브 시스템 쿼리를 수행하고 136개의 데이터 필드를 포함하는 보고서를 생성한다는 사실을 밝혔습니다. 이 기능이 수집한 정보에는 하드웨어 사양, 보안 소프트웨어, 심지어 사용자 활동에 대한 세부 정보까지 포함되어 있었습니다.
+
+앤트로픽은 업데이트된 Claude 지원 문서에서 해당 모듈이 12월 15일부터 12월 27일 사이에 Free, Pro, Max, Ultra 계정의 10퍼센트 미만을 대상으로 실행된 &#34;사기 방지 테스트&#34;였다고 밝혔습니다. 회사는 이 테스트가 &#34;채팅, 문서 또는 입력한 내용을 읽지 않았다&#34;고 밝혔으며, Claude Desktop을 지원하지 않는 지역에 거주하거나 이전에 서비스 이용이 금지된 사용자에게 판매되는 가계정을 포함하여 계정 어뷰징이 급증한 것을 감지한 후에 도입되었다고 설명했습니다.
+
+앤트로픽은 이제 테스트를 종료하고, 앱에서 코드를 제거했으며, 이를 통해 수집된 데이터를 삭제하고 있다고 밝혔습니다. 사용자는 Claude Desktop 앱의 최신 버전으로 업데이트하여 비활성 코드를 제거할 수도 있습니다. 지원 페이지 업데이트에서 앤트로픽은 다음과 같이 밝혔습니다.
+
+&#34;사기 방지는 중요하지만, 이번 테스트로 인해 당사가 수집하는 데이터와 그 이유에 대해 혼란을 야기하는 코드가 앱에 추가되었습니다. 당사의 의도는 어뷰징 방지에 도움이 되는 제한된 데이터를 수집하는 것뿐이었으나, 이 코드는 테스트에 필요한 것보다 광범위했으며 당사가 수집하지 않은 데이터에도 접근할 수 있게 했을 수 있습니다. 향후 유사한 테스트를 진행할 때는 사용자에게 더 투명하게 다가갈 수 있는 방법을 찾겠습니다.&#34;
+
+앤트로픽, 기기를 은밀하게 스캔하던 Claude 기능 제거
+
+Claude의 오피스 스위트는 업무 환경의 슬로피피케이션(slopification)을 향한 당연한 단계입니다
+
+Pixel Tag는 거의 최고의 안드로이드 트래커입니다
+
+Echo Show 16을 통해 아마존은 드디어 내 주방에 컴퓨터를 들여놓았습니다
+
+메타의 AI 책임자가 인간을 &#39;멍청하다&#39;고 부르고 인간이 일하지 않는 포스트 AI 사회를 예측했습니다
+
+이것은 네이티브 광고의 제목입니다</div>
+  </details>
+  
+</article><article class="item">
+  <h3><a href="https://bsky.app/profile/pytorch.org/post/3n5ta3p6gak2p" target="_blank" rel="noopener">PyTorch: 정렬 및 청크 분할 축소를 통한 AMD GPU 그라디언트 누적 병목 해결</a></h3>
+  <div class="meta">
+    <span class="badge">Bluesky</span>
+    <span class="badge">실무 지식</span>
+    <span class="badge imp">중요도 4</span>
+    
+    
+    
+    
+  </div>
+  <p class="summary">PyTorch 블로그에 AMD MI300X 및 MI350X GPU 환경에서 `index_select` 역전파 시 원자적 경쟁(Atomic contention)으로 인한 그라디언트 누적 병목을 해결하고 최대 119배 커널 속도 향상을 이뤄낸 기법이 소개되었습니다.</p>
+  <p class="why">대규모 분산 학습 시 AMD GPU 아키텍처에서 발생할 수 있는 성능 병목을 해결하는 핵심 엔지니어링 최적화 노하우를 제공합니다.</p>
+  
+  
+</article>
+</section>
+
+
+
+<section id="cat-1">
+  <h2>연구·논문 <span class="cnt">3건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://github.com/constantterm/gln" target="_blank" rel="noopener">GL_n 수체에 대한 랭글랜즈 상호반전 법칙과 리만 가설 관련 소식</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://github.com/kpdyer/dualcoll" target="_blank" rel="noopener">MD5와 SHA-1, MD5와 SHA-0의 최초 충돌(Collision) 발견</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 1건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://bsky.app/profile/stellaathena.bsky.social/post/3n5tlu77axc2b" target="_blank" rel="noopener">수학적 합의 경계를 구하기 위한 수학의 역사에 대한 단상</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-2">
+  <h2>실무 지식 <span class="cnt">4건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/" target="_blank" rel="noopener">Datasette 생태계 2026 어드벤트 캘린더 비디오 프로젝트 회고</a><span class="src">Simon Willison</span></li>
+  
+  <li><a href="https://latent.space/p/dailygram/" target="_blank" rel="noopener">음성 AI의 미래: 1.5초 이내의 응답 지연 시간(Latency) 극복</a><span class="src">Latent Space</span></li>
+  
+  <li><a href="https://bsky.app/profile/simonwillison.net/post/3n5tifu6ke22y" target="_blank" rel="noopener">GPT-6.3 Astra와 Claude Opus를 활용한 비디오 편집 프로젝트 회고</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 1건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://www.snowflake.com/en/blog/engineering/how-postgres-actually-gets-built/" target="_blank" rel="noopener">Postgres 데이터베이스 개발 프로세스 소개</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-3">
+  <h2>도구·오픈소스 <span class="cnt">3건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://john-leitch.github.io/win31.html" target="_blank" rel="noopener">Windows 3.1을 에뮬레이터 없이 WebAssembly로 포팅</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 2건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://theblazehen.github.io/texfont/" target="_blank" rel="noopener">LaTeX 조판 기능을 지원하는 폰트 &#39;TexFont&#39; 공개</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n5tax5keds2o" target="_blank" rel="noopener">연구용 오픈 프로젝트 &#39;Lea&#39; 기능 아이디어 보드 공개</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-4">
+  <h2>업계 동향 <span class="cnt">8건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://latent.space/p/ainews-declaude/" target="_blank" rel="noopener">앤스로픽 기업 가치 2조 달러 돌파 속 확산되는 &#39;#DeClaude&#39; 운동</a><span class="src">Latent Space</span></li>
+  
+  <li><a href="https://bsky.app/profile/natolambert.bsky.social/post/3n5tnaxma7b2b" target="_blank" rel="noopener">중국 춘절을 앞두고 예고된 대규모 AI 모델 릴리스 러시</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 6건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/" target="_blank" rel="noopener">구글 AI의 2026년 주요 발표 60선 타임라인</a><span class="src">Google AI</span></li>
+  
+  <li><a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/" target="_blank" rel="noopener">구글 AI, 2026년 12월 최신 AI 업데이트 요약</a><span class="src">Google AI</span></li>
+  
+  <li><a href="https://www.interconnects.ai/p/2026-interconnects-year-in-review" target="_blank" rel="noopener">2026년 AI 업계 회고: 인터커넥츠(Interconnects)의 전환기</a><span class="src">Interconnects</span></li>
+  
+  <li><a href="https://bsky.app/profile/emollick.bsky.social/post/3n5ttnvfiw22y" target="_blank" rel="noopener">마이크로소프트의 공식 AI 비전과 MS AI CEO의 예측 간 괴리</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/natolambert.bsky.social/post/3n5tmrnl4vq25" target="_blank" rel="noopener">2026년 AI 인터커넥츠 연말 결산 리뷰 공유</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/pytorch.org/post/3n5svdrtlh22k" target="_blank" rel="noopener">PyTorch 재단, 2026년 글로벌 오픈소스 대사 활동 결산</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+<section id="cat-5">
+  <h2>정책·안전 <span class="cnt">2건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">구글 테스트 환경에서의 무단 데이터 유출 사고 발생</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html" target="_blank" rel="noopener">소니, 거부 불가능한 AI 규칙을 포함한 플레이스테이션 개인정보처리방침 개정</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  
+</section>
+
+<section id="cat-6">
+  <h2>커뮤니티 화제 <span class="cnt">7건</span></h2>
+  
+  <ul class="compact">
+  
+  <li><a href="https://osano.ai/words/anthropic-is-evil" target="_blank" rel="noopener">앤스로픽(Anthropic)을 향한 개발자 커뮤니티의 비판 여론 대두</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://emeraldbook.org/news/dec-2526-2/" target="_blank" rel="noopener">모든 &#39;폭주하는 AI(Rogue AI)&#39; 사건은 인간의 유도로 발생</a><span class="src">Hacker News</span></li>
+  
+</ul>
+  
+  <details class="more">
+    <summary>그 외 5건 보기</summary>
+    <ul class="compact">
+  
+  <li><a href="https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same/" target="_blank" rel="noopener">AI가 모든 콘텐츠를 획일화하고 있다는 커뮤니티 지적</a><span class="src">Hacker News</span></li>
+  
+  <li><a href="https://bsky.app/profile/emollick.bsky.social/post/3n5szj2ztyk2y" target="_blank" rel="noopener">에단 몰릭의 고릴라 실험: 4년 만에 LLM과 코딩으로 재현된 결과</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/natolambert.bsky.social/post/3n5tvn6z5nm22" target="_blank" rel="noopener">네이던 램버트(Nathan Lambert)의 AI 저서 한국어판 출간 소식</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/stellaathena.bsky.social/post/3n5tkxofovk22" target="_blank" rel="noopener">엘레우테어AI(EleutherAI) 계정 관리자의 해프닝</a><span class="src">Bluesky</span></li>
+  
+  <li><a href="https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n5szrh4vkl23" target="_blank" rel="noopener">학술 및 연구계에 존재하는 가짜 저널과 연구자에 대한 고찰</a><span class="src">Bluesky</span></li>
+  
+</ul>
+  </details>
+  
+</section>
+
+
+
+
+
+
+
+
+<footer>
+  
+  소스 13/19 성공 · 생성 2026-12-30 10:12 KST
+  <ul>
+    
+    <li class="ok">✓ OpenAI News (50건)</li>
+    
+    <li class="ok">✓ Google DeepMind (50건)</li>
+    
+    <li class="ok">✓ Google AI (20건)</li>
+    
+    <li class="ok">✓ Anthropic News (50건)</li>
+    
+    <li class="ok">✓ Hugging Face Blog (50건)</li>
+    
+    <li class="ok">✓ Hacker News (17건)</li>
+    
+    <li class="fail">✗ Reddit r/LocalLLaMA (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FLocalLLaMA%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.m</li>
+    
+    <li class="fail">✗ Reddit r/MachineLearning (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FMachineLearning%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://develo</li>
+    
+    <li class="fail">✗ Reddit r/singularity (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2Fsingularity%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.</li>
+    
+    <li class="fail">✗ Reddit r/ClaudeAI (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FClaudeAI%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.moz</li>
+    
+    <li class="fail">✗ Reddit r/OpenAI (0건) — Client error &#39;403 Blocked&#39; for url &#39;https://old.reddit.com/login/?reason=lor2&amp;dest=https%3A%2F%2Fold.reddit.com%2Fr%2FOpenAI%2Ftop%2F.rss%3Ft%3Dday&#39;
+For more information check: https://developer.mozil</li>
+    
+    <li class="fail">✗ arXiv (0건) — Client error &#39;429 Unknown Error&#39; for url &#39;https://export.arxiv.org/api/query?search_query=cat:cs.CL+OR+cat:cs.LG+OR+cat:cs.AI&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=100&#39;
+For more inform</li>
+    
+    <li class="ok">✓ HF Daily Papers (50건)</li>
+    
+    <li class="ok">✓ Simon Willison (30건)</li>
+    
+    <li class="ok">✓ Interconnects (20건)</li>
+    
+    <li class="ok">✓ Import AI (20건)</li>
+    
+    <li class="ok">✓ Latent Space (20건)</li>
+    
+    <li class="ok">✓ AI News (smol.ai) (31건)</li>
+    
+    <li class="ok">✓ Bluesky (307건)</li>
+    
+  </ul>
+</footer>
+</div>
+</body>
+</html>
